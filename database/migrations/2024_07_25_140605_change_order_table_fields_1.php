@@ -21,6 +21,15 @@ return new class extends Migration
             $table->string('no_of_pages')->nullable();
             $table->string('software_service')->nullable();
             $table->string('plagiarism_report')->nullable();
+            $table->string('subject_area')->nullable();
+            $table->string('your_topic')->nullable();
+            $table->json('attach_files')->nullable();
+            $table->string('academic_level')->nullable();
+            $table->string('writing_style')->nullable();
+            $table->string('preferred_language')->nullable();
+            $table->string('required_references')->nullable();
+            $table->longText('detailed_instructions')->nullable();
+            $table->string('find_us')->nullable();
             $table->timestamps();
         });
     }

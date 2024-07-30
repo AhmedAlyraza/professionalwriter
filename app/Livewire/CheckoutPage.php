@@ -4,12 +4,10 @@ namespace App\Livewire;
 
 use Stripe\Stripe;
 use App\Models\Order;
-use App\Models\Address;
 use Livewire\Component;
 use App\Mail\OrderPlaced;
 use Stripe\Checkout\Session;
 use Livewire\Attributes\Title;
-use App\Helpers\CartManagement;
 use App\Models\OrderInfo;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Validate;
@@ -25,9 +23,9 @@ class CheckoutPage extends Component
 
 
     #[Validate('required')]
-    public $first_name;
-    #[Validate('required')]
-    public $last_name;
+    public $full_name;
+    #[Validate('required|email:filter')]
+    public $email_address;
     #[Validate('required')]
     public $phone;
     #[Validate('required')]
@@ -76,13 +74,6 @@ class CheckoutPage extends Component
 
     public function mount() {
 
-
-
-        $cart_items = CartManagement::getAllCartItemsFromCookie();
-
-        if (count($cart_items) == 0) {
-            return redirect('/products');
-        }
     }
 
     public function field_change() {
@@ -154,32 +145,7 @@ class CheckoutPage extends Component
 
     public function placeOrder()
     {
-        // $this->validate();
-        // $this->validate([
-            // 'first_name' => 'required',
-            // 'last_name' => 'required',
-            // 'phone' => 'required',
-            // 'type_of_paper' => 'required',
-            // 'type_of_service' => 'required',
-            // 'urgency' => 'required',
-            // 'quality_level' => 'required',
-            // 'no_of_pages' => 'required',
-            // 'software_service' => 'required',
-            // 'plagiarism_report' => 'required',
-            // 'subject_area' => 'required',
-            // 'your_topic' => 'required',
-            // 'attach_files' => 'required',
-            // 'academic_level' => 'required',
-            // 'writing_style' => 'required',
-            // 'preferred_language' => 'required',
-            // 'required_references' => 'required',
-            // 'detailed_instructions' => 'required',
-            // 'find_us' => 'required',
-            // 'payment_method' => 'required',
-
-        // ]);
-
-        $cart_items = CartManagement::getAllCartItemsFromCookie();
+        $this->validate();
 
         $line_items = [];
 
@@ -193,19 +159,18 @@ class CheckoutPage extends Component
             ],
             'quantity' => 1,
         ];
-        // foreach ($cart_items as $item) {
-        // }
 
         $order = new Order();
         $order->user_id = auth()->user()->id;
+        $order->full_name = $this->full_name;
+        $order->phone = $this->phone;
+        $order->email = $this->email_address;
         $order->grand_total = $this->calculated_price;
         $order->payment_method = $this->payment_method;
         $order->payment_status = 'pending';
         $order->status = 'new';
         $order->currency = 'gbp';
-        $order->shipping_amount = 0;
-        $order->shipping_method = 0;
-        $order->notes = 'Order placed by ' . auth()->user()->name;
+        $order->notes = 'Order placed by ' . $this->full_name;
 
         $attach_files_path = [];
         if($this->attach_files != null) {
@@ -216,11 +181,6 @@ class CheckoutPage extends Component
             }
         }
 
-
-        $address = new Address();
-        $address->first_name = $this->first_name;
-        $address->last_name = $this->last_name;
-        $address->phone = $this->phone;
 
         $orderinfo = new OrderInfo();
         $orderinfo->type_of_paper = $this->type_of_paper;
@@ -247,7 +207,7 @@ class CheckoutPage extends Component
             Stripe::setApiKey(env('STRIPE_SECRET'));
             $sessionCheckout = Session::create([
                 'payment_method_types' => ['card'],
-                'customer_email' => auth()->user()->email,
+                'customer_email' => $this->email_address,
                 'line_items' => $line_items,
                 'mode' => 'payment',
                 'success_url' => route('success').'?session_id={CHECKOUT_SESSION_ID}',
@@ -260,25 +220,17 @@ class CheckoutPage extends Component
         }
 
         $order->save();
-        $address->order_id = $order->id;
-        $address->save();
         $orderinfo->order_id = $order->id;
         $orderinfo->save();
-        $order->items()->createMany($cart_items);
-        CartManagement::clearCartItems();
         // Mail::to(request()->user())->send(new OrderPlaced($order));
         return redirect($redirect_url);
     }
 
     public function render()
     {
-        $cart_items = CartManagement::getAllCartItemsFromCookie();
-        $grand_total = CartManagement::calculateGrandTotal($cart_items);
         return view(
             'livewire.checkout-page',
             [
-                'cart_items' => $cart_items,
-                'grand_total' => $grand_total,
                 'order_settings' => setting()
             ]
         );

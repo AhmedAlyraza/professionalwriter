@@ -13,26 +13,26 @@
                     <div class="mt-4 mb-6">
                         <div class="grid grid-cols-3 gap-4">
                             <div>
-                                <label class="block mb-1 text-gray-700 dark:text-white" for="first_name">
-                                    First Name
+                                <label class="block mb-1 text-gray-700 dark:text-white" for="full_name">
+                                    Full Name
                                 </label>
-                                <input wire:model="first_name"
-                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('first_name') border-red-500 @enderror"
-                                    id="first_name" type="text">
+                                <input wire:model="full_name"
+                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('full_name') border-red-500 @enderror"
+                                    id="full_name" type="text">
                                 </input>
-                                @error('first_name')
+                                @error('full_name')
                                     <div class="text-sm text-red-500">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div>
-                                <label class="block mb-1 text-gray-700 dark:text-white" for="last_name">
-                                    Last Name
+                                <label class="block mb-1 text-gray-700 dark:text-white" for="email_address">
+                                    Email Address
                                 </label>
-                                <input wire:model="last_name"
-                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('last_name') border-red-500 @enderror"
-                                    id="last_name" type="text">
+                                <input wire:model="email_address"
+                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('email_address') border-red-500 @enderror"
+                                    id="email_address" type="email">
                                 </input>
-                                @error('last_name')
+                                @error('email_address')
                                     <div class="text-sm text-red-500">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -456,37 +456,6 @@
                         <span wire:loading.remove>Place Order</span>
                         <span wire:loading>Processing...</span>
                     </button>
-                    <div class="hidden p-4 mt-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                        <div class="mb-2 text-xl font-bold text-gray-700 underline dark:text-white">
-                            BASKET SUMMARY
-                        </div>
-                        <ul class="divide-y divide-gray-200 dark:divide-gray-700" role="list">
-                            @foreach ($cart_items as $ci)
-                                <li class="py-3 sm:py-4" wire:key="{{ $ci['product_id'] }}">
-                                    <div class="flex items-center">
-                                        <div class="flex-shrink-0">
-                                            <img alt="{{ $ci['name'] }}" class="w-12 h-12 rounded-full"
-                                                src="{{ url('storage', $ci['image']) }}">
-                                            </img>
-                                        </div>
-                                        <div class="flex-1 min-w-0 ms-4">
-                                            <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
-                                                {{ $ci['name'] }}
-                                            </p>
-                                            <p class="text-sm text-gray-500 truncate dark:text-gray-400">
-                                                Quantity: {{ $ci['quantity'] }}
-                                            </p>
-                                        </div>
-                                        <div
-                                            class="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-                                            {{ Number::currency($ci['total_amount'], 'GBP') }}
-                                        </div>
-                                    </div>
-                                </li>
-                            @endforeach
-
-                        </ul>
-                    </div>
                 </div>
             </div>
         </div>

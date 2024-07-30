@@ -11,13 +11,14 @@ class Order extends Model
 
     protected $fillable = [
         'user_id',
+        'full_name',
+        'phone',
+        'email',
         'grand_total',
         'payment_method',
         'payment_status',
         'status',
         'currency',
-        'shipping_amount',
-        'shipping_method',
         'notes',
     ];
 

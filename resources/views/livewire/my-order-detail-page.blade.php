@@ -25,7 +25,7 @@
                         </p>
                     </div>
                     <div class="flex items-center mt-1 gap-x-2">
-                        <div>{{ $address->full_name }}</div>
+                        <div>{{ $order->full_name }}</div>
                     </div>
                 </div>
             </div>
@@ -174,53 +174,6 @@
 
     <div class="flex flex-col gap-4 mt-4 md:flex-row">
         <div class="md:w-3/4">
-            <div class="hidden p-6 mb-4 overflow-x-auto bg-white rounded-lg shadow-md">
-                <table class="w-full">
-                    <thead>
-                        <tr>
-                            <th class="font-semibold text-left">Product</th>
-                            <th class="font-semibold text-left">Price</th>
-                            <th class="font-semibold text-left">Quantity</th>
-                            <th class="font-semibold text-left">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-
-                        @foreach ($order_items as $item)
-                            <tr wire:key="{{ $item->id }}">
-                                <td class="py-4">
-                                    <div class="flex items-center">
-                                        <img class="w-16 h-16 mr-4"
-                                            src="{{ url('storage', $item->product->images[0]) }}"
-                                            alt="{{ $item->product->name }}">
-                                        <span class="font-semibold">{{ $item->product->name }}</span>
-                                    </div>
-                                </td>
-                                <td class="py-4">{{ Number::currency($item->unit_amount) }}</td>
-                                <td class="py-4">
-                                    <span class="w-8 text-center">{{ $item->quantity }}</span>
-                                </td>
-                                <td class="py-4">{{ Number::currency($item->total_amount) }}</td>
-                            </tr>
-                        @endforeach
-
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="hidden p-6 mb-4 overflow-x-auto bg-white rounded-lg shadow-md">
-                <h1 class="mb-3 font-bold font-3xl text-slate-500">Shipping Address</h1>
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p>{{ $address->street_address }}</p>
-                        <p>{{ $address->city }}, {{ $address->state }} {{ $address->zip_code }}</p>
-                    </div>
-                    <div>
-                        <p class="font-semibold">Phone:</p>
-                        <p>{{ $address->phone }}</p>
-                    </div>
-                </div>
-            </div>
             <div class="p-6 mb-4 overflow-x-auto bg-white rounded-lg shadow-md">
                 <h2 class="mb-3 text-xl font-bold text-slate-500">Order Information</h2>
                 <div class="grid grid-cols-3 gap-8 mb-6">
@@ -296,22 +249,13 @@
                 <h2 class="mb-4 text-lg font-semibold">Summary</h2>
                 <div class="flex justify-between mb-2">
                     <span>Subtotal</span>
-                    <span>{{ Number::currency($item->order->grand_total) }}</span>
+                    <span>{{ Number::currency($order->grand_total) }}</span>
                 </div>
-                {{-- <div class="flex justify-between mb-2">
-                    <span>Taxes</span>
-                    <span>{{ Number::currency(0) }}</span>
-                </div>
-                <div class="flex justify-between mb-2">
-                    <span>Shipping</span>
-                    <span>{{ Number::currency(0) }}</span>
-                </div> --}}
                 <hr class="my-2">
                 <div class="flex justify-between mb-2">
                     <span class="font-semibold">Grand Total</span>
-                    <span class="font-semibold">{{ Number::currency($item->order->grand_total) }}</span>
+                    <span class="font-semibold">{{ Number::currency($order->grand_total) }}</span>
                 </div>
-
             </div>
         </div>
     </div>
