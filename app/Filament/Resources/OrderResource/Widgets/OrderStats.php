@@ -15,8 +15,8 @@ class OrderStats extends BaseWidget
         return [
             Stat::make('New Orders', Order::query()->where('status', 'new')->count()),
             Stat::make('Order Processing', Order::query()->where('status', 'procesing')->count()),
-            Stat::make('Order Shipped', Order::query()->where('status', 'shipped')->count()),
-            Stat::make('Average Price', 'GBP ' . number_format(Order::query()->avg('grand_total'), 2))
+            Stat::make('Order Delivered', Order::query()->where('status', 'delivered')->count()),
+            Stat::make('Average Price', '£' . number_format(Order::query()->avg('grand_total'), 2))
         ];
     }
 }

@@ -17,9 +17,22 @@ class SuccessPage extends Component
     #[Url]
     public $session_id;
 
+    #[Url]
+    public $order_id;
+
+
+    public function mount()
+    {
+        if(!$this->order_id){
+            return redirect(route('my-orders'));
+        }else{
+            Order::where('id', $this->order_id)->latest()->firstorFail();
+        }
+    }
+
     public function render()
     {
-        $latest_order = Order::where('user_id', auth()->user()->id)->latest()->first();
+        $latest_order = Order::where('id', $this->order_id)->latest()->first();
 
         if($this->session_id) {
             Stripe::setApiKey(env('STRIPE_SECRET'));

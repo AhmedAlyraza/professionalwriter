@@ -26,16 +26,12 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function items() {
-        return $this->hasMany(OrderItem::class);
-    }
-
-    public function address() {
-        return $this->hasOne(Address::class);
-    }
-
     public function orderinfo() {
         return $this->hasOne(OrderInfo::class);
+    }
+
+    public function orderstripe() {
+        return $this->hasOne(OrderStripe::class);
     }
 
 }

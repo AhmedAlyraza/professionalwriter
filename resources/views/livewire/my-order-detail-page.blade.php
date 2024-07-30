@@ -149,7 +149,7 @@
 
                             if ($order->payment_status == 'pending') {
                                         $payment_status =
-                                            '<span class="px-3 py-1 text-white bg-blue-500 rounded shadow">Pending</span>';
+                                            '<span class="px-3 py-1 text-white bg-red-500 rounded shadow">Pending</span>';
                                     }
 
                                     if ($order->payment_status == 'paid') {
@@ -257,6 +257,13 @@
                     <span class="font-semibold">{{ Number::currency($order->grand_total) }}</span>
                 </div>
             </div>
+            @if($order->payment_status == 'pending' && $order->payment_method == 'stripe' && $order_stripe != null)
+                <button
+                wire:click="pay_now"
+                class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">
+                    <span>Pay Now</span>
+                </button>
+            @endif
         </div>
     </div>
 </div>

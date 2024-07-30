@@ -4,11 +4,8 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\OrderResource\Pages;
 use App\Filament\Resources\OrderResource\RelationManagers;
-use App\Filament\Resources\OrderResource\RelationManagers\AddressRelationManager;
 use App\Filament\Resources\OrderResource\RelationManagers\OrderinfoRelationManager;
-use App\Models\Address;
 use App\Models\Order;
-use App\Models\Product;
 use Faker\Core\Number;
 use Filament\Forms;
 use Filament\Forms\Components\Group;
@@ -175,7 +172,6 @@ class OrderResource extends Resource
     public static function getRelations(): array
     {
         return [
-            AddressRelationManager::class,
             OrderinfoRelationManager::class
         ];
     }

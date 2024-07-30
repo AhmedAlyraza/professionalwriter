@@ -9,6 +9,7 @@ use App\Mail\OrderPlaced;
 use Stripe\Checkout\Session;
 use Livewire\Attributes\Title;
 use App\Models\OrderInfo;
+use App\Models\OrderStripe;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Validate;
 use Livewire\WithFileUploads;
@@ -201,6 +202,12 @@ class CheckoutPage extends Component
         $orderinfo->find_us = $this->find_us;
 
 
+
+        $order->save();
+        $orderinfo->order_id = $order->id;
+        $orderinfo->save();
+        // Mail::to(request()->user())->send(new OrderPlaced($order));
+
         $redirect_url = "";
 
         if ($this->payment_method == 'stripe') {
@@ -210,19 +217,20 @@ class CheckoutPage extends Component
                 'customer_email' => $this->email_address,
                 'line_items' => $line_items,
                 'mode' => 'payment',
-                'success_url' => route('success').'?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' =>  url()->previous(),
+                'success_url' => route('success').'?session_id={CHECKOUT_SESSION_ID}&order_id='. $order->id,
+                'cancel_url' =>  route('cancel').'?order_id='. $order->id,
             ]);
+
+            $order_stripe = new OrderStripe();
+            $order_stripe->order_id = $order->id;
+            $order_stripe->checkout_session_id = $sessionCheckout->id;
+            $order_stripe->save();
 
             $redirect_url = $sessionCheckout->url;
         } else {
             $redirect_url = route('success');
         }
 
-        $order->save();
-        $orderinfo->order_id = $order->id;
-        $orderinfo->save();
-        // Mail::to(request()->user())->send(new OrderPlaced($order));
         return redirect($redirect_url);
     }
 
