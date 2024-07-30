@@ -60,9 +60,10 @@
                                         Type of Paper
                                     </label>
                                     <select wire:model="type_of_paper"
+                                        wire:change="field_change"
                                         class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_paper') border-red-500 @enderror"
                                         id="type_of_paper">
-                                        <option value="">Select One</option>
+                                        <option data-price="0" value="">Select One</option>
                                         @foreach ($order_settings['type_of_paper']['items'] as $item)
                                             <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
                                         @endforeach
@@ -78,6 +79,7 @@
                                         Type of Service
                                     </label>
                                     <select wire:model="type_of_service"
+                                        wire:change="field_change"
                                         class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_service') border-red-500 @enderror"
                                         id="type_of_service">
                                         <option value="">Select One</option>
@@ -96,6 +98,7 @@
                                         Urgency
                                     </label>
                                     <select wire:model="urgency"
+                                        wire:change="field_change"
                                         class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('urgency') border-red-500 @enderror"
                                         id="urgency">
                                         <option value="">Select One</option>
@@ -114,6 +117,7 @@
                                         Quality Level
                                     </label>
                                     <select wire:model="quality_level"
+                                        wire:change="field_change"
                                         class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('quality_level') border-red-500 @enderror"
                                         id="quality_level">
                                         <option value="">Select One</option>
@@ -126,30 +130,13 @@
                                     @enderror
                                 </div>
                                 @endif
-                                @if ($order_settings['no_of_pages']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        No of Pages
-                                    </label>
-                                    <select wire:model="no_of_pages"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
-                                        id="no_of_pages">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['no_of_pages']['items'] as $item)
-                                            <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('no_of_pages')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                @endif
                                 @if ($order_settings['software_service']['active'])
                                 <div>
                                     <label class="block mb-1 text-gray-700 dark:text-white" for="address">
                                         Software Service
                                     </label>
                                     <select wire:model="software_service"
+                                        wire:change="field_change"
                                         class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('software_service') border-red-500 @enderror"
                                         id="software_service">
                                         <option value="">Select One</option>
@@ -162,18 +149,42 @@
                                     @enderror
                                 </div>
                                 @endif
+                                @if ($order_settings['no_of_pages']['active'])
+                                <div>
+                                    <label class="block mb-1 text-gray-700 dark:text-white" for="no_of_pages">
+                                        No of Pages
+                                    </label>
+                                    <select wire:model="no_of_pages"
+                                        wire:change="field_change"
+                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
+                                        id="no_of_pages">
+                                        <option value="">Select One</option>
+
+                                        @for ($i = 1; $i <= $order_settings['no_of_pages']['pages']; $i++)
+                                            <option value="{{$i}}">{{$i}} {{$i == 1 ? 'Page' : 'Pages'}} - {{Number::format($order_settings['no_of_pages']['words']*$i)}} words</option>
+                                        @endfor
+                                    </select>
+                                    @error('no_of_pages')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                @endif
                                 @if ($order_settings['plagiarism_report']['active'])
                                 <div>
                                     <label class="block mb-1 text-gray-700 dark:text-white" for="address">
                                         Plagiarism Report
                                     </label>
                                     <div class="flex py-2">
-                                        @foreach ($order_settings['plagiarism_report']['items'] as $item)
-                                            <div class="flex items-center me-4">
-                                                <input wire:model="plagiarism_report" id="plagiarism-report-{{$loop->index}}" type="radio" value="{{$item['title']}}" data-price="{{$item['price']}}" name="plagiarism-report-group" @if ($item['title'] == 'No') checked @endif class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                                <label for="plagiarism-report-{{$loop->index}}" class="text-sm font-medium text-gray-900 ms-2 dark:text-gray-300">{{$item['title']}}</label>
-                                            </div>
-                                        @endforeach
+                                        <div class="flex items-center me-4">
+                                            <input wire:model="plagiarism_report" wire:change="field_change" id="plagiarism-report-yes" type="radio" value="Yes" name="plagiarism-report-group" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                            <label for="plagiarism-report-yes" class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">Yes <span class="text-xs font-normal">({{Number::currency($order_settings['plagiarism_report']['price'], 'GBP')}} for {{Number::format($order_settings['plagiarism_report']['words'])}} words)</span></label>
+                                        </div>
+                                        <div class="flex items-center me-4">
+                                            <input wire:model="plagiarism_report" wire:change="field_change" id="plagiarism-report-no" type="radio" value="No" name="plagiarism-report-group" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                            <label for="plagiarism-report-no" class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">No</label>
+                                        </div>
+                                        {{-- @foreach ($order_settings['plagiarism_report']['items'] as $item)
+                                        @endforeach --}}
                                     </div>
                                     @error('plagiarism_report')
                                         <div class="text-sm text-red-500">{{ $message }}</div>
@@ -182,11 +193,14 @@
                                 @endif
                                 <div class="col-span-2">
                                     <label class="block mb-1 text-gray-700 dark:text-white" for="attach_files">Attach Files</label>
-                                    <input wire:model="attach_files" class="block w-full px-3 py-2 text-sm text-gray-900 border rounded-lg cursor-pointer dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" id="attach_files" type="file">
+                                    <input wire:model="attach_files" class="block w-full px-3 py-2 text-sm text-gray-900 border rounded-lg cursor-pointer dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" id="attach_files" type="file" accept="application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp" multiple>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-300" id="file_input_help">XLS, XLSX, DOC, DOCX, PPT, PPTX, TXT or IMAGES (MAX. 20 MB).</p>
                                     @error('attach_files')
                                         <div class="text-sm text-red-500">{{ $message }}</div>
                                     @enderror
-                                    {{-- <p class="mt-1 text-sm text-gray-500 dark:text-gray-300" id="file_input_help">SVG, PNG, JPG or GIF (MAX. 800x400px).</p> --}}
+                                    @error('attach_files.*')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
@@ -387,80 +401,92 @@
                 <!-- End Card -->
             </div>
             <div class="col-span-12 md:col-span-12 lg:col-span-4">
-                <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                    <div class="mb-2 text-xl font-bold text-gray-700 underline dark:text-white">
-                        ORDER SUMMARY
-                    </div>
-                    <div class="flex justify-between mb-2 font-bold">
-                        <span>
-                            Subtotal
-                        </span>
-                        <span>
-                            {{ Number::currency($grand_total, 'GBP') }}
-                        </span>
-                    </div>
-                    <div class="flex justify-between mb-2 font-bold">
-                        <span>
-                            Taxes
-                        </span>
-                        <span>
-                            {{ Number::currency(0, 'GBP') }}
-                        </span>
-                    </div>
-                    <div class="flex justify-between mb-2 font-bold">
-                        <span>
-                            Shipping Cost
-                        </span>
-                        <span>
-                            {{ Number::currency(0, 'GBP') }}
-                        </span>
-                    </div>
-                    <hr class="h-1 my-4 rounded bg-slate-400">
-                    <div class="flex justify-between mb-2 font-bold">
-                        <span>
-                            Grand Total
-                        </span>
-                        <span>
-                            {{ Number::currency($grand_total, 'GBP') }}
-                        </span>
-                    </div>
-                    </hr>
-                </div>
-                <button type="submit"
-                    class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">
-                    <span wire:loading.remove>Place Order</span>
-                    <span wire:loading>Processing...</span>
-                </button>
-                <div class="hidden p-4 mt-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                    <div class="mb-2 text-xl font-bold text-gray-700 underline dark:text-white">
-                        BASKET SUMMARY
-                    </div>
-                    <ul class="divide-y divide-gray-200 dark:divide-gray-700" role="list">
-                        @foreach ($cart_items as $ci)
-                            <li class="py-3 sm:py-4" wire:key="{{ $ci['product_id'] }}">
-                                <div class="flex items-center">
-                                    <div class="flex-shrink-0">
-                                        <img alt="{{ $ci['name'] }}" class="w-12 h-12 rounded-full"
-                                            src="{{ url('storage', $ci['image']) }}">
-                                        </img>
-                                    </div>
-                                    <div class="flex-1 min-w-0 ms-4">
-                                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
-                                            {{ $ci['name'] }}
-                                        </p>
-                                        <p class="text-sm text-gray-500 truncate dark:text-gray-400">
-                                            Quantity: {{ $ci['quantity'] }}
-                                        </p>
-                                    </div>
-                                    <div
-                                        class="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
-                                        {{ Number::currency($ci['total_amount'], 'GBP') }}
-                                    </div>
-                                </div>
-                            </li>
-                        @endforeach
+                <div class="lg:sticky lg:top-[90px]">
+                    <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
+                        <div class="mb-2 text-xl font-bold text-gray-700 underline dark:text-white">
+                            ORDER SUMMARY
+                        </div>
+                        <div class="flex justify-between mb-2 font-bold">
+                            <span>
+                                Price per Page
+                            </span>
+                            <span wire:model="calculated_price">
+                                {{-- {{$calculated_price}} --}}
+                                {{ Number::currency($price_per_page, 'GBP') }}
+                            </span>
+                        </div>
 
-                    </ul>
+                        @if($no_of_pages != null)
+                            <div class="flex justify-between mb-2 font-bold">
+                                <span>
+                                    No of Pages
+                                </span>
+                                <span>
+                                    {{ $no_of_pages }} {{$no_of_pages == 1 ? 'Page' : 'Pages'}}
+                                </span>
+                            </div>
+                            {{-- <p class="mt-1 text-sm text-gray-700">(per page {{ Number::currency($price_per_page, 'GBP') }})</p> --}}
+                        @endif
+
+                        @if($plagiarism_report == 'Yes')
+                            <div class="flex justify-between mb-2 font-bold">
+                                <span>
+                                    Plagiarism Report
+                                </span>
+                                <span>
+                                    {{ Number::currency($plag_price, 'GBP') }}
+                                </span>
+                            </div>
+                            {{-- <p class="mt-1 text-sm text-gray-700">(per page {{ Number::currency($price_per_page, 'GBP') }})</p> --}}
+                        @endif
+                        <hr class="h-1 my-4 rounded bg-slate-400">
+                        <div class="flex justify-between mb-2 font-bold">
+                            <span>
+                                Total
+                            </span>
+                            <span>
+                                {{-- {{ Number::currency($grand_total, 'GBP') }} --}}
+                                {{ Number::currency($calculated_price, 'GBP') }}
+                            </span>
+                        </div>
+                        </hr>
+                    </div>
+                    <button type="submit"
+                        class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">
+                        <span wire:loading.remove>Place Order</span>
+                        <span wire:loading>Processing...</span>
+                    </button>
+                    <div class="hidden p-4 mt-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
+                        <div class="mb-2 text-xl font-bold text-gray-700 underline dark:text-white">
+                            BASKET SUMMARY
+                        </div>
+                        <ul class="divide-y divide-gray-200 dark:divide-gray-700" role="list">
+                            @foreach ($cart_items as $ci)
+                                <li class="py-3 sm:py-4" wire:key="{{ $ci['product_id'] }}">
+                                    <div class="flex items-center">
+                                        <div class="flex-shrink-0">
+                                            <img alt="{{ $ci['name'] }}" class="w-12 h-12 rounded-full"
+                                                src="{{ url('storage', $ci['image']) }}">
+                                            </img>
+                                        </div>
+                                        <div class="flex-1 min-w-0 ms-4">
+                                            <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
+                                                {{ $ci['name'] }}
+                                            </p>
+                                            <p class="text-sm text-gray-500 truncate dark:text-gray-400">
+                                                Quantity: {{ $ci['quantity'] }}
+                                            </p>
+                                        </div>
+                                        <div
+                                            class="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
+                                            {{ Number::currency($ci['total_amount'], 'GBP') }}
+                                        </div>
+                                    </div>
+                                </li>
+                            @endforeach
+
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

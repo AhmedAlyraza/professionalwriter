@@ -2,7 +2,9 @@
 namespace App\Filament\Pages\Settings;
 
 use Closure;
+use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Tabs\Tab;
 use Filament\Forms\Components\TextInput;
@@ -121,18 +123,17 @@ class Settings extends BaseSettings
                                         Toggle::make('no_of_pages.active')
                                             ->required()
                                             ->default(true),
-                                        Repeater::make('no_of_pages.items')
+                                        Section::make('No of Pages')
                                         ->label("Item")
                                         ->schema([
-                                            TextInput::make('title')
+                                            TextInput::make('no_of_pages.pages')
+                                                ->label('Total number of pages')
                                                 ->required()
                                                 ->columnSpan(6),
 
-                                                TextInput::make('price')
-                                                ->numeric()
+                                            TextInput::make('no_of_pages.words')
+                                                ->label('No of words in each page')
                                                 ->required()
-                                                ->prefix('GBP')
-                                                ->default(0)
                                                 ->columnSpan(6),
 
                                         ])->columns(12)
@@ -165,21 +166,24 @@ class Settings extends BaseSettings
                                         Toggle::make('plagiarism_report.active')
                                             ->required()
                                             ->default(true),
-                                        Repeater::make('plagiarism_report.items')
-                                        ->label("Item")
-                                        ->schema([
-                                            TextInput::make('title')
-                                                ->required()
-                                                ->columnSpan(6),
+                                        Section::make('Plagiarism Report')
+                                            ->label("Item")
+                                            ->schema([
+                                                TextInput::make('plagiarism_report.words')
+                                                    ->label('Number of words')
+                                                    ->required()
+                                                    ->numeric()
+                                                    ->columnSpan(6),
 
-                                                TextInput::make('price')
-                                                ->numeric()
-                                                ->required()
-                                                ->prefix('GBP')
-                                                ->default(0)
-                                                ->columnSpan(6),
+                                                TextInput::make('plagiarism_report.price')
+                                                    ->label('Price')
+                                                    ->numeric()
+                                                    ->required()
+                                                    ->prefix('GBP')
+                                                    ->default(0)
+                                                    ->columnSpan(6),
 
-                                        ])->columns(12)
+                                            ])->columns(12)
                                     ]),
                             ]),
                         ]),
@@ -256,7 +260,7 @@ class Settings extends BaseSettings
                                         ->required()
                                         ->default(true),
                                     TextInput::make('required_references.last_number')
-                                        ->label('Last Number')
+                                        ->label('Total number of Required References')
                                         ->required()
                                         ->numeric()
                                         ->inputMode('decimal')
@@ -284,7 +288,7 @@ class Settings extends BaseSettings
                                 ]),
                         ])
                     ]),
-            ])->contained(false)->activeTab(2)
+            ])->contained(false)->activeTab(1)
         ];
     }
 }

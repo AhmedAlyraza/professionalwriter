@@ -63,7 +63,7 @@ class OrderinfoRelationManager extends RelationManager
                 ->multiple()
                 ->directory('order-attachments')
                 ->acceptedFileTypes([
-                    'application/vnd.ms-excel',
+                        'application/vnd.ms-excel',
                         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                         'application/msword',
                         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',

@@ -67,6 +67,7 @@ class ProductResource extends Resource
                             ->multiple()
                             ->directory('products')
                             ->maxFiles(5)
+                            ->panelLayout('grid')
                             ->reorderable(),
                     ])
                 ])->columnSpan(2),
@@ -162,18 +163,20 @@ class ProductResource extends Resource
                 ->indicator('Brand'),
 
             ])
-
+            ->headerActions([
+                // Tables\Actions\CreateAction::make(),
+            ])
             ->actions([
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\EditAction::make(),
                     Tables\Actions\ViewAction::make(),
-                    Tables\Actions\DeleteAction::make(),
+                    // Tables\Actions\DeleteAction::make(),
                 ])
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+                // Tables\Actions\BulkActionGroup::make([
+                    // Tables\Actions\DeleteBulkAction::make(),
+                // ]),
             ]);
     }
 
