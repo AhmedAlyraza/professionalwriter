@@ -97,11 +97,6 @@
                                     '<span class="px-3 py-1 text-white bg-yellow-500 rounded shadow">Processing</span>';
                             }
 
-                            if ($order->status == 'shipped') {
-                                $status =
-                                    '<span class="px-3 py-1 text-white bg-green-500 rounded shadow">Shipped</span>';
-                            }
-
                             if ($order->status == 'delivered') {
                                 $status =
                                     '<span class="px-3 py-1 text-white bg-green-600 rounded shadow">Delivered</span>';

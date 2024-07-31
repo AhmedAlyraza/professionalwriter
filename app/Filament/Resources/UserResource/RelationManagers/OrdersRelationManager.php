@@ -45,14 +45,12 @@ class OrdersRelationManager extends RelationManager
                 ->color(fn (string $state):string => match($state){
                     'new' => 'info',
                     'procesing' => 'warning',
-                    'shipped' => 'success',
                     'delivered' => 'success',
                     'cancelled' => 'danger'
                 })
                 ->icon(fn (string $state):string => match($state){
                     'new' => 'heroicon-m-sparkles',
                     'procesing' => 'heroicon-m-arrow-path',
-                    'shipped' => 'heroicon-m-truck',
                     'delivered' => 'heroicon-m-check-badge',
                     'cancelled' => 'heroicon-m-x-circle'
                 })

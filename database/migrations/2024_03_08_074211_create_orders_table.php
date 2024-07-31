@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('grand_total', 10, 2)->nullable();
             $table->string('payment_method')->nullable();
             $table->string('payment_status')->nullable();
-            $table->enum('status', ['new', 'procesing', 'shipped', 'delivered', 'cancelled'])->default('new');
+            $table->enum('status', ['new', 'procesing', 'delivered', 'cancelled'])->default('new');
             $table->string('currency')->nullable();
             $table->foreignId('coupon_id')->nullable()->constrained('coupons');
             $table->text('notes')->nullable();

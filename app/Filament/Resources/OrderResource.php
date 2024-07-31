@@ -46,12 +46,26 @@ class OrderResource extends Resource
             ->schema([
                 Group::make()->schema([
                     Section::make('Order Information')->schema([
-                        Select::make('user_id')
-                            ->label('Customer')
-                            ->relationship('user', 'name')
-                            ->searchable()
-                            ->preload()
+                        // Select::make('user_id')
+                        //     ->label('Customer')
+                        //     ->relationship('user', 'name')
+                        //     ->searchable()
+                        //     ->preload()
+                        //     ->required(),
+
+                        TextInput::make('full_name')
+                            ->label('Full Name')
                             ->required(),
+
+                        TextInput::make('email')
+                            ->label('Email Address')
+                            ->required()
+                            ->email(),
+
+                        TextInput::make('phone')
+                            ->label('Phone Number')
+                            ->required()
+                            ->tel(),
 
                         Select::make('payment_method')
                             ->options([
@@ -76,28 +90,37 @@ class OrderResource extends Resource
                             ->options([
                                 'new' => 'New',
                                 'procesing' => 'Processing',
-                                'shipped' => 'Shipped',
                                 'delivered' => 'Delivered',
                                 'cancelled' => 'Cancelled'
                             ])
                             ->colors([
                                 'new' => 'info',
                                 'procesing' => 'warning',
-                                'shipped' => 'success',
                                 'delivered' => 'success',
                                 'cancelled' => 'danger'
                             ])
                             ->icons([
                                 'new' => 'heroicon-o-shopping-bag',
                                 'procesing' => 'heroicon-m-arrow-path',
-                                'shipped' => 'heroicon-m-truck',
                                 'delivered' => 'heroicon-m-check-badge',
                                 'cancelled' => 'heroicon-m-x-circle'
                             ]),
 
+
+                        TextInput::make('grand_total')
+                            ->label('Grand Total')
+                            ->numeric()
+                            ->required()
+                            ->prefix('GBP'),
+
+                        Select::make('order_id')
+                            ->label('Coupon Used')
+                            ->relationship('coupon', 'code')
+                            ->preload(),
+
                         Textarea::make('notes')
                             ->columnSpanFull()
-                    ])->columns(2),
+                    ])->columns(3),
 
                 ])->columnSpanFull()
             ]);
@@ -122,18 +145,25 @@ class OrderResource extends Resource
                 TextColumn::make('payment_method')
                 ->sortable()
                 ->searchable()
+                ->formatStateUsing(fn (string $state): string => ucwords($state))
                 ->label('Payment Method'),
 
                 TextColumn::make('payment_status')
                 ->sortable()
                 ->searchable()
-                ->label('Payment Status'),
+                ->label('Payment Status')
+                ->badge()
+                ->formatStateUsing(fn (string $state): string => ucwords($state))
+                ->color(fn (string $state):string => match($state){
+                    'pending' => 'warning',
+                    'paid' => 'success',
+                    'failed' => 'danger'
+                }),
 
                 SelectColumn::make('status')
                 ->options([
                     'new' => 'New',
                     'procesing' => 'Processing',
-                    'shipped' => 'Shipped',
                     'delivered' => 'Delivered',
                     'cancelled' => 'Cancelled'
                 ])

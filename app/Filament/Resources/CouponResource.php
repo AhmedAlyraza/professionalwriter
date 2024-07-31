@@ -83,6 +83,7 @@ class CouponResource extends Resource
                 TextColumn::make('discount_type')
                     ->sortable()
                     ->searchable()
+                    ->formatStateUsing(fn (string $state): string => ucwords($state))
                     ->label('Discount Type'),
 
                 TextColumn::make('discount_value')
