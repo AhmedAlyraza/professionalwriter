@@ -6,6 +6,7 @@ use Stripe\Stripe;
 use App\Models\Order;
 use Livewire\Component;
 use App\Mail\OrderPlaced;
+use App\Models\Coupon;
 use Stripe\Checkout\Session;
 use Livewire\Attributes\Title;
 use App\Models\OrderInfo;
@@ -13,6 +14,8 @@ use App\Models\OrderStripe;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Validate;
 use Livewire\WithFileUploads;
+
+use function Filament\Support\format_number;
 
 #[Title('Order Form')]
 
@@ -67,14 +70,18 @@ class CheckoutPage extends Component
     public $calculated_price = 0;
     public $price_per_page = 0;
     public $plag_price = 0;
+    public $subtotal = 0;
 
-    // public $settings = setting();
+    public $coupon_code;
+    public $coupon_disabled = true;
+    public $discounted_price = null;
+    public $coupon_used = null;
 
 
 
 
     public function mount() {
-
+        // dd(format_number((25000)));
     }
 
     public function field_change() {
@@ -141,7 +148,43 @@ class CheckoutPage extends Component
         }
 
 
+        $this->coupon_disabled = false;
+        $this->subtotal = $pricing;
         $this->calculated_price = $pricing;
+    }
+
+    public function discount(){
+        $this->validate([
+            'coupon_code' => 'required'
+        ]);
+
+        $coupon = Coupon::where('code', $this->coupon_code)->first();
+
+        if($this->discounted_price == null){
+            if($coupon != null){
+                if($coupon->active){
+
+                    if($coupon->discount_type == 'fixed'){
+                        $this->discounted_price = $coupon->discount_value;
+                    }
+                    else if($coupon->discount_type == 'percentage'){
+                        $this->discounted_price = $this->calculated_price * ($coupon->discount_value / 100);
+                    }
+                    $this->calculated_price = $this->calculated_price - $this->discounted_price;
+                    $this->coupon_disabled = true;
+                    $this->coupon_used = $coupon;
+
+                }else{
+                    $this->addError('coupon_code', 'Invalid Code');
+                }
+            }else{
+                $this->addError('coupon_code', 'Invalid Code');
+            }
+        }
+        // dd($this->coupon_used->id);
+
+        // $this->coupon_code->error = 'abc';
+        // dd($coupon->discount_type);
     }
 
     public function placeOrder()
@@ -171,6 +214,7 @@ class CheckoutPage extends Component
         $order->payment_status = 'pending';
         $order->status = 'new';
         $order->currency = 'gbp';
+        $order->coupon_id = $this->coupon_used ? $this->coupon_used->id : null;
         $order->notes = 'Order placed by ' . $this->full_name;
 
         $attach_files_path = [];
@@ -182,13 +226,19 @@ class CheckoutPage extends Component
             }
         }
 
+        if($this->coupon_used){
+            $coupon = Coupon::where('code', $this->coupon_code)->first();
+            $coupon->used = $coupon->used + 1;
+        }
+
+        $no_of_pages_formated = $this->no_of_pages . $this->no_of_pages == 1 ? ' Page - (' : ' Pages - (' . format_number($this->no_of_pages * setting('no_of_pages.words')) . ')';
 
         $orderinfo = new OrderInfo();
         $orderinfo->type_of_paper = $this->type_of_paper;
         $orderinfo->type_of_service = $this->type_of_service;
         $orderinfo->urgency = $this->urgency;
         $orderinfo->quality_level = $this->quality_level;
-        $orderinfo->no_of_pages = $this->no_of_pages;
+        $orderinfo->no_of_pages = $no_of_pages_formated;
         $orderinfo->software_service = $this->software_service;
         $orderinfo->plagiarism_report = $this->plagiarism_report;
         $orderinfo->subject_area = $this->subject_area;
@@ -206,6 +256,7 @@ class CheckoutPage extends Component
         $order->save();
         $orderinfo->order_id = $order->id;
         $orderinfo->save();
+        $coupon ->save();
         // Mail::to(request()->user())->send(new OrderPlaced($order));
 
         $redirect_url = "";
@@ -228,7 +279,7 @@ class CheckoutPage extends Component
 
             $redirect_url = $sessionCheckout->url;
         } else {
-            $redirect_url = route('success');
+            $redirect_url = route('success').'?order_id='. $order->id;
         }
 
         return redirect($redirect_url);

@@ -43,6 +43,9 @@ class MyOrderDetailPage extends Component
         $orderinfo = OrderInfo::where('order_id', $this->order_id)->first();
         $order_stripe = OrderStripe::where('order_id', $this->order_id)->first();
 
+        // $coupon = Order::find(1);
+        // dd($order->coupon);
+
         return view('livewire.my-order-detail-page', [
             'order' => $order,
             'orderinfo' => $orderinfo,

@@ -50,7 +50,7 @@
                       <p class="text-base leading-4 text-gray-800 dark:text-gray-400">Subtotal</p>
                       <p class="text-base leading-4 text-gray-600 dark:text-gray-400">{{ Number::currency($order->grand_total) }}</p>
                     </div>
-                    <div class="flex items-center justify-between w-full">
+                    <div class="flex items-center justify-between hidden w-full">
                       <p class="text-base leading-4 text-gray-800 dark:text-gray-400">Discount
                       </p>
                       <p class="text-base leading-4 text-gray-600 dark:text-gray-400">{{ Number::currency(0) }}</p>

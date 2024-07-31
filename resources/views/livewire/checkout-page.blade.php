@@ -161,7 +161,7 @@
                                         <option value="">Select One</option>
 
                                         @for ($i = 1; $i <= $order_settings['no_of_pages']['pages']; $i++)
-                                            <option value="{{$i}}">{{$i}} {{$i == 1 ? 'Page' : 'Pages'}} - {{Number::format($order_settings['no_of_pages']['words']*$i)}} words</option>
+                                            <option value="{{$i}}">{{$i}} {{$i == 1 ? 'Page' : 'Pages'}} - ({{Number::format($order_settings['no_of_pages']['words']*$i)}} words)</option>
                                         @endfor
                                     </select>
                                     @error('no_of_pages')
@@ -403,7 +403,7 @@
             <div class="col-span-12 md:col-span-12 lg:col-span-4">
                 <div class="lg:sticky lg:top-[90px]">
                     <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                        <div class="mb-2 text-xl font-bold text-gray-700 underline dark:text-white">
+                        <div class="mb-2 text-lg font-semibold dark:text-white">
                             ORDER SUMMARY
                         </div>
                         <div class="flex justify-between mb-2 font-bold">
@@ -425,7 +425,6 @@
                                     {{ $no_of_pages }} {{$no_of_pages == 1 ? 'Page' : 'Pages'}}
                                 </span>
                             </div>
-                            {{-- <p class="mt-1 text-sm text-gray-700">(per page {{ Number::currency($price_per_page, 'GBP') }})</p> --}}
                         @endif
 
                         @if($plagiarism_report == 'Yes')
@@ -437,19 +436,55 @@
                                     {{ Number::currency($plag_price, 'GBP') }}
                                 </span>
                             </div>
-                            {{-- <p class="mt-1 text-sm text-gray-700">(per page {{ Number::currency($price_per_page, 'GBP') }})</p> --}}
+                        @endif
+                        <div class="flex justify-between mb-2 font-bold">
+                            <span>
+                                Subtotal
+                            </span>
+                            <span>
+                                {{ Number::currency($subtotal, 'GBP') }}
+                            </span>
+                        </div>
+                        @if($discounted_price)
+                            <div class="flex justify-between mb-2 font-bold text-green-600">
+                                <div class="flex items-center gap-2">
+                                    Discount <div class="flex items-center gap-1 px-2 py-1 text-sm font-medium text-white bg-green-600 rounded"><x-heroicon-o-tag class="w-5 h-5 text-white -scale-x-100 " />{{$coupon_code}}</div>
+                                </div>
+                                <span>
+                                    - {{ Number::currency($discounted_price, 'GBP') }}
+                                </span>
+                            </div>
                         @endif
                         <hr class="h-1 my-4 rounded bg-slate-400">
                         <div class="flex justify-between mb-2 font-bold">
                             <span>
-                                Total
+                                Grand Total
                             </span>
                             <span>
-                                {{-- {{ Number::currency($grand_total, 'GBP') }} --}}
                                 {{ Number::currency($calculated_price, 'GBP') }}
                             </span>
                         </div>
                         </hr>
+                    </div>
+                    <div class="p-4 mt-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
+                        <div class="mb-2 text-lg font-semibold dark:text-white">
+                            APPLY COUPON
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="w-full">
+                                <input wire:model="coupon_code"
+                                    @if($coupon_disabled) disabled @endif
+                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed @error('coupon_code') border-red-500 @enderror"
+                                    id="coupon_code" type="text">
+                                </input>
+                                @error('coupon_code')
+                                    <div class="text-sm text-red-500">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <button type="button" wire:click='discount' @if($coupon_disabled) disabled @endif class="px-4 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                            </div>
+                        </div>
                     </div>
                     <button type="submit"
                         class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">

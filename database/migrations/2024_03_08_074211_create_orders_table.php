@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete()->nullable();
+            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->string('full_name')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('payment_status')->nullable();
             $table->enum('status', ['new', 'procesing', 'shipped', 'delivered', 'cancelled'])->default('new');
             $table->string('currency')->nullable();
+            $table->foreignId('coupon_id')->nullable()->constrained('coupons');
             $table->text('notes')->nullable();
             $table->timestamps();
         });

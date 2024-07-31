@@ -19,6 +19,7 @@ class Order extends Model
         'payment_status',
         'status',
         'currency',
+        'coupon_id',
         'notes',
     ];
 
@@ -32,6 +33,10 @@ class Order extends Model
 
     public function orderstripe() {
         return $this->hasOne(OrderStripe::class);
+    }
+
+    public function coupon() {
+        return $this->belongsTo(Coupon::class);
     }
 
 }
