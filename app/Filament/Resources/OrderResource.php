@@ -3,31 +3,20 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\OrderResource\Pages;
-use App\Filament\Resources\OrderResource\RelationManagers;
 use App\Filament\Resources\OrderResource\RelationManagers\OrderinfoRelationManager;
 use App\Models\Order;
-use Faker\Core\Number;
-use Filament\Forms;
 use Filament\Forms\Components\Group;
-use Filament\Forms\Components\Hidden;
-use Filament\Forms\Components\Placeholder;
-use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Illuminate\Support\Number as SupportNumber;
 
 use function Laravel\Prompts\select;
 
@@ -38,7 +27,10 @@ class OrderResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
 
     //for sorting sidebar
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 1;
+
+    //for group navigation
+    protected static ?string $navigationGroup = 'Shop';
 
     public static function form(Form $form): Form
     {
@@ -129,11 +121,17 @@ class OrderResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultPaginationPageOption(10)
+            ->defaultSort('created_at', 'desc')
             ->columns([
+                TextColumn::make('id')
+                ->label('Order ID')
+                ->searchable(),
+
                 TextColumn::make('user.name')
                 ->sortable()
                 ->searchable()
-                ->label('User Name'),
+                ->label('Customer'),
 
                 TextColumn::make('grand_total')
                 ->numeric()
@@ -141,6 +139,17 @@ class OrderResource extends Resource
                 ->searchable()
                 ->money()
                 ->label('Grand Total'),
+
+                SelectColumn::make('status')
+                ->options([
+                    'new' => 'New',
+                    'procesing' => 'Processing',
+                    'delivered' => 'Delivered',
+                    'cancelled' => 'Cancelled'
+                ])
+                ->label('Status')
+                ->searchable()
+                ->sortable(),
 
                 TextColumn::make('payment_method')
                 ->sortable()
@@ -160,26 +169,11 @@ class OrderResource extends Resource
                     'failed' => 'danger'
                 }),
 
-                SelectColumn::make('status')
-                ->options([
-                    'new' => 'New',
-                    'procesing' => 'Processing',
-                    'delivered' => 'Delivered',
-                    'cancelled' => 'Cancelled'
-                ])
-                ->label('Order Status')
-                ->searchable()
-                ->sortable(),
-
                 TextColumn::make('created_at')
+                ->label('Order Date')
                 ->dateTime()
                 ->sortable()
-                ->toggleable(isToggledHiddenByDefault: true),
-
-                TextColumn::make('updated_at')
-                ->dateTime()
-                ->sortable()
-                ->toggleable(isToggledHiddenByDefault: true),
+                ->searchable()
 
             ])
             ->filters([
@@ -208,7 +202,8 @@ class OrderResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
-        return static::getModel()::count();
+        return Order::query()->where('status', 'new')->count();
+
     }
 
     public static function getPages(): array

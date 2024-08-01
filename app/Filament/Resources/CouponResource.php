@@ -24,7 +24,13 @@ class CouponResource extends Resource
 {
     protected static ?string $model = Coupon::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-tag';
+
+    //for group navigation
+    protected static ?string $navigationGroup = 'Shop';
+
+    //for sorting sidebar
+    protected static ?int $navigationSort = 3;
 
     public static function form(Form $form): Form
     {

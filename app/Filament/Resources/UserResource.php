@@ -29,7 +29,10 @@ class UserResource extends Resource
     protected static ?string $navigationLabel = 'Customers';
 
     //for sorting sidebar
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
+
+    //for group navigation
+    protected static ?string $navigationGroup = 'Shop';
 
     public static function form(Form $form): Form
     {

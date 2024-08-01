@@ -3,6 +3,7 @@
 namespace App\Livewire\Partials;
 
 use App\Helpers\CartManagement;
+use App\Models\Service;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
@@ -21,6 +22,9 @@ class Navbar extends Component
 
     public function render()
     {
-        return view('livewire.partials.navbar');
+        $services = Service::get();
+        return view('livewire.partials.navbar', [
+            'services' => $services
+        ]);
     }
 }

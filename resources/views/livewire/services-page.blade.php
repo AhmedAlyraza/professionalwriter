@@ -1,0 +1,39 @@
+<div class="w-full px-4 py-10 pb-24 mx-auto sm:px-6 lg:px-8">
+    <div class="container">
+
+        <h1 class="mb-8 text-3xl font-bold text-center">Our Services</h1>
+
+        <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+            @foreach ($services as $service)
+                <a class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                    href="/services/{{ $service->slug }}" wire:key="{{ $service->id }}">
+                    <div class="p-4 md:p-6">
+                        <div class="overflow-hidden min-h-60 max-h-60">
+                            <img class="object-cover w-full transition-all duration-200 min-h-60 max-h-60 group-hover:scale-105"
+                                src="{{ url('storage', $service->image) }}"
+                                alt="{{ $service->title }}" />
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="">
+                                <h3
+                                    class="text-2xl font-semibold text-gray-800 group-hover:text-blue-600 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                    {{ $service->title }}
+                                </h3>
+                            </div>
+                            <div class="">
+                                <svg class="flex-shrink-0 w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24"
+                                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            @endforeach
+
+
+
+        </div>
+    </div>
+</div>

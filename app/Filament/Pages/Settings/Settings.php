@@ -12,15 +12,15 @@ use Filament\Forms\Components\Toggle;
 use Outerweb\FilamentSettings\Filament\Pages\Settings as BaseSettings;
 
 class Settings extends BaseSettings
+
+
 {
-    public static function getNavigationLabel(): string
-    {
-        return 'Order Form Settings';
-    }
-    public function getTitle(): string
-    {
-        return 'Order Form Settings';
-    }
+    //for group navigation
+    protected static ?string $navigationGroup = 'Shop';
+
+    //for sorting sidebar
+    protected static ?int $navigationSort = 4;
+
     public function schema(): array|Closure
     {
         return [

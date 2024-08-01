@@ -9,12 +9,16 @@ use App\Livewire\CheckoutPage;
 use App\Livewire\HomePage;
 use App\Livewire\MyOrderDetailPage;
 use App\Livewire\MyOrdersPage;
+use App\Livewire\ServiceDetailPage;
+use App\Livewire\ServicesPage;
 use App\Livewire\SuccessPage;
 use Illuminate\Support\Facades\Route;
 
 
 
 Route::get('/', HomePage::class);
+Route::get('/services', ServicesPage::class);
+Route::get('/services/{slug}', ServiceDetailPage::class);
 
 
 Route::middleware('guest')->group(function () {
