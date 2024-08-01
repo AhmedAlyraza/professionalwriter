@@ -4,6 +4,8 @@ use App\Livewire\Auth\ForgotPasswordPage;
 use App\Livewire\Auth\LoginPage;
 use App\Livewire\Auth\RegisterPage;
 use App\Livewire\Auth\ResetPasswordPage;
+use App\Livewire\BlogDetailPage;
+use App\Livewire\BlogPage;
 use App\Livewire\CancelPage;
 use App\Livewire\CheckoutPage;
 use App\Livewire\HomePage;
@@ -17,8 +19,12 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', HomePage::class);
+
 Route::get('/services', ServicesPage::class);
 Route::get('/services/{slug}', ServiceDetailPage::class);
+
+Route::get('/blog', BlogPage::class);
+Route::get('/blog/{slug}', BlogDetailPage::class);
 
 
 Route::middleware('guest')->group(function () {
