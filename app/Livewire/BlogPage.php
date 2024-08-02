@@ -5,20 +5,23 @@ namespace App\Livewire;
 use App\Models\Post;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 #[Title('Blog - Professional Writer')]
 
 class BlogPage extends Component
 {
 
+    use WithPagination;
+
     public function render()
     {
-        $posts = Post::where('is_active', 1)->get();
+        $posts = Post::query()->where('is_active', 1);
 
 
         return view('livewire.blog-page',
         [
-            'posts' => $posts
+            'posts' => $posts->paginate(10)
         ]);
     }
 }

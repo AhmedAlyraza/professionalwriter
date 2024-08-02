@@ -21,3 +21,8 @@
 .service-content figcaption{
     display: none;
 }
+
+.pagination-container nav p {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}

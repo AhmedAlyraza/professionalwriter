@@ -4,6 +4,7 @@ use App\Livewire\Auth\ForgotPasswordPage;
 use App\Livewire\Auth\LoginPage;
 use App\Livewire\Auth\RegisterPage;
 use App\Livewire\Auth\ResetPasswordPage;
+use App\Livewire\BlogCategoryPage;
 use App\Livewire\BlogDetailPage;
 use App\Livewire\BlogPage;
 use App\Livewire\CancelPage;
@@ -25,6 +26,7 @@ Route::get('/services/{slug}', ServiceDetailPage::class);
 
 Route::get('/blog', BlogPage::class);
 Route::get('/blog/{slug}', BlogDetailPage::class);
+Route::get('/blog-category/{slug}', BlogCategoryPage::class);
 
 
 Route::middleware('guest')->group(function () {

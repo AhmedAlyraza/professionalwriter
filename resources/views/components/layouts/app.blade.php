@@ -10,7 +10,7 @@
     @livewireStyles
 </head>
 
-<body class="bg-slate-50 dark:bg-slate-700">
+<body class="bg-white dark:bg-slate-700">
     @livewire('partials.navbar')
     <main>
         {{ $slot }}
