@@ -1,6 +1,19 @@
 <div class="w-full px-4 py-10 pb-24 mx-auto article-page post-page sm:px-6 lg:px-8">
     <div class="container">
-        <h1 class="mb-4 text-3xl font-extrabold leading-tight text-gray-900 lg:mb-6 lg:text-4xl dark:text-white">{{ $post->title }}</h1>
+
+        <div class="flex flex-wrap mb-3">
+            <a href="/blog-category/{{ $post->category->slug }}" aria-label="{{$post->category->name}}" class="mt-3 mr-3">
+                <span class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase rounded-md bg-blue-50 hover:scale-105">
+                    {{$post->category->name}}
+                </span>
+            </a>
+        </div>
+
+        <h1 class="mb-4 text-3xl font-extrabold leading-tight text-gray-900 lg:mb-4 lg:text-4xl dark:text-white">{{ $post->title }}</h1>
+
+        <p class="mb-4 text-sm truncate">
+            {{ $post->created_at->format('F d, Y') }}
+        </p>
 
         {{-- Start Breadcrumbs --}}
         <nav class="flex mb-8" aria-label="Breadcrumb">
@@ -29,16 +42,52 @@
         </nav>
         {{-- End Breadcrumbs --}}
 
-        <div class="article-body">
-            @if($post->featured_image)
-                <div class="mb-8 article-image">
-                    <img class="w-full transition-all rounded-lg"
-                        src="{{ url('storage', $post->featured_image) }}"
-                        alt="{{ $post->title }}" />
+        <div class="lg:grid lg:grid-cols-4 lg:gap-12">
+            <div class="article-body lg:col-span-3">
+                @if($post->featured_image)
+                    <div class="mb-8 article-image">
+                        <img class="w-full transition-all rounded-lg"
+                            src="{{ url('storage', $post->featured_image) }}"
+                            alt="{{ $post->title }}" />
+                    </div>
+                @endif
+                <div class="article-content">
+                    {!! $post->content !!}
                 </div>
-            @endif
-            <div class="article-content">
-                {!! $post->content !!}
+            </div>
+            <div class="article-sidebar">
+                <div class=" similar-posts">
+                    <h4 class="mb-6 text-2xl font-bold">Similar Posts</h4>
+                    @foreach ($similar_posts as $similar_post)
+                        <div class="mb-8 cursor-pointer group">
+                            @if($similar_post->featured_image)
+                                <div class="overflow-hidden transition-all bg-gray-100 rounded-md hover:scale-105">
+                                    <a href="/blog/{{ $similar_post->slug }}" aria-label="{{ $similar_post->title }}" class="relative block aspect-video">
+                                        <img src="{{ url('storage', $similar_post->featured_image) }}" alt="{{ $similar_post->title }}" class="object-cover w-full h-auto transition-all" style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+                                    </a>
+                                </div>
+                            @endif
+                            <div>
+
+                                <div class="mt-3 text-lg font-semibold leading-snug tracking-tight">
+                                    <a href="/blog/{{ $similar_post->slug }}" aria-label="{{ $similar_post->title }}">
+                                        <span class="bg-gradient-to-r from-blue-200 to-blue-100 bg-[length:0px_10px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 hover:bg-[length:100%_3px] group-hover:bg-[length:100%_10px]">
+                                            {{ $similar_post->title }}
+                                        </span>
+                                    </a>
+                                </div>
+
+                                <div class="flex flex-wrap items-center space-x-3 text-gray-500">
+
+                                    <p class="mt-2 text-sm truncate">
+                                        {{ $similar_post->created_at->format('F d, Y') }}
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
 

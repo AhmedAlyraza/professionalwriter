@@ -18,8 +18,12 @@ class BlogDetailPage extends Component
     {
         $post = Post::where('slug', $this->slug)->firstorFail();
 
+
+        $similar_posts = Post::query()->where('is_active', 1)->where('id', '!=', $post->id)->latest()->limit(5);
+
         return view('livewire.blog-detail-page', [
-            'post' => $post
+            'post' => $post,
+            'similar_posts' => $similar_posts->paginate(5),
         ])->title($post->title);
     }
 }

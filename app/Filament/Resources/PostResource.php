@@ -98,10 +98,12 @@ class PostResource extends Resource
             ->columns([
                 TextColumn::make('title')
                     ->searchable()
+                    ->limit(25)
                     ->sortable(),
 
                 TextColumn::make('slug')
                     ->searchable()
+                    ->limit(25)
                     ->sortable(),
 
                 TextColumn::make('category.name')
@@ -119,7 +121,7 @@ class PostResource extends Resource
                     ->boolean(),
 
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->dateTime('d-M-Y H:i')
                     ->sortable(),
             ])
             ->filters([

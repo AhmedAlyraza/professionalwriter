@@ -3,7 +3,7 @@
         Order Form
     </h1>
     <form wire:submit.prevent="placeOrder">
-        <div class="grid grid-cols-12 gap-4">
+        <div class="grid grid-cols-12 gap-8">
             <div class="col-span-12 md:col-span-12 lg:col-span-8">
                 <!-- Card -->
                 <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
@@ -466,7 +466,7 @@
                         </div>
                         </hr>
                     </div>
-                    <div class="p-4 mt-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
+                    <div class="p-4 mt-8 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
                         <div class="mb-2 text-lg font-semibold dark:text-white">
                             APPLY COUPON
                         </div>

@@ -25,6 +25,6 @@ class BlogCategoryPage extends Component
         [
             'heading' => $this->category->name,
             'posts' => $posts->paginate(10)
-        ]);
+        ])->title($this->category->name . ' - Blog');
     }
 }

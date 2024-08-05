@@ -18,6 +18,7 @@ class BlogPage extends Component
     {
         $posts = Post::query()->where('is_active', 1);
 
+        // dd($posts);
 
         return view('livewire.blog-page',
         [
