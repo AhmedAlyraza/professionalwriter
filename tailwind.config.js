@@ -5,6 +5,8 @@ export default {
         "./resources/**/*.js",
         "./resources/**/*.vue",
         "node_modules/preline/dist/*.js",
+        "node_modules/flowbite/**/*.js",
+        "./vendor/awcodes/filament-curator/resources/**/*.blade.php",
     ],
     theme: {
         extend: {
@@ -23,6 +25,6 @@ export default {
             },
         },
     },
-    plugins: [require("preline/plugin")],
+    plugins: [require("preline/plugin"), require("flowbite/plugin")],
     darkMode: "class",
 };

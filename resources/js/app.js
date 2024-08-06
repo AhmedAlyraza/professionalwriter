@@ -1,7 +1,7 @@
-import './bootstrap';
-import 'preline';
+import "./bootstrap";
+import "preline";
+import "flowbite";
 
-
-document.addEventListener('livewire:navigated', () => {
+document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
-})
+});

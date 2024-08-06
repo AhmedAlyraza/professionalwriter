@@ -44,7 +44,6 @@ class ServiceResource extends Resource
 
                         TextInput::make('slug')
                             ->maxLength(255)
-                            // ->disabled()
                             ->required()
                             ->dehydrated()
                             ->unique(Service::class, 'slug', ignoreRecord: true),
@@ -78,7 +77,12 @@ class ServiceResource extends Resource
                 TextColumn::make('title')
                     ->searchable(),
                 TextColumn::make('slug')
+                    ->label('URL')
+                    ->prefix('/')
+                    ->url(fn (Service $record): string => route('service.detail', ['slug' => $record->slug]))
+                    ->openUrlInNewTab()
                     ->searchable(),
+
                 ImageColumn::make('image')
                     ->label('Featured Image'),
                 IconColumn::make('is_active')

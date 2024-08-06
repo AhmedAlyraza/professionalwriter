@@ -1,0 +1,36 @@
+@props(['page'])
+{{-- <x-filament-fabricator::layouts.base :title="$page->title">
+    Header Here
+
+    <x-filament-fabricator::page-blocks :blocks="$page->blocks" />
+
+     Footer Here
+</x-filament-fabricator::layouts.base> --}}
+
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ $page->title ?? 'Professional Writer' }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
+</head>
+
+<body class="bg-white dark:bg-slate-700">
+    @livewire('partials.navbar')
+    <main>
+        {{ $slot }}
+
+        <x-filament-fabricator::page-blocks :blocks="$page->blocks" />
+    </main>
+
+    @livewire('partials.footer')
+    @livewireScripts
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <x-livewire-alert::scripts />
+</body>
+
+</html>

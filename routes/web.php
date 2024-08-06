@@ -19,10 +19,10 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::get('/', HomePage::class);
+// Route::get('/', HomePage::class);
 
 Route::get('/services', ServicesPage::class);
-Route::get('/services/{slug}', ServiceDetailPage::class);
+Route::get('/services/{slug}', ServiceDetailPage::class)->name('service.detail');
 
 Route::get('/blog', BlogPage::class);
 Route::get('/blog/{slug}', BlogDetailPage::class);
