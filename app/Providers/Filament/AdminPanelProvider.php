@@ -22,6 +22,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Z3d0X\FilamentFabricator\FilamentFabricatorPlugin;
 use Z3d0X\FilamentFabricator\Forms\Components\PageBuilder;
+use Z3d0X\FilamentFabricator\Resources\PageResource;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -31,6 +32,9 @@ class AdminPanelProvider extends PanelProvider
         PageBuilder::configureUsing(function (PageBuilder $builder) {
             $builder->collapsible(); // You can use any method supported by the Builder field
         });
+
+        PageResource::navigationGroup('Content');
+        PageResource::navigationSort(1);
 
         return $panel
             ->default()
@@ -74,7 +78,7 @@ class AdminPanelProvider extends PanelProvider
                     ->pluralLabel('Media')
                     ->navigationIcon('heroicon-o-photo')
                     ->navigationGroup('Content')
-                    ->navigationSort(3)
+                    ->navigationSort(2)
                     ->navigationCountBadge(false)
                     ->registerNavigation()
                     ->defaultListView('grid' || 'list')

@@ -19,7 +19,7 @@ class Settings extends BaseSettings
     protected static ?string $navigationGroup = 'Shop';
 
     //for sorting sidebar
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 7;
 
     public function schema(): array|Closure
     {

@@ -27,7 +27,7 @@ class OrderResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
 
     //for sorting sidebar
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 4;
 
     //for group navigation
     protected static ?string $navigationGroup = 'Shop';

@@ -30,6 +30,12 @@ class ServiceResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
 
+    //for sorting sidebar
+    protected static ?int $navigationSort = 3;
+
+    //for group navigation
+    protected static ?string $navigationGroup = 'Content';
+
     public static function form(Form $form): Form
     {
         return $form

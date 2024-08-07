@@ -37,7 +37,7 @@ class PostResource extends Resource
     protected static ?string $navigationGroup = 'Blog';
 
     //for sorting sidebar
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 8;
 
     public static function form(Form $form): Form
     {
