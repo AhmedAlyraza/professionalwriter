@@ -5,13 +5,13 @@
 
         <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
             @foreach ($services as $service)
-                <a class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                    href="/services/{{ $service->slug }}" wire:key="{{ $service->id }}">
+                <a wire:navigate wire:key={{ $loop->index }}
+                    class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                    href="/services/{{ $service->slug }}">
                     <div class="p-4 md:p-6">
                         <div class="overflow-hidden min-h-60 max-h-60">
                             <img class="object-cover w-full transition-all duration-200 min-h-60 max-h-60 group-hover:scale-105"
-                                src="{{ url('storage', $service->image) }}"
-                                alt="{{ $service->title }}" />
+                                src="{{ url('storage', $service->image) }}" alt="{{ $service->title }}" />
                         </div>
                         <div class="flex items-center justify-between mt-4">
                             <div class="">
@@ -35,5 +35,6 @@
 
 
         </div>
+
     </div>
 </div>

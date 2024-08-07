@@ -4,6 +4,7 @@ namespace App\Filament\Fabricator\PageBlocks;
 
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\Checkbox;
+use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -16,9 +17,15 @@ class Faqs extends PageBlock
         return Block::make('faqs')
             ->label('FAQs Section')
             ->schema([
-                TextInput::make('heading'),
+                TextInput::make('heading')
+                ->columnSpan(2),
 
-                Textarea::make('description'),
+                Textarea::make('description')
+                ->columnSpan(2),
+
+                ColorPicker::make('bgcolor')
+                    ->label('Background Color')
+                    ->default('#fff'),
 
                 Checkbox::make('textcenter')
                     ->label('Text Center'),
@@ -32,9 +39,12 @@ class Faqs extends PageBlock
                     Textarea::make('text')
                         ->required(),
 
-                ])->addActionLabel('Add FAQ')
+                ])
+                ->addActionLabel('Add FAQ')
+                ->columnSpan(2)
 
-            ]);
+
+            ])->columns(2);
     }
 
     public static function mutateData(array $data): array

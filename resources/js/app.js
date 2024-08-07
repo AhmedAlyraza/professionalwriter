@@ -2,6 +2,57 @@ import "./bootstrap";
 import "preline";
 import "flowbite";
 
+import Swiper from "swiper/bundle";
+
 document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
+
+    const expertTeamSwiper = new Swiper(".expert-team-slider", {
+        loop: true,
+        slidesPerView: 2,
+        spaceBetween: 10,
+        centeredSlides: true,
+
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+
+        breakpoints: {
+            768: {
+                slidesPerView: 4,
+                spaceBetween: 10,
+            },
+            1024: {
+                slidesPerView: 5,
+                spaceBetween: 10,
+            },
+        },
+
+        // If we need pagination
+        pagination: {
+            el: ".swiper-pagination",
+        },
+
+        // Navigation arrows
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+
+    const testimonialSwiper = new Swiper(".testimonial-slider", {
+        loop: true,
+
+        // If we need pagination
+        pagination: {
+            el: ".swiper-pagination",
+        },
+
+        // Navigation arrows
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
 });

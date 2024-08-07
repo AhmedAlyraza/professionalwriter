@@ -27,6 +27,7 @@ class Hero extends PageBlock
 
                 CuratorPicker::make('image')
                     ->label("Background Image"),
+                    // ->relationship('media', 'id'),
 
 
                 Group::make()
@@ -38,13 +39,17 @@ class Hero extends PageBlock
                             ->label('Button Url')
                             ->url(),
 
-                        ColorPicker::make('textColor')
+                    ]),
+
+                    ColorPicker::make('textColor')
                             ->label('Text Color')
-                            ->default('#ffffff')
-                        // Checkbox::make('fullwidth')
-                        //     ->label('Make Section Full Width')
-                        //     ->default(true),
-                    ])
+                            ->default('#ffffff'),
+
+                    Checkbox::make('bgoverlay')
+                        ->label('Background Image Overlay')
+                        ->inline(false)
+                        ->default(true),
+
             ])->columns(2);
     }
 

@@ -12,6 +12,7 @@ export default {
         extend: {
             container: {
                 center: true,
+                padding: "1.5em",
                 screens: {
                     sm: "640px",
                     md: "768px",

@@ -5,26 +5,32 @@
 
         <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($posts as $post)
-                <div class="cursor-pointer group">
-                    @if($post->featured_image)
+                <div class="cursor-pointer group" wire:key={{ $loop->index }}>
+                    @if ($post->featured_image)
                         <div class="overflow-hidden transition-all bg-gray-100 rounded-md hover:scale-105">
-                            <a href="/blog/{{ $post->slug }}" aria-label="{{ $post->title }}" class="relative block aspect-video">
-                                <img src="{{ url('storage', $post->featured_image) }}" alt="{{ $post->title }}" class="object-cover w-full h-auto transition-all" style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+                            <a wire:navigate href="/blog/{{ $post->slug }}" aria-label="{{ $post->title }}"
+                                class="relative block aspect-video">
+                                <img src="{{ url('storage', $post->featured_image) }}" alt="{{ $post->title }}"
+                                    class="object-cover w-full h-auto transition-all"
+                                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
                             </a>
                         </div>
                     @endif
                     <div>
                         <div class="flex flex-wrap mb-3">
-                            <a href="/blog-category/{{ $post->category->slug }}" aria-label="{{$post->category->name}}" class="mt-3 mr-3">
-                                    <span class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase rounded-md bg-blue-50 hover:scale-105">
-                                        {{$post->category->name}}
-                                    </span>
-                                </a>
+                            <a wire:navigate href="/blog-category/{{ $post->category->slug }}"
+                                aria-label="{{ $post->category->name }}" class="mt-3 mr-3">
+                                <span
+                                    class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase rounded-md bg-blue-50 hover:scale-105">
+                                    {{ $post->category->name }}
+                                </span>
+                            </a>
                         </div>
 
                         <div class="mt-3 text-xl font-semibold leading-snug tracking-tight">
-                            <a href="/blog/{{ $post->slug }}" aria-label="{{ $post->title }}">
-                                <span class="bg-gradient-to-r from-blue-200 to-blue-100 bg-[length:0px_10px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 hover:bg-[length:100%_3px] group-hover:bg-[length:100%_10px]">
+                            <a wire:navigate href="/blog/{{ $post->slug }}" aria-label="{{ $post->title }}">
+                                <span
+                                    class="bg-gradient-to-r from-blue-200 to-blue-100 bg-[length:0px_10px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 hover:bg-[length:100%_3px] group-hover:bg-[length:100%_10px]">
                                     {{ $post->title }}
                                 </span>
                             </a>
@@ -46,5 +52,6 @@
         <div class="flex justify-center mt-6 pagination-container">
             {{ $posts->links() }}
         </div>
+
     </div>
 </div>

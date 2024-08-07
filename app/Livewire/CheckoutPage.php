@@ -231,7 +231,7 @@ class CheckoutPage extends Component
             $coupon->used = $coupon->used + 1;
         }
 
-        $no_of_pages_formated = $this->no_of_pages . $this->no_of_pages == 1 ? ' Page - (' : ' Pages - (' . format_number($this->no_of_pages * setting('no_of_pages.words')) . ')';
+        $no_of_pages_formated = $this->no_of_pages . ' ' . ($this->no_of_pages == 1 ? 'Page - (' : 'Pages - (') . format_number($this->no_of_pages * setting('no_of_pages.words')) . ') words';
 
         $orderinfo = new OrderInfo();
         $orderinfo->type_of_paper = $this->type_of_paper;

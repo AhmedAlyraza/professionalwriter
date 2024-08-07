@@ -83,7 +83,7 @@
                                     <td class="px-6 py-4 text-sm text-gray-800 whitespace-nowrap dark:text-gray-200">
                                         {{ Number::currency($order->grand_total) }}</td>
                                     <td class="px-6 py-4 text-sm font-medium whitespace-nowrap text-end">
-                                        <a href="/my-orders/{{ $order->id }}"
+                                        <a wire:navigate href="/my-orders/{{ $order->id }}"
                                             class="px-4 py-2 text-white bg-blue-500 rounded-md hover:bg-slate-500">View
                                             Details</a>
                                     </td>

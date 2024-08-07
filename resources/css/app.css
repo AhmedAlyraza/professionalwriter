@@ -1,8 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
+
+@import 'swiper/css/bundle';
+
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 
 
 .service-content p {
@@ -127,3 +132,31 @@
         background-color: #f9f9f9;
     }
 }
+.star-rating path{
+    fill: #ffbe00
+}
+
+
+@property --num-student {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+
+@property --num-delivered {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+@property --num-ongoing {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+
+@property --num-rate {
+    syntax: '<integer>';
+    initial-value: 0;
+    inherits: false;
+}
+

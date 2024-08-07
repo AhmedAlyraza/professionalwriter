@@ -7,9 +7,9 @@
             <div class="col-span-12 md:col-span-12 lg:col-span-8">
                 <!-- Card -->
                 <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                        <div class="text-lg font-semibold dark:text-white">
-                            Customer Information
-                        </div>
+                    <div class="text-lg font-semibold dark:text-white">
+                        Customer Information
+                    </div>
                     <div class="mt-4 mb-6">
                         <div class="grid grid-cols-3 gap-4">
                             <div>
@@ -55,146 +55,179 @@
                         <div class="mt-4">
                             <div class="grid grid-cols-3 gap-4">
                                 @if ($order_settings['type_of_paper']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Type of Paper
-                                    </label>
-                                    <select wire:model="type_of_paper"
-                                        wire:change="field_change"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_paper') border-red-500 @enderror"
-                                        id="type_of_paper">
-                                        <option data-price="0" value="">Select One</option>
-                                        @foreach ($order_settings['type_of_paper']['items'] as $item)
-                                            <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('type_of_paper')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Type of Paper
+                                        </label>
+                                        <select wire:model="type_of_paper" wire:change="field_change"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_paper') border-red-500 @enderror"
+                                            id="type_of_paper">
+                                            <option data-price="0" value="">Select One</option>
+                                            @foreach ($order_settings['type_of_paper']['items'] as $item)
+                                                <option data-price="{{ $item['price'] }}" value="{{ $item['title'] }}">
+                                                    {{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('type_of_paper')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['type_of_service']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Type of Service
-                                    </label>
-                                    <select wire:model="type_of_service"
-                                        wire:change="field_change"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_service') border-red-500 @enderror"
-                                        id="type_of_service">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['type_of_service']['items'] as $item)
-                                            <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('type_of_service')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Type of Service
+                                        </label>
+                                        <select wire:model="type_of_service" wire:change="field_change"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_service') border-red-500 @enderror"
+                                            id="type_of_service">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['type_of_service']['items'] as $item)
+                                                <option data-price="{{ $item['price'] }}" value="{{ $item['title'] }}">
+                                                    {{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('type_of_service')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['urgency']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Urgency
-                                    </label>
-                                    <select wire:model="urgency"
-                                        wire:change="field_change"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('urgency') border-red-500 @enderror"
-                                        id="urgency">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['urgency']['items'] as $item)
-                                            <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('urgency')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Urgency
+                                        </label>
+                                        <select wire:model="urgency" wire:change="field_change"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('urgency') border-red-500 @enderror"
+                                            id="urgency">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['urgency']['items'] as $item)
+                                                <option data-price="{{ $item['price'] }}"
+                                                    value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('urgency')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['quality_level']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Quality Level
-                                    </label>
-                                    <select wire:model="quality_level"
-                                        wire:change="field_change"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('quality_level') border-red-500 @enderror"
-                                        id="quality_level">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['quality_level']['items'] as $item)
-                                            <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('quality_level')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Quality Level
+                                        </label>
+                                        <select wire:model="quality_level" wire:change="field_change"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('quality_level') border-red-500 @enderror"
+                                            id="quality_level">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['quality_level']['items'] as $item)
+                                                <option data-price="{{ $item['price'] }}"
+                                                    value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('quality_level')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['software_service']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Software Service
-                                    </label>
-                                    <select wire:model="software_service"
-                                        wire:change="field_change"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('software_service') border-red-500 @enderror"
-                                        id="software_service">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['software_service']['items'] as $item)
-                                            <option data-price="{{$item['price']}}" value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('software_service')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Software Service
+                                        </label>
+                                        <select wire:model="software_service" wire:change="field_change"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('software_service') border-red-500 @enderror"
+                                            id="software_service">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['software_service']['items'] as $item)
+                                                <option data-price="{{ $item['price'] }}"
+                                                    value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('software_service')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['no_of_pages']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="no_of_pages">
-                                        No of Pages
-                                    </label>
-                                    <select wire:model="no_of_pages"
-                                        wire:change="field_change"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
-                                        id="no_of_pages">
-                                        <option value="">Select One</option>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="no_of_pages">
+                                            No of Pages
+                                        </label>
+                                        <select wire:model="no_of_pages" wire:change="field_change"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
+                                            id="no_of_pages">
+                                            <option value="">Select One</option>
 
-                                        @for ($i = 1; $i <= $order_settings['no_of_pages']['pages']; $i++)
-                                            <option value="{{$i}}">{{$i}} {{$i == 1 ? 'Page' : 'Pages'}} - ({{Number::format($order_settings['no_of_pages']['words']*$i)}} words)</option>
-                                        @endfor
-                                    </select>
-                                    @error('no_of_pages')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                            @for ($i = 1; $i <= $order_settings['no_of_pages']['pages']; $i++)
+                                                <option value="{{ $i }}">{{ $i }}
+                                                    {{ $i == 1 ? 'Page' : 'Pages' }} -
+                                                    ({{ Number::format($order_settings['no_of_pages']['words'] * $i) }}
+                                                    words)</option>
+                                            @endfor
+                                        </select>
+                                        @error('no_of_pages')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['plagiarism_report']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Plagiarism Report
-                                    </label>
-                                    <div class="flex py-2">
-                                        <div class="flex items-center me-4">
-                                            <input wire:model="plagiarism_report" wire:change="field_change" id="plagiarism-report-yes" type="radio" value="Yes" name="plagiarism-report-group" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                            <label for="plagiarism-report-yes" class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">Yes <span class="text-xs font-normal">({{Number::currency($order_settings['plagiarism_report']['price'], 'GBP')}} for {{Number::format($order_settings['plagiarism_report']['words'])}} words)</span></label>
-                                        </div>
-                                        <div class="flex items-center me-4">
-                                            <input wire:model="plagiarism_report" wire:change="field_change" id="plagiarism-report-no" type="radio" value="No" name="plagiarism-report-group" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                            <label for="plagiarism-report-no" class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">No</label>
-                                        </div>
-                                        {{-- @foreach ($order_settings['plagiarism_report']['items'] as $item)
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Plagiarism Report
+                                        </label>
+                                        <div class="flex py-2">
+                                            <div class="flex items-center me-4">
+                                                <input wire:model="plagiarism_report" wire:change="field_change"
+                                                    id="plagiarism-report-yes" type="radio" value="Yes"
+                                                    name="plagiarism-report-group"
+                                                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                                <label for="plagiarism-report-yes"
+                                                    class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">Yes
+                                                    <span
+                                                        class="text-xs font-normal">({{ Number::currency($order_settings['plagiarism_report']['price'], 'GBP') }}
+                                                        for
+                                                        {{ Number::format($order_settings['plagiarism_report']['words']) }}
+                                                        words)</span></label>
+                                            </div>
+                                            <div class="flex items-center me-4">
+                                                <input wire:model="plagiarism_report" wire:change="field_change"
+                                                    id="plagiarism-report-no" type="radio" value="No"
+                                                    name="plagiarism-report-group"
+                                                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                                <label for="plagiarism-report-no"
+                                                    class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">No</label>
+                                            </div>
+                                            {{-- @foreach ($order_settings['plagiarism_report']['items'] as $item)
                                         @endforeach --}}
+                                        </div>
+                                        @error('plagiarism_report')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
                                     </div>
-                                    @error('plagiarism_report')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
                                 @endif
                                 <div class="col-span-2">
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="attach_files">Attach Files</label>
-                                    <input wire:model="attach_files" class="block w-full px-3 py-2 text-sm text-gray-900 border rounded-lg cursor-pointer dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" id="attach_files" type="file" accept="application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp" multiple>
-                                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-300" id="file_input_help">XLS, XLSX, DOC, DOCX, PPT, PPTX, TXT or IMAGES (MAX. 20 MB).</p>
+
+                                    <label class="block mb-1 text-gray-700 dark:text-white" for="attach_files">Attach
+                                        Files</label>
+                                    <input wire:model="attach_files"
+                                        class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                                        aria-describedby="attach_files_help" id="attach_files" type="file"
+                                        accept="application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp"
+                                        multiple>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-300" id="attach_files_help">
+                                        SVG,
+                                        XLSX, DOC, DOCX, PPT, PPTX, TXT or IMAGES (MAX. 20 MB).</p>
+
+                                    {{-- <label class="block mb-1 text-gray-700 dark:text-white" for="attach_files">Attach
+                                        Files</label>
+                                    <input wire:model="attach_files"
+                                        class="block w-full px-3 py-2 text-sm text-gray-900 border rounded-lg cursor-pointer dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400"
+                                        id="attach_files" type="file"
+                                        accept="application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp"
+                                        multiple>
+                                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-300" id="file_input_help">XLS,
+                                        XLSX, DOC, DOCX, PPT, PPTX, TXT or IMAGES (MAX. 20 MB).</p> --}}
                                     @error('attach_files')
                                         <div class="text-sm text-red-500">{{ $message }}</div>
                                     @enderror
@@ -210,142 +243,141 @@
                         <div class="mt-4">
                             <div class="grid grid-cols-3 gap-4">
                                 @if ($order_settings['subject_area']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Subject Area
-                                    </label>
-                                    <select wire:model="subject_area"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('subject_area') border-red-500 @enderror"
-                                        id="subject_area">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['subject_area']['items'] as $item)
-                                            <option  value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('subject_area')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Subject Area
+                                        </label>
+                                        <select wire:model="subject_area"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('subject_area') border-red-500 @enderror"
+                                            id="subject_area">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['subject_area']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('subject_area')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['your_topic']['active'])
-                                <div class="col-span-2">
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Your Topic
-                                    </label>
-                                    <input wire:model="your_topic"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('your_topic') border-red-500 @enderror"
-                                        id="your_topic" type="text">
-                                    </input>
-                                    @error('your_topic')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div class="col-span-2">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Your Topic
+                                        </label>
+                                        <input wire:model="your_topic"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('your_topic') border-red-500 @enderror"
+                                            id="your_topic" type="text">
+                                        </input>
+                                        @error('your_topic')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['academic_level']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Academic Level
-                                    </label>
-                                    <select wire:model="academic_level"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('academic_level') border-red-500 @enderror"
-                                        id="academic_level">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['academic_level']['items'] as $item)
-                                            <option value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('academic_level')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Academic Level
+                                        </label>
+                                        <select wire:model="academic_level"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('academic_level') border-red-500 @enderror"
+                                            id="academic_level">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['academic_level']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('academic_level')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['writing_style']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Writing Style
-                                    </label>
-                                    <select wire:model="writing_style"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('writing_style') border-red-500 @enderror"
-                                        id="writing_style">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['writing_style']['items'] as $item)
-                                            <option value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('writing_style')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Writing Style
+                                        </label>
+                                        <select wire:model="writing_style"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('writing_style') border-red-500 @enderror"
+                                            id="writing_style">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['writing_style']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('writing_style')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['preferred_language']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Preferred Language
-                                    </label>
-                                    <select wire:model="preferred_language"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('preferred_language') border-red-500 @enderror"
-                                        id="preferred_language">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['preferred_language']['items'] as $item)
-                                            <option value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('preferred_language')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Preferred Language
+                                        </label>
+                                        <select wire:model="preferred_language"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('preferred_language') border-red-500 @enderror"
+                                            id="preferred_language">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['preferred_language']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('preferred_language')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['required_references']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Required References
-                                    </label>
-                                    <select wire:model="required_references"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('required_references') border-red-500 @enderror"
-                                        id="required_references">
-                                        <option value="">Select One</option>
-                                        <option value="Not Required">Not Required</option>
-                                        @for ($i = 1; $i <= $order_settings['required_references']['last_number']; $i++)
-                                            <option value="{{$i}}">{{$i}}</option>
-                                        @endfor
-                                    </select>
-                                    @error('required_references')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Required References
+                                        </label>
+                                        <select wire:model="required_references"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('required_references') border-red-500 @enderror"
+                                            id="required_references">
+                                            <option value="">Select One</option>
+                                            <option value="Not Required">Not Required</option>
+                                            @for ($i = 1; $i <= $order_settings['required_references']['last_number']; $i++)
+                                                <option value="{{ $i }}">{{ $i }}</option>
+                                            @endfor
+                                        </select>
+                                        @error('required_references')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['find_us']['active'])
-                                <div>
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        How Did You Find Us?
-                                    </label>
-                                    <select wire:model="find_us"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('find_us') border-red-500 @enderror"
-                                        id="find_us">
-                                        <option value="">Select One</option>
-                                        @foreach ($order_settings['find_us']['items'] as $item)
-                                            <option value="{{$item['title']}}">{{$item['title']}}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('find_us')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            How Did You Find Us?
+                                        </label>
+                                        <select wire:model="find_us"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('find_us') border-red-500 @enderror"
+                                            id="find_us">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['find_us']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('find_us')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                                 @if ($order_settings['detailed_instructions']['active'])
-                                <div class="col-span-3">
-                                    <label class="block mb-1 text-gray-700 dark:text-white" for="address">
-                                        Detailed Instructions
-                                    </label>
-                                    <textarea wire:model="detailed_instructions"
-                                        rows="4"
-                                        class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('detailed_instructions') border-red-500 @enderror"
-                                        id="detailed_instructions" type="text">
+                                    <div class="col-span-3">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                            Detailed Instructions
+                                        </label>
+                                        <textarea wire:model="detailed_instructions" rows="4"
+                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('detailed_instructions') border-red-500 @enderror"
+                                            id="detailed_instructions" type="text">
                                     </textarea>
-                                    @error('detailed_instructions')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
+                                        @error('detailed_instructions')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 @endif
                             </div>
                         </div>
@@ -416,18 +448,18 @@
                             </span>
                         </div>
 
-                        @if($no_of_pages != null)
+                        @if ($no_of_pages != null)
                             <div class="flex justify-between mb-2 font-bold">
                                 <span>
                                     No of Pages
                                 </span>
                                 <span>
-                                    {{ $no_of_pages }} {{$no_of_pages == 1 ? 'Page' : 'Pages'}}
+                                    {{ $no_of_pages }} {{ $no_of_pages == 1 ? 'Page' : 'Pages' }}
                                 </span>
                             </div>
                         @endif
 
-                        @if($plagiarism_report == 'Yes')
+                        @if ($plagiarism_report == 'Yes')
                             <div class="flex justify-between mb-2 font-bold">
                                 <span>
                                     Plagiarism Report
@@ -445,10 +477,14 @@
                                 {{ Number::currency($subtotal, 'GBP') }}
                             </span>
                         </div>
-                        @if($discounted_price)
+                        @if ($discounted_price)
                             <div class="flex justify-between mb-2 font-bold text-green-600">
                                 <div class="flex items-center gap-2">
-                                    Discount <div class="flex items-center gap-1 px-2 py-1 text-sm font-medium text-white bg-green-600 rounded"><x-heroicon-o-tag class="w-5 h-5 text-white -scale-x-100 " />{{$coupon_code}}</div>
+                                    Discount <div
+                                        class="flex items-center gap-1 px-2 py-1 text-sm font-medium text-white bg-green-600 rounded">
+                                        <x-heroicon-o-tag
+                                            class="w-5 h-5 text-white -scale-x-100 " />{{ $coupon_code }}
+                                    </div>
                                 </div>
                                 <span>
                                     - {{ Number::currency($discounted_price, 'GBP') }}
@@ -472,8 +508,7 @@
                         </div>
                         <div class="flex gap-2">
                             <div class="w-full">
-                                <input wire:model="coupon_code"
-                                    @if($coupon_disabled) disabled @endif
+                                <input wire:model="coupon_code" @if ($coupon_disabled) disabled @endif
                                     class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed @error('coupon_code') border-red-500 @enderror"
                                     id="coupon_code" type="text">
                                 </input>
@@ -482,7 +517,9 @@
                                 @enderror
                             </div>
                             <div>
-                                <button type="button" wire:click='discount' @if($coupon_disabled) disabled @endif class="px-4 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                                <button type="button" wire:click='discount'
+                                    @if ($coupon_disabled) disabled @endif
+                                    class="px-4 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
                             </div>
                         </div>
                     </div>
