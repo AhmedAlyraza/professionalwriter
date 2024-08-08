@@ -21,6 +21,7 @@ class ServiceDetailPage extends Component
     public function render()
     {
         $service = Service::where('slug', $this->slug)->firstorFail();
+        // dd($service->featuredImage->path);
 
         return view('livewire.service-detail-page', [
             'service' => $service

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('short_description')->nullable();
             $table->longText('content')->nullable();
-            $table->string('featured_image')->nullable();
+            $table->foreignId('featured_image_id')->nullable()->constrained('media')->nullOnDelete();
             $table->boolean('is_active')->default(true);
             $table->boolean('is_featured')->default(false);
             $table->timestamps();

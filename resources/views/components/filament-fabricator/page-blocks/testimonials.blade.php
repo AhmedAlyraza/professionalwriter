@@ -14,7 +14,8 @@
     @if ($image)
         <div
             class="absolute top-0 left-0 w-full min-h-full lg:min-h-fit aspect-video @if ($bgoverlay) before:bg-gradient-to-b before:from-[#1c64f2b3] before:to-[#1c64f2b3] before:w-full before:h-full before:absolute before:top-0 before:left-0 @endif">
-            <x-curator-glider class="object-cover w-full min-h-full lg:min-h-fit" :media=$image />
+            <x-curator-glider class="object-cover w-full min-h-full lg:min-h-fit" :media=$image :srcset="['1600w', '800w', '400w']"
+                sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
         </div>
     @endif
     <div class="container relative z-10" @if ($textcolor) style="color: {{ $textcolor }}" @endif>

@@ -27,7 +27,6 @@ class Hero extends PageBlock
 
                 CuratorPicker::make('image')
                     ->label("Background Image"),
-                    // ->relationship('media', 'id'),
 
 
                 Group::make()

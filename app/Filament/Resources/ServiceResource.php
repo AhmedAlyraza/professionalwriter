@@ -5,6 +5,8 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ServiceResource\Pages;
 use App\Filament\Resources\ServiceResource\RelationManagers;
 use App\Models\Service;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
+use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
@@ -67,10 +69,9 @@ class ServiceResource extends Resource
                         ->required()
                         ->default(true),
 
-                    FileUpload::make('image')
-                        ->label('Featured Image')
-                        ->image()
-                        ->directory('services'),
+                    CuratorPicker::make('featured_image_id')
+                        ->label('Featured Image'),
+
 
                 ])->columnSpan(1),
             ])->columns(3);
@@ -89,8 +90,10 @@ class ServiceResource extends Resource
                     ->openUrlInNewTab()
                     ->searchable(),
 
-                ImageColumn::make('image')
+                CuratorColumn::make('featured_image_id')
+                    ->size(40)
                     ->label('Featured Image'),
+
                 IconColumn::make('is_active')
                     ->label('Published')
                     ->boolean(),

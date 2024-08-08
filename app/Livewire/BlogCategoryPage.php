@@ -9,22 +9,25 @@ use Livewire\Component;
 class BlogCategoryPage extends Component
 {
     public $slug;
-    public $category;
 
     public function mount($slug)
     {
         $this->slug = $slug;
-        $this->category = PostCategory::where('slug', $this->slug)->firstorFail();
     }
 
     public function render()
     {
-        $posts = Post::query()->where([['is_active', 1], ['category_id' , $this->category->id]]);
+
+        $category = PostCategory::where('slug', $this->slug)->firstorFail();
+
+        $posts = $category->posts()->where('is_active', 1);
+
 
         return view('livewire.blog-category-page',
         [
-            'heading' => $this->category->name,
+            'heading' => $category->name,
+            'category' => $category,
             'posts' => $posts->paginate(10)
-        ])->title($this->category->name . ' - Blog');
+        ])->title($category->name . ' - Blog');
     }
 }

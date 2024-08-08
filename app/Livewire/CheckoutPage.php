@@ -25,7 +25,6 @@ class CheckoutPage extends Component
     use WithFileUploads;
 
 
-
     #[Validate('required')]
     public $full_name;
     #[Validate('required|email:filter')]
@@ -50,7 +49,7 @@ class CheckoutPage extends Component
     public $plagiarism_report;
     #[Validate('required')]
     public $your_topic;
-    #[Validate(['attach_files.*' => 'mimetypes:application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp|max:1024'])]
+    #[Validate(['attach_files.*' => 'mimetypes:application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp|max:20000'])]
     public $attach_files;
     #[Validate('required')]
     public $academic_level;
@@ -77,15 +76,16 @@ class CheckoutPage extends Component
     public $discounted_price = null;
     public $coupon_used = null;
 
-
+    public $settings = null;
 
 
     public function mount() {
+        $this->settings = setting();
         // dd(format_number((25000)));
     }
 
     public function field_change() {
-        $settings = setting();
+        $settings = $this->settings;
         $pricing = 0;
 
         // Type Of Paper
@@ -231,7 +231,7 @@ class CheckoutPage extends Component
             $coupon->used = $coupon->used + 1;
         }
 
-        $no_of_pages_formated = $this->no_of_pages . ' ' . ($this->no_of_pages == 1 ? 'Page - (' : 'Pages - (') . format_number($this->no_of_pages * setting('no_of_pages.words')) . ') words';
+        $no_of_pages_formated = $this->no_of_pages . ' ' . ($this->no_of_pages == 1 ? 'Page - (' : 'Pages - (') . format_number($this->no_of_pages * $this->settings['no_of_pages']['words']) . ') words';
 
         $orderinfo = new OrderInfo();
         $orderinfo->type_of_paper = $this->type_of_paper;
@@ -256,7 +256,10 @@ class CheckoutPage extends Component
         $order->save();
         $orderinfo->order_id = $order->id;
         $orderinfo->save();
-        $coupon ->save();
+
+        if($this->coupon_used){
+            $coupon ->save();
+        }
         // Mail::to(request()->user())->send(new OrderPlaced($order));
 
         $redirect_url = "";
@@ -290,7 +293,7 @@ class CheckoutPage extends Component
         return view(
             'livewire.checkout-page',
             [
-                'order_settings' => setting()
+                'order_settings' => $this->settings
             ]
         );
     }

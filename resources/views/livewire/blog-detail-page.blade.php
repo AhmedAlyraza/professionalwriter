@@ -47,10 +47,11 @@
 
         <div class="lg:grid lg:grid-cols-4 lg:gap-12">
             <div class="article-body lg:col-span-3">
-                @if ($post->featured_image)
+                @if ($post->featured_image_id)
                     <div class="mb-8 article-image">
-                        <img class="w-full transition-all rounded-lg" src="{{ url('storage', $post->featured_image) }}"
-                            alt="{{ $post->title }}" />
+                        <x-curator-glider :media="$post->featured_image_id" class="object-cover w-full transition-all rounded-lg"
+                            :srcset="['1000w', '600w', '400w']"
+                            sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
                     </div>
                 @endif
                 <div class="article-content">
@@ -62,14 +63,13 @@
                     <h4 class="mb-6 text-2xl font-bold">Similar Posts</h4>
                     @foreach ($similar_posts as $similar_post)
                         <div class="mb-8 cursor-pointer group" wire:key={{ $loop->index }}>
-                            @if ($similar_post->featured_image)
+                            @if ($similar_post->featured_image_id)
                                 <div class="overflow-hidden transition-all bg-gray-100 rounded-md hover:scale-105">
                                     <a wire:navigate href="/blog/{{ $similar_post->slug }}"
                                         aria-label="{{ $similar_post->title }}" class="relative block aspect-video">
-                                        <img src="{{ url('storage', $similar_post->featured_image) }}"
-                                            alt="{{ $similar_post->title }}"
-                                            class="object-cover w-full h-auto transition-all"
-                                            style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+                                        <x-curator-glider :media="$similar_post->featured_image_id"
+                                            class="absolute inset-0 object-cover w-full h-full transition-all"
+                                            :srcset="['400w']" />
                                     </a>
                                 </div>
                             @endif

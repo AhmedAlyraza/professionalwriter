@@ -19,7 +19,7 @@ class MyOrderDetailPage extends Component
     public function mount($order_id)
     {
         $this->order_id = $order_id;
-        $order_available = Order::where([['id', $this->order_id], ['user_id', auth()->id()]])->firstorFail();
+        // $order_available = Order::where([['id', $this->order_id], ['user_id', auth()->id()]])->firstorFail();
 
         // if ($order_available) {
         //     return redirect('/my-orders');
@@ -39,17 +39,12 @@ class MyOrderDetailPage extends Component
 
     public function render()
     {
-        $order = Order::where('id', $this->order_id)->first();
-        $orderinfo = OrderInfo::where('order_id', $this->order_id)->first();
-        $order_stripe = OrderStripe::where('order_id', $this->order_id)->first();
-
-        // $coupon = Order::find(1);
-        // dd($order->coupon);
+        $order = Order::where([['id', $this->order_id], ['user_id', auth()->id()]])->firstorFail();
 
         return view('livewire.my-order-detail-page', [
             'order' => $order,
-            'orderinfo' => $orderinfo,
-            'order_stripe' => $order_stripe,
+            'orderinfo' => $order->orderinfo,
+            'order_stripe' => $order->order_stripe,
         ]);
     }
 }

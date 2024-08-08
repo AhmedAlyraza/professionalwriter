@@ -6,13 +6,13 @@
         <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($posts as $post)
                 <div class="cursor-pointer group" wire:key={{ $loop->index }}>
-                    @if ($post->featured_image)
+                    @if ($post->featured_image_id)
                         <div class="overflow-hidden transition-all bg-gray-100 rounded-md hover:scale-105">
                             <a wire:navigate href="/blog/{{ $post->slug }}" aria-label="{{ $post->title }}"
                                 class="relative block aspect-video">
-                                <img src="{{ url('storage', $post->featured_image) }}" alt="{{ $post->title }}"
-                                    class="object-cover w-full h-auto transition-all"
-                                    style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;">
+                                <x-curator-glider :media="$post->featured_image_id"
+                                    class="absolute inset-0 object-cover w-full h-full transition-all"
+                                    :srcset="['400w']" />
                             </a>
                         </div>
                     @endif

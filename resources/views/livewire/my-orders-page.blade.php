@@ -94,7 +94,9 @@
                     </table>
                 </div>
             </div>
-            {{ $orders->links() }}
+            <div class="flex justify-center mt-6 pagination-container">
+                {{ $orders->links() }}
+            </div>
         </div>
     </div>
 </div>

@@ -5,6 +5,8 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\PostCategoryResource\Pages;
 use App\Filament\Resources\PostCategoryResource\RelationManagers;
 use App\Models\PostCategory;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
+use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
@@ -55,9 +57,8 @@ class PostCategoryResource extends Resource
                 ->label('Short Description')
                 ->maxLength(250),
 
-                FileUpload::make('image')
-                ->image()
-                ->directory('post-categories'),
+                CuratorPicker::make('featured_image_id')
+                        ->label('Featured Image'),
             ]);
     }
 
@@ -67,9 +68,13 @@ class PostCategoryResource extends Resource
             ->columns([
                 TextColumn::make('name')
                     ->searchable(),
+
                 TextColumn::make('slug')
                     ->searchable(),
-                ImageColumn::make('image')
+
+                CuratorColumn::make('featured_image_id')
+                    ->size(40)
+                    ->label('Featured Image'),
             ])
             ->filters([
                 //

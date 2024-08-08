@@ -25,14 +25,12 @@ class SuccessPage extends Component
     {
         if(!$this->order_id){
             return redirect(route('my-orders'));
-        }else{
-            Order::where('id', $this->order_id)->latest()->firstorFail();
         }
     }
 
     public function render()
     {
-        $latest_order = Order::where('id', $this->order_id)->latest()->first();
+        $latest_order = Order::where('id', $this->order_id)->firstorFail();
 
         if($this->session_id) {
             Stripe::setApiKey(env('STRIPE_SECRET'));

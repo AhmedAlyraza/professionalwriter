@@ -10,8 +10,9 @@
                     href="/services/{{ $service->slug }}">
                     <div class="p-4 md:p-6">
                         <div class="overflow-hidden min-h-60 max-h-60">
-                            <img class="object-cover w-full transition-all duration-200 min-h-60 max-h-60 group-hover:scale-105"
-                                src="{{ url('storage', $service->image) }}" alt="{{ $service->title }}" />
+                            <x-curator-glider :media="$service->featured_image_id"
+                                class="object-cover w-full transition-all duration-200 group-hover:scale-105"
+                                :srcset="['480w']" />
                         </div>
                         <div class="flex items-center justify-between mt-4">
                             <div class="">

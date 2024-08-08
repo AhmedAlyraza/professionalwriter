@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\PostResource\Pages;
 use App\Filament\Resources\PostResource\RelationManagers;
 use App\Models\Post;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
@@ -76,10 +77,8 @@ class PostResource extends Resource
                         ->required()
                         ->default(false),
 
-                    FileUpload::make('featured_image')
-                        ->label('Featured Image')
-                        ->image()
-                        ->directory('post'),
+                    CuratorPicker::make('featured_image_id')
+                        ->label('Featured Image'),
 
                     Select::make('category_id')
                         ->label('Category')
