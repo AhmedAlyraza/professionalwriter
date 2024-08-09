@@ -2,8 +2,8 @@
     <div class="container">
 
         <div class="flex flex-wrap mb-3">
-            <a wire:navigate href="/blog-category/{{ $post->category->slug }}" aria-label="{{ $post->category->name }}"
-                class="mt-3 mr-3">
+            <a wire:navigate href="{{ route('blog.category', $post->category->slug) }}"
+                aria-label="{{ $post->category->name }}" class="mt-3 mr-3">
                 <span
                     class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase rounded-md bg-blue-50 hover:scale-105">
                     {{ $post->category->name }}
@@ -31,7 +31,7 @@
                 <li>
                     <div class="flex items-center">
                         <x-heroicon-c-chevron-right class="w-5 h-5 mr-2 text-gray-700" />
-                        <a wire:navigate href="/blog"
+                        <a wire:navigate href="{{ route('blog') }}"
                             class="text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">Blogs</a>
                     </div>
                 </li>
@@ -65,7 +65,7 @@
                         <div class="mb-8 cursor-pointer group" wire:key={{ $loop->index }}>
                             @if ($similar_post->featured_image_id)
                                 <div class="overflow-hidden transition-all bg-gray-100 rounded-md hover:scale-105">
-                                    <a wire:navigate href="/blog/{{ $similar_post->slug }}"
+                                    <a wire:navigate href="{{ route('blog.detail', $similar_post->slug) }}"
                                         aria-label="{{ $similar_post->title }}" class="relative block aspect-video">
                                         <x-curator-glider :media="$similar_post->featured_image_id"
                                             class="absolute inset-0 object-cover w-full h-full transition-all"
@@ -76,7 +76,7 @@
                             <div>
 
                                 <div class="mt-3 text-lg font-semibold leading-snug tracking-tight">
-                                    <a wire:navigate href="/blog/{{ $similar_post->slug }}"
+                                    <a wire:navigate href="{{ route('blog.detail', $similar_post->slug) }}"
                                         aria-label="{{ $similar_post->title }}">
                                         <span
                                             class="bg-gradient-to-r from-blue-200 to-blue-100 bg-[length:0px_10px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 hover:bg-[length:100%_3px] group-hover:bg-[length:100%_10px]">

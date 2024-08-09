@@ -7,7 +7,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
 
-#[Title('Blog - Professional Writer')]
+#[Title('Blog')]
 
 class BlogPage extends Component
 {

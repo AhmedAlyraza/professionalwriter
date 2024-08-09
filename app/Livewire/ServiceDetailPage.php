@@ -25,6 +25,6 @@ class ServiceDetailPage extends Component
 
         return view('livewire.service-detail-page', [
             'service' => $service
-        ])->title($service->title);
+        ])->title($service->title . ' | Services');
     }
 }

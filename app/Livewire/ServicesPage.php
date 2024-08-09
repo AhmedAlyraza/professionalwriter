@@ -6,7 +6,7 @@ use App\Models\Service;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Categories - Professional Writer')]
+#[Title('Services')]
 
 class ServicesPage extends Component
 {

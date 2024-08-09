@@ -1,11 +1,21 @@
 import "./bootstrap";
 import "preline";
 import "flowbite";
+import { initFlowbite } from "flowbite";
 
 import Swiper from "swiper/bundle";
 
+Livewire.hook("commit", ({ component, commit, respond, succeed, fail }) => {
+    succeed(({ snapshot, effect }) => {
+        queueMicrotask(() => {
+            initFlowbite();
+        });
+    });
+});
+
 document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
+    initFlowbite();
 
     const expertTeamSwiper = new Swiper(".expert-team-slider", {
         loop: true,

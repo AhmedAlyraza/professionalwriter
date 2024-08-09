@@ -21,12 +21,12 @@ use Illuminate\Support\Facades\Route;
 
 // Route::get('/', HomePage::class);
 
-Route::get('/services', ServicesPage::class);
+Route::get('/services', ServicesPage::class)->name('service');
 Route::get('/services/{slug}', ServiceDetailPage::class)->name('service.detail');
 
-Route::get('/blog', BlogPage::class);
-Route::get('/blog/{slug}', BlogDetailPage::class);
-Route::get('/blog-category/{slug}', BlogCategoryPage::class);
+Route::get('/blog', BlogPage::class)->name('blog');
+Route::get('/blog/{slug}', BlogDetailPage::class)->name('blog.detail');
+Route::get('/blog-category/{slug}', BlogCategoryPage::class)->name('blog.category');
 
 
 Route::middleware('guest')->group(function () {

@@ -24,6 +24,6 @@ class BlogDetailPage extends Component
         return view('livewire.blog-detail-page', [
             'post' => $post,
             'similar_posts' => $similar_posts,
-        ])->title($post->title);
+        ])->title($post->title . ' | Blog');
     }
 }
