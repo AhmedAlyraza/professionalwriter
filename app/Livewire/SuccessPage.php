@@ -24,7 +24,7 @@ class SuccessPage extends Component
     public function mount()
     {
         if(!$this->order_id){
-            return redirect(route('my-orders'));
+            return redirect(route('checkout'));
         }
     }
 
@@ -36,6 +36,7 @@ class SuccessPage extends Component
             Stripe::setApiKey(env('STRIPE_SECRET'));
             $session_info = Session::retrieve($this->session_id);
 
+
             if ($session_info->payment_status != 'paid') {
                 $latest_order->payment_status = 'failed';
                 $latest_order->save();
@@ -46,7 +47,7 @@ class SuccessPage extends Component
                 $latest_order->payment_status = 'paid';
                 $latest_order->save();
             }
-
+            // dd($session_info);
         }
 
         return view('livewire.success-page', [

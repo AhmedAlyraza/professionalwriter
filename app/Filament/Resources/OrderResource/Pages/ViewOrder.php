@@ -10,6 +10,8 @@ class ViewOrder extends ViewRecord
 {
     protected static string $resource = OrderResource::class;
 
+    // protected static ?string $title = 'Custom Page Title';
+
     protected function getHeaderActions(): array
     {
         return [

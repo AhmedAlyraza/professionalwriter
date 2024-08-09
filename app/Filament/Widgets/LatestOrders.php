@@ -27,13 +27,17 @@ class LatestOrders extends BaseWidget
             ->columns([
                 TextColumn::make('id')
                 ->label('Order ID')
-                ->searchable(),
+                ->searchable()
+                ->alignCenter(),
 
-                TextColumn::make('user.name')
-                ->searchable(),
+                TextColumn::make('full_name')
+                ->sortable()
+                ->searchable()
+                ->label('Customer Name'),
 
                 TextColumn::make('grand_total')
-                ->money('GBP'),
+                ->money('GBP')
+                ->sortable(),
 
                 TextColumn::make('status')
                 ->badge()
@@ -49,20 +53,30 @@ class LatestOrders extends BaseWidget
                     'delivered' => 'heroicon-m-check-badge',
                     'cancelled' => 'heroicon-m-x-circle'
                 })
+                ->formatStateUsing(fn (string $state): string => ucwords($state))
                 ->sortable(),
 
                 TextColumn::make('payment_method')
                 ->sortable()
-                ->searchable(),
+                ->searchable()
+                ->formatStateUsing(fn (string $state): string => ucwords($state))
+                ->label('Payment Method'),
 
                 TextColumn::make('payment_status')
-                ->badge()
                 ->sortable()
-                ->searchable(),
+                ->searchable()
+                ->label('Payment Status')
+                ->badge()
+                ->formatStateUsing(fn (string $state): string => ucwords($state))
+                ->color(fn (string $state):string => match($state){
+                    'pending' => 'warning',
+                    'paid' => 'success',
+                    'failed' => 'danger'
+                }),
 
                 TextColumn::make('created_at')
                 ->label('Order Date')
-                ->dateTime()
+                ->dateTime('d-M-Y H:i')
             ])
             ->actions([
                 Action::make('View Order')

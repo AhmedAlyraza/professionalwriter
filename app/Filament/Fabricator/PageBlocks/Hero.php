@@ -7,6 +7,7 @@ use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Group;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -17,28 +18,32 @@ class Hero extends PageBlock
     public static function getBlockSchema(): Block
     {
         return Block::make('hero')
-            ->label('Hero Section')
+            ->label('Hero Slider Section')
             ->schema([
-                TextInput::make("heading")
-                    ->columnSpan(2),
 
-                Textarea::make("description")
-                    ->columnSpan(2),
+                Repeater::make('items')
+                ->label("Slides")
+                ->schema([
 
-                CuratorPicker::make('image')
-                    ->label("Background Image"),
+                    TextInput::make("heading")
+                        ->columnSpan(2),
+
+                    Textarea::make("description")
+                        ->columnSpan(2),
+
+                    CuratorPicker::make('image')
+                        ->label("Background Image"),
 
 
-                Group::make()
-                    ->schema([
-                        TextInput::make("btnText")
-                            ->label('Button Text'),
+                    Group::make()
+                        ->schema([
+                            TextInput::make("btnText")
+                                ->label('Button Text'),
 
-                        TextInput::make("btnUrl")
-                            ->label('Button Url')
-                            ->url(),
+                            TextInput::make("btnUrl")
+                                ->label('Button Url'),
 
-                    ]),
+                        ]),
 
                     ColorPicker::make('textColor')
                             ->label('Text Color')
@@ -49,7 +54,10 @@ class Hero extends PageBlock
                         ->inline(false)
                         ->default(true),
 
-            ])->columns(2);
+                ])->columns(2)
+                ->addActionLabel('Add Slide')
+                ->cloneable()
+            ]);
     }
 
     public static function mutateData(array $data): array

@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 use Livewire\Attributes\Title;
+use Illuminate\Validation\Rules\Password;
 
 #[Title('Register')]
 
@@ -21,7 +22,12 @@ class RegisterPage extends Component
         $this->validate([
             'name' => 'required|max:255',
             'email' => 'required|email|unique:users|max:255',
-            'password' => 'required|min:6|max:255',
+            'password' => ['required', Password::min(8)
+            ->letters()
+            ->mixedCase()
+            ->numbers()
+            ->symbols()
+            ->uncompromised()],
         ]);
 
         // save user to database

@@ -14,10 +14,12 @@ class MyOrdersPage extends Component
 
     public function render()
     {
-        $my_orders = Order::where('user_id', auth()->id())->latest()->paginate(25);
+        $orders = Order::where('user_id', auth()->id())->latest()->paginate(25);
+
+        // dd($orders);
 
         return view('livewire.my-orders-page', [
-            'orders' => $my_orders,
+            'orders' => $orders,
         ]);
     }
 }

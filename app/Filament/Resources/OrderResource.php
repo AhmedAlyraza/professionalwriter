@@ -26,10 +26,10 @@ class OrderResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
 
-    //for sorting sidebar
+    // protected static ?string $recordTitleAttribute = 'id';
+
     protected static ?int $navigationSort = 4;
 
-    //for group navigation
     protected static ?string $navigationGroup = 'Shop';
 
     public static function form(Form $form): Form
@@ -38,12 +38,11 @@ class OrderResource extends Resource
             ->schema([
                 Group::make()->schema([
                     Section::make('Order Information')->schema([
-                        // Select::make('user_id')
-                        //     ->label('Customer')
-                        //     ->relationship('user', 'name')
-                        //     ->searchable()
-                        //     ->preload()
-                        //     ->required(),
+                        Select::make('user_id')
+                            ->label('Customer')
+                            ->relationship('user', 'name')
+                            ->searchable()
+                            ->preload(),
 
                         TextInput::make('full_name')
                             ->label('Full Name')
@@ -128,10 +127,10 @@ class OrderResource extends Resource
                 ->label('Order ID')
                 ->searchable(),
 
-                TextColumn::make('user.name')
+                TextColumn::make('full_name')
                 ->sortable()
                 ->searchable()
-                ->label('Customer'),
+                ->label('Customer Name'),
 
                 TextColumn::make('grand_total')
                 ->numeric()
@@ -171,7 +170,7 @@ class OrderResource extends Resource
 
                 TextColumn::make('created_at')
                 ->label('Order Date')
-                ->dateTime()
+                ->dateTime('d-M-Y H:i')
                 ->sortable()
                 ->searchable()
 

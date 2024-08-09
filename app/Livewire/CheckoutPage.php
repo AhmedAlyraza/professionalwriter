@@ -11,7 +11,11 @@ use Stripe\Checkout\Session;
 use Livewire\Attributes\Title;
 use App\Models\OrderInfo;
 use App\Models\OrderStripe;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Validate;
 use Livewire\WithFileUploads;
 
@@ -24,12 +28,14 @@ class CheckoutPage extends Component
 
     use WithFileUploads;
 
+    public $email;
+    public $account = false;
+    public $password;
+
 
     #[Validate('required')]
     public $full_name;
-    #[Validate('required|email:filter')]
-    public $email_address;
-    #[Validate('required')]
+    #[Validate('required|numeric|digits_between:9,12')]
     public $phone;
     #[Validate('required')]
     public $type_of_paper;
@@ -79,9 +85,29 @@ class CheckoutPage extends Component
     public $settings = null;
 
 
+    public function rules()
+    {
+        if($this->account){
+            return [
+                'email' => 'required|email|unique:users|max:255',
+                'password' => Password::min(8)
+                ->letters()
+                ->mixedCase()
+                ->numbers()
+                ->symbols()
+                ->uncompromised(),
+            ];
+        }else{
+            return [
+                'email' => 'required|email|max:255',
+            ];
+        }
+    }
+
+
     public function mount() {
         $this->settings = setting();
-        // dd(format_number((25000)));
+
     }
 
     public function field_change() {
@@ -149,6 +175,7 @@ class CheckoutPage extends Component
 
 
         $this->coupon_disabled = false;
+        $this->discounted_price = null;
         $this->subtotal = $pricing;
         $this->calculated_price = $pricing;
     }
@@ -204,11 +231,21 @@ class CheckoutPage extends Component
             'quantity' => 1,
         ];
 
+        if($this->account){
+            $user = User::create([
+                'name' => $this->full_name,
+                'email' => $this->email,
+                'password' => Hash::make($this->password),
+            ]);
+
+            auth()->login($user);
+        }
+
         $order = new Order();
-        $order->user_id = auth()->user()->id;
+        $order->user_id = auth()->user() ? auth()->user()->id : null;
         $order->full_name = $this->full_name;
         $order->phone = $this->phone;
-        $order->email = $this->email_address;
+        $order->email = $this->email;
         $order->grand_total = $this->calculated_price;
         $order->payment_method = $this->payment_method;
         $order->payment_status = 'pending';
@@ -268,7 +305,7 @@ class CheckoutPage extends Component
             Stripe::setApiKey(env('STRIPE_SECRET'));
             $sessionCheckout = Session::create([
                 'payment_method_types' => ['card'],
-                'customer_email' => $this->email_address,
+                'customer_email' => $this->email,
                 'line_items' => $line_items,
                 'mode' => 'payment',
                 'success_url' => route('success').'?session_id={CHECKOUT_SESSION_ID}&order_id='. $order->id,

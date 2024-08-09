@@ -17,6 +17,26 @@ document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
     initFlowbite();
 
+    const heroSlider = new Swiper(".hero-slider", {
+        loop: true,
+
+        // autoplay: {
+        //     delay: 7000,
+        //     disableOnInteraction: true,
+        // },
+
+        // If we need pagination
+        pagination: {
+            el: ".swiper-pagination",
+        },
+
+        // Navigation arrows
+        navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+        },
+    });
+
     const expertTeamSwiper = new Swiper(".expert-team-slider", {
         loop: true,
         slidesPerView: 2,

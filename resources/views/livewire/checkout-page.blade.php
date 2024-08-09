@@ -17,7 +17,7 @@
                                     Full Name
                                 </label>
                                 <input wire:model="full_name"
-                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('full_name') border-red-500 @enderror"
+                                    class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('full_name') border-red-500 @enderror"
                                     id="full_name" type="text">
                                 </input>
                                 @error('full_name')
@@ -25,29 +25,59 @@
                                 @enderror
                             </div>
                             <div>
-                                <label class="block mb-1 text-gray-700 dark:text-white" for="email_address">
+                                <label class="block mb-1 text-gray-700 dark:text-white" for="email">
                                     Email Address
                                 </label>
-                                <input wire:model="email_address"
-                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('email_address') border-red-500 @enderror"
-                                    id="email_address" type="email">
+                                <input wire:model="email"
+                                    class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('email') border-red-500 @enderror"
+                                    id="email" type="email">
                                 </input>
-                                @error('email_address')
+                                @error('email')
                                     <div class="text-sm text-red-500">{{ $message }}</div>
                                 @enderror
                             </div>
+                            @guest
+                                <div>
+                                    <label class="block mb-1 text-gray-700 dark:text-white" for="account">
+                                        Create Account
+                                    </label>
+                                    <input wire:model.live="account"
+                                        class="w-4 h-4 text-blue-600 border-gray-400 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 "
+                                        id="account" type="checkbox">
+                                    </input>
+                                    @error('account')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            @endguest
                             <div>
                                 <label class="block mb-1 text-gray-700 dark:text-white" for="phone">
                                     Phone Number
                                 </label>
                                 <input wire:model="phone"
-                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('phone') border-red-500 @enderror"
-                                    id="phone" type="text">
+                                    class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('phone') border-red-500 @enderror"
+                                    id="phone" type="tel">
                                 </input>
                                 @error('phone')
                                     <div class="text-sm text-red-500">{{ $message }}</div>
                                 @enderror
                             </div>
+                            @guest
+                                @if ($account)
+                                    <div>
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="password">
+                                            Password
+                                        </label>
+                                        <input wire:model="password"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('password') border-red-500 @enderror"
+                                            id="password" type="password">
+                                        </input>
+                                        @error('password')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                @endif
+                            @endguest
                         </div>
                         <div class="mt-6 text-lg font-semibold dark:text-white">
                             Order Pricing
@@ -60,7 +90,7 @@
                                             Type of Paper
                                         </label>
                                         <select wire:model="type_of_paper" wire:change="field_change"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_paper') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_paper') border-red-500 @enderror"
                                             id="type_of_paper">
                                             <option data-price="0" value="">Select One</option>
                                             @foreach ($order_settings['type_of_paper']['items'] as $item)
@@ -79,7 +109,7 @@
                                             Type of Service
                                         </label>
                                         <select wire:model="type_of_service" wire:change="field_change"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_service') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_service') border-red-500 @enderror"
                                             id="type_of_service">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['type_of_service']['items'] as $item)
@@ -98,7 +128,7 @@
                                             Urgency
                                         </label>
                                         <select wire:model="urgency" wire:change="field_change"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('urgency') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('urgency') border-red-500 @enderror"
                                             id="urgency">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['urgency']['items'] as $item)
@@ -117,7 +147,7 @@
                                             Quality Level
                                         </label>
                                         <select wire:model="quality_level" wire:change="field_change"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('quality_level') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('quality_level') border-red-500 @enderror"
                                             id="quality_level">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['quality_level']['items'] as $item)
@@ -136,7 +166,7 @@
                                             Software Service
                                         </label>
                                         <select wire:model="software_service" wire:change="field_change"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('software_service') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('software_service') border-red-500 @enderror"
                                             id="software_service">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['software_service']['items'] as $item)
@@ -155,7 +185,7 @@
                                             No of Pages
                                         </label>
                                         <select wire:model="no_of_pages" wire:change="field_change"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
                                             id="no_of_pages">
                                             <option value="">Select One</option>
 
@@ -248,7 +278,7 @@
                                             Subject Area
                                         </label>
                                         <select wire:model="subject_area"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('subject_area') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('subject_area') border-red-500 @enderror"
                                             id="subject_area">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['subject_area']['items'] as $item)
@@ -266,7 +296,7 @@
                                             Your Topic
                                         </label>
                                         <input wire:model="your_topic"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('your_topic') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('your_topic') border-red-500 @enderror"
                                             id="your_topic" type="text">
                                         </input>
                                         @error('your_topic')
@@ -280,7 +310,7 @@
                                             Academic Level
                                         </label>
                                         <select wire:model="academic_level"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('academic_level') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('academic_level') border-red-500 @enderror"
                                             id="academic_level">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['academic_level']['items'] as $item)
@@ -298,7 +328,7 @@
                                             Writing Style
                                         </label>
                                         <select wire:model="writing_style"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('writing_style') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('writing_style') border-red-500 @enderror"
                                             id="writing_style">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['writing_style']['items'] as $item)
@@ -316,7 +346,7 @@
                                             Preferred Language
                                         </label>
                                         <select wire:model="preferred_language"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('preferred_language') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('preferred_language') border-red-500 @enderror"
                                             id="preferred_language">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['preferred_language']['items'] as $item)
@@ -334,7 +364,7 @@
                                             Required References
                                         </label>
                                         <select wire:model="required_references"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('required_references') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('required_references') border-red-500 @enderror"
                                             id="required_references">
                                             <option value="">Select One</option>
                                             <option value="Not Required">Not Required</option>
@@ -353,7 +383,7 @@
                                             How Did You Find Us?
                                         </label>
                                         <select wire:model="find_us"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('find_us') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('find_us') border-red-500 @enderror"
                                             id="find_us">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['find_us']['items'] as $item)
@@ -371,7 +401,7 @@
                                             Detailed Instructions
                                         </label>
                                         <textarea wire:model="detailed_instructions" rows="4"
-                                            class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('detailed_instructions') border-red-500 @enderror"
+                                            class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('detailed_instructions') border-red-500 @enderror"
                                             id="detailed_instructions" type="text">
                                     </textarea>
                                         @error('detailed_instructions')
@@ -509,7 +539,7 @@
                         <div class="flex gap-2">
                             <div class="w-full">
                                 <input wire:model="coupon_code" @if ($coupon_disabled) disabled @endif
-                                    class="w-full rounded-lg border py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed @error('coupon_code') border-red-500 @enderror"
+                                    class="w-full rounded-lg border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed @error('coupon_code') border-red-500 @enderror"
                                     id="coupon_code" type="text">
                                 </input>
                                 @error('coupon_code')

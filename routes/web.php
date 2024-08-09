@@ -29,9 +29,14 @@ Route::get('/blog/{slug}', BlogDetailPage::class)->name('blog.detail');
 Route::get('/blog-category/{slug}', BlogCategoryPage::class)->name('blog.category');
 
 
+Route::get('/checkout', CheckoutPage::class)->name('checkout');
+Route::get('/success', SuccessPage::class)->name('success');
+Route::get('/cancel', CancelPage::class)->name('cancel');
+
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', LoginPage::class)->name('login');
-    Route::get('/register', RegisterPage::class);
+    Route::get('/register', RegisterPage::class)->name('register');
     Route::get('/forgot', ForgotPasswordPage::class)->name('password.request');
     Route::get('/reset/{token}', ResetPasswordPage::class)->name('password.reset');
 });
@@ -41,9 +46,6 @@ Route::middleware('auth')->group(function () {
         auth()->logout();
         return redirect('/');
     });
-    Route::get('/checkout', CheckoutPage::class);
     Route::get('/my-orders', MyOrdersPage::class)->name('my-orders');
     Route::get('/my-orders/{order_id}', MyOrderDetailPage::class)->name('my-orders.show');
-    Route::get('/success', SuccessPage::class)->name('success');
-    Route::get('/cancel', CancelPage::class)->name('cancel');
 });
