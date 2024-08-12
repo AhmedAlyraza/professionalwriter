@@ -6,12 +6,14 @@ use App\Filament\Resources\PostResource\Pages;
 use App\Filament\Resources\PostResource\RelationManagers;
 use App\Models\Post;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
+use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
@@ -20,6 +22,7 @@ use Filament\Forms\Set;
 use Illuminate\Support\Str;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -50,7 +53,14 @@ class PostResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn (string $operation, $state, Set $set, Get $get) => $get('slug') == null ? $set('slug', Str::slug($state)) : null),
+                            ->afterStateUpdated(
+                                function(string $operation, $state, Set $set){
+                                    if($operation === 'create'){
+                                        $set('slug', Str::slug($state));
+                                        $set('meta_title', $state . ' | Blog');
+                                    }
+                                }
+                            ),
 
                         TextInput::make('slug')
                             ->maxLength(255)
@@ -62,7 +72,21 @@ class PostResource extends Resource
                         RichEditor::make('content')
                             ->fileAttachmentsDirectory('post')
 
-                    ])
+                    ]),
+
+                    Section::make('SEO')
+                        ->label('SEO')
+                        ->schema([
+                            TextInput::make('meta_title')
+                                ->label('Meta Title')
+                                ->required()
+                                ->dehydrated()
+                                ->maxLength(255),
+
+                        Textarea::make('meta_description')
+                            ->label('Meta Desciption')
+                        ])
+
                 ])->columnSpan(2),
 
                 Section::make()->schema([
@@ -95,18 +119,27 @@ class PostResource extends Resource
     {
         return $table
             ->columns([
+                CuratorColumn::make('featured_image_id')
+                    ->size(40)
+                    ->label('Image'),
+
                 TextColumn::make('title')
                     ->searchable()
                     ->limit(25)
                     ->sortable(),
 
                 TextColumn::make('slug')
-                    ->searchable()
+                    ->label('URL')
+                    ->prefix('/')
                     ->limit(25)
-                    ->sortable(),
+                    ->url(fn (Post $record): string => route('blog.detail', ['slug' => $record->slug]))
+                    ->openUrlInNewTab()
+                    ->searchable(),
 
                 TextColumn::make('category.name')
                     ->sortable()
+                    ->badge()
+                    ->alignCenter()
                     ->searchable(),
 
                 IconColumn::make('is_active')
@@ -133,11 +166,15 @@ class PostResource extends Resource
                 ->label('Filter by Category')
                 ->indicator('Category'),
 
-                // SelectFilter::make('is_active')
-                // ->label('Filter by Category'),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Action::make('visit')
+                    ->label('Visit')
+                    ->url(fn (Post $record): string => route('blog.detail', ['slug' => $record->slug]))
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->openUrlInNewTab()
+                    ->color('success')
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

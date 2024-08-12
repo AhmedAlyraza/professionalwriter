@@ -20,6 +20,8 @@ class Post extends Model
         'featured_image_id',
         'is_active',
         'is_featured',
+        'meta_title',
+        'meta_description'
     ];
 
     public function category(): BelongsTo

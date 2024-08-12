@@ -19,6 +19,7 @@ document.addEventListener("livewire:navigated", () => {
 
     const heroSlider = new Swiper(".hero-slider", {
         loop: true,
+        effect: "fade",
 
         // autoplay: {
         //     delay: 7000,

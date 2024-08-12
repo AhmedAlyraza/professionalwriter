@@ -2,29 +2,24 @@
 
 namespace App\Livewire\Partials;
 
-use App\Helpers\CartManagement;
-use App\Models\Service;
+use App\Models\ServiceCategory;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class Navbar extends Component
 {
-    public $total_count = 0;
 
     public function mount(){
-        $this->total_count = count(CartManagement::getAllCartItemsFromCookie());
+
     }
 
-    #[On('update-cart-count')]
-    public function udateCartCount($total_count) {
-        $this->total_count = $total_count;
-    }
 
     public function render()
     {
-        $services = Service::get();
+        $categories = ServiceCategory::get();
+
         return view('livewire.partials.navbar', [
-            'services' => $services
+            'categories' => $categories
         ]);
     }
 }

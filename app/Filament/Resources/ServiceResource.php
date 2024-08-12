@@ -12,6 +12,8 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
@@ -19,6 +21,7 @@ use Filament\Forms\Set;
 use Illuminate\Support\Str;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Actions\Action;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -48,7 +51,14 @@ class ServiceResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn (string $operation, $state, Set $set) => $operation === 'create' ? $set('slug', Str::slug($state)) : null),
+                            ->afterStateUpdated(
+                                function(string $operation, $state, Set $set){
+                                    if($operation === 'create'){
+                                        $set('slug', Str::slug($state));
+                                        $set('meta_title', $state . ' | Services');
+                                    }
+                                }
+                            ),
 
                         TextInput::make('slug')
                             ->maxLength(255)
@@ -59,7 +69,20 @@ class ServiceResource extends Resource
                         RichEditor::make('content')
                             ->fileAttachmentsDirectory('services')
 
-                    ])
+                    ]),
+                    Section::make('SEO')
+                        ->label('SEO')
+                        ->schema([
+                            TextInput::make('meta_title')
+                                ->label('Meta Title')
+                                ->required()
+                                ->dehydrated()
+                                ->maxLength(255),
+
+                        Textarea::make('meta_description')
+                            ->label('Meta Desciption')
+                        ])
+
                 ])->columnSpan(2),
 
                 Section::make()->schema([
@@ -72,6 +95,12 @@ class ServiceResource extends Resource
                     CuratorPicker::make('featured_image_id')
                         ->label('Featured Image'),
 
+                    Select::make('category_id')
+                        ->label('Category')
+                        ->required()
+                        ->preload()
+                        ->relationship('category', 'name'),
+
 
                 ])->columnSpan(1),
             ])->columns(3);
@@ -81,29 +110,49 @@ class ServiceResource extends Resource
     {
         return $table
             ->columns([
+                CuratorColumn::make('featured_image_id')
+                    ->size(40)
+                    ->label('Image'),
+
                 TextColumn::make('title')
-                    ->searchable(),
+                    ->searchable()
+                    ->limit(35),
+
                 TextColumn::make('slug')
                     ->label('URL')
                     ->prefix('/')
-                    ->url(fn (Service $record): string => route('service.detail', ['slug' => $record->slug]))
+                    ->limit(25)
+                    ->url(fn (Service $record): string => route('service.detail', ['category_slug' => $record->category->slug,'slug' => $record->slug]))
                     ->openUrlInNewTab()
                     ->searchable(),
 
-                CuratorColumn::make('featured_image_id')
-                    ->size(40)
-                    ->label('Featured Image'),
+                TextColumn::make('category.name')
+                    ->sortable()
+                    ->badge()
+                    ->alignCenter()
+                    ->searchable(),
+
 
                 IconColumn::make('is_active')
                     ->label('Published')
+                    ->alignCenter()
                     ->boolean(),
+
+                TextColumn::make('created_at')
+                    ->dateTime('d-M-Y H:i')
+                    ->sortable(),
             ])
             ->filters([
                 //
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Action::make('visit')
+                    ->label('Visit')
+                    ->url(fn (Service $record): string => route('service.detail', ['category_slug' => $record->category->slug,'slug' => $record->slug]))
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->openUrlInNewTab()
+                    ->color('success')
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

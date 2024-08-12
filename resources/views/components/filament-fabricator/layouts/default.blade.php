@@ -13,8 +13,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{{ $page->title ?? 'Professional Writer' }} - Professional Writer</title>
+    <title>{{ $page->meta_title ? $page->meta_title : $page->title }} - Professional Writer</title>
+    <meta name="description" content="{{ $page->meta_description }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>

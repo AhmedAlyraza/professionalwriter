@@ -4,14 +4,15 @@ use App\Livewire\Auth\ForgotPasswordPage;
 use App\Livewire\Auth\LoginPage;
 use App\Livewire\Auth\RegisterPage;
 use App\Livewire\Auth\ResetPasswordPage;
-use App\Livewire\BlogCategoryPage;
-use App\Livewire\BlogDetailPage;
-use App\Livewire\BlogPage;
+use App\Livewire\PostCategoryPage;
+use App\Livewire\PostDetailPage;
+use App\Livewire\PostPage;
 use App\Livewire\CancelPage;
 use App\Livewire\CheckoutPage;
 use App\Livewire\HomePage;
 use App\Livewire\MyOrderDetailPage;
 use App\Livewire\MyOrdersPage;
+use App\Livewire\ServiceCategoryPage;
 use App\Livewire\ServiceDetailPage;
 use App\Livewire\ServicesPage;
 use App\Livewire\SuccessPage;
@@ -22,11 +23,12 @@ use Illuminate\Support\Facades\Route;
 // Route::get('/', HomePage::class);
 
 Route::get('/services', ServicesPage::class)->name('service');
-Route::get('/services/{slug}', ServiceDetailPage::class)->name('service.detail');
+Route::get('/services/{category_slug}/{slug}', ServiceDetailPage::class)->name('service.detail');
+Route::get('/services/{slug}', ServiceCategoryPage::class)->name('service.category');
 
-Route::get('/blog', BlogPage::class)->name('blog');
-Route::get('/blog/{slug}', BlogDetailPage::class)->name('blog.detail');
-Route::get('/blog-category/{slug}', BlogCategoryPage::class)->name('blog.category');
+Route::get('/blog', PostPage::class)->name('blog');
+Route::get('/blog/{slug}', PostDetailPage::class)->name('blog.detail');
+Route::get('/blog-category/{slug}', PostCategoryPage::class)->name('blog.category');
 
 
 Route::get('/checkout', CheckoutPage::class)->name('checkout');

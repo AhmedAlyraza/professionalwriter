@@ -7,11 +7,11 @@
             @foreach ($services as $service)
                 <a wire:navigate wire:key={{ $loop->index }}
                     class="flex flex-col transition bg-white border shadow-sm group rounded-xl hover:shadow-md dark:bg-slate-900 dark:border-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                    href="/services/{{ $service->slug }}">
+                    href="{{ route('service.detail', ['category_slug' => $service->category->slug, 'slug' => $service->slug]) }}">
                     <div class="p-4 md:p-6">
                         <div class="overflow-hidden min-h-60 max-h-60">
                             <x-curator-glider :media="$service->featured_image_id"
-                                class="object-cover w-full transition-all duration-200 group-hover:scale-105"
+                                class="object-cover w-full transition-all duration-200 group-hover:scale-105 min-h-60 max-h-60"
                                 :srcset="['480w']" />
                         </div>
                         <div class="flex items-center justify-between mt-4">

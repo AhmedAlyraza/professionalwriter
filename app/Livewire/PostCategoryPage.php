@@ -6,7 +6,7 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use Livewire\Component;
 
-class BlogCategoryPage extends Component
+class PostCategoryPage extends Component
 {
     public $slug;
 
@@ -23,7 +23,7 @@ class BlogCategoryPage extends Component
         $posts = $category->posts()->where('is_active', 1);
 
 
-        return view('livewire.blog-category-page',
+        return view('livewire.post-category-page',
         [
             'heading' => $category->name,
             'category' => $category,

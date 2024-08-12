@@ -59,7 +59,7 @@
                             </button>
                             <a wire:navigate
                                 class="items-center hidden w-full font-medium text-gray-500 lg:flex hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
-                                href="/services">
+                                href="{{ route('service') }}">
                                 Services
                                 <svg class="w-4 h-4 ms-2" xmlns="http://www.w3.org/2000/svg" width="24"
                                     height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -71,21 +71,22 @@
                             <div
                                 class="hs-dropdown-menu transition-[opacity,margin] duration-[0.1ms] lg:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 lg:w-64 hidden z-10 bg-white divide-y divide-gray-200 gap-x-0 divide-dashed lg:shadow-lg rounded-lg p-2 dark:bg-gray-800 lg:dark:border dark:border-gray-700 dark:divide-gray-700 before:absolute top-full lg:border before:-top-5 before:start-0 before:w-full before:h-5">
 
-
-                                @foreach ($services as $service)
-                                    <a wire:navigate wire:key={{ $loop->index }}
-                                        class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                                        href="/services/{{ $service->slug }}">
-                                        {{ $service->title }}
-                                    </a>
-                                @endforeach
+                                @if ($categories)
+                                    @foreach ($categories as $category)
+                                        <a wire:navigate wire:key={{ $loop->index }}
+                                            class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                            href="{{ route('service.category', $category->slug) }}">
+                                            {{ $category->name }}
+                                        </a>
+                                    @endforeach
+                                @endif
 
                             </div>
                         </div>
 
                         <a wire:navigate
                             class="font-medium lg:px-2 {{ request()->is('blog') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                            href="/blog" aria-current="page">Blog</a>
+                            href="{{ route('blog') }}" aria-current="page">Blog</a>
 
                         <a wire:navigate
                             class="font-medium lg:px-2 {{ request()->is('faqs') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
@@ -110,13 +111,13 @@
                         <a wire:navigate
                             class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('checkout') }}">
-                            <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
+                            {{-- <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                                 viewBox="0 0 24 24">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="2"
                                     d="M9 10V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v4m3-2 .917 11.923A1 1 0 0 1 17.92 21H6.08a1 1 0 0 1-.997-1.077L6 8h12Z" />
-                            </svg>
+                            </svg> --}}
 
                             Order Now
                         </a>
@@ -124,13 +125,13 @@
                         @guest
                             <a wire:navigate
                                 class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                                href="/login">
-                                <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
+                                href="{{ route('login') }}">
+                                {{-- <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
                                     viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-width="2"
                                         d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                </svg>
+                                </svg> --}}
                                 My Account
                             </a>
                         @endguest
@@ -152,7 +153,7 @@
                                     class="hs-dropdown-menu transition-[opacity,margin] duration-[0.1ms] lg:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 lg:w-48 hidden z-10 bg-white divide-y divide-gray-200 gap-x-0 divide-dashed lg:shadow-lg rounded-lg p-2 dark:bg-gray-800 lg:dark:border dark:border-gray-700 dark:divide-gray-700 before:absolute top-full lg:border before:-top-5 before:start-0 before:w-full before:h-5">
                                     <a wire:navigate
                                         class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                                        href="/my-orders">
+                                        href="{{ route('my-orders') }}">
                                         My Orders
                                     </a>
 

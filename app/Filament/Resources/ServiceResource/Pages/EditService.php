@@ -3,7 +3,9 @@
 namespace App\Filament\Resources\ServiceResource\Pages;
 
 use App\Filament\Resources\ServiceResource;
+use App\Models\Service;
 use Filament\Actions;
+use Filament\Pages\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
 
 class EditService extends EditRecord
@@ -14,6 +16,17 @@ class EditService extends EditRecord
     {
         return [
             Actions\DeleteAction::make(),
+
+            Action::make('visit')
+            ->label('Visit')
+            ->url(fn (Service $record): string => route('service.detail', ['category_slug' => $record->category->slug,'slug' => $record->slug]))
+            ->icon('heroicon-o-arrow-top-right-on-square')
+            ->openUrlInNewTab()
+            ->color('success'),
+
+            Action::make('save')
+                ->action('save')
+                ->label('Save'),
         ];
     }
 }

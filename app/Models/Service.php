@@ -12,12 +12,20 @@ class Service extends Model
     use HasFactory;
 
     protected $fillable = [
+        'category_id',
         'title',
         'slug',
         'content',
         'featured_image_id',
-        'is_active'
+        'is_active',
+        'meta_title',
+        'meta_description'
     ];
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(ServiceCategory::class);
+    }
 
     public function featuredImage(): BelongsTo
     {

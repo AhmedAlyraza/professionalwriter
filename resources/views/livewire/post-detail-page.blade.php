@@ -1,3 +1,5 @@
+<x-slot:description>{{ $post->meta_description }}</x-slot>
+
 <div class="w-full px-4 py-10 pb-24 mx-auto article-page post-page sm:px-6 lg:px-8">
     <div class="container">
 
@@ -59,7 +61,7 @@
                 </div>
             </div>
             <div class="article-sidebar">
-                <div class=" similar-posts">
+                <div class="similar-posts">
                     <h4 class="mb-6 text-2xl font-bold">Similar Posts</h4>
                     @foreach ($similar_posts as $similar_post)
                         <div class="mb-8 cursor-pointer group" wire:key={{ $loop->index }}>

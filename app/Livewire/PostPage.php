@@ -9,7 +9,7 @@ use Livewire\WithPagination;
 
 #[Title('Blog')]
 
-class BlogPage extends Component
+class PostPage extends Component
 {
 
     use WithPagination;
@@ -20,7 +20,7 @@ class BlogPage extends Component
 
         // dd($posts);
 
-        return view('livewire.blog-page',
+        return view('livewire.post-page',
         [
             'posts' => $posts->paginate(10)
         ]);
