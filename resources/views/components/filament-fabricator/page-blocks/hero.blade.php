@@ -10,7 +10,7 @@
                             <div
                                 class="absolute top-0 left-0 w-full min-h-full lg:min-h-fit aspect-video @if ($item['bgoverlay']) before:bg-black before:opacity-15 before:w-full before:h-full before:absolute before:top-0 before:left-0 @endif">
                                 <x-curator-glider class="object-cover w-full min-h-full lg:min-h-fit" :media="$item['image']"
-                                    :srcset="['1600w', '800w', '400w']"
+                                    :srcset="['1600w', '800w']"
                                     sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
                             </div>
                         @endif
@@ -23,7 +23,7 @@
                             @endif
 
                             @if ($item['description'])
-                                <p class="max-w-5xl mx-auto mb-10 text-center text-gray-600"
+                                <p class="max-w-5xl px-2 mx-auto mb-10 text-center text-gray-600 md:px-0"
                                     @if ($item['textColor']) style="color: {{ $item['textColor'] }}" @endif>
                                     {{ $item['description'] }}
                                 </p>
@@ -31,7 +31,7 @@
 
                             @if ($item['btnText'] && $item['btnUrl'])
                                 <a wire:navigate href="{{ $item['btnUrl'] }}"
-                                    class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
+                                    class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-white transition-all bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
                                     {{ $item['btnText'] }}
                                     <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true"
                                         xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">

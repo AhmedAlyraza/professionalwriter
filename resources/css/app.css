@@ -9,6 +9,27 @@
 @tailwind utilities;
 
 
+@layer utilities {
+    .page-home .faq-accordion {
+        @apply lg:w-9/12 lg:mx-auto;
+    }
+    .pricing-sidebar .pricing-field-group{
+        @apply grid-cols-1 mb-4 md:grid-cols-1;
+    }
+    .pricing-sidebar .pricing-field-group select{
+        @apply text-sm;
+    }
+    .pricing-sidebar .pricing-table{
+        @apply text-sm;
+    }
+    .pricing-sidebar .pricing-table th{
+        @apply px-2 py-3;
+    }
+    .pricing-sidebar .pricing-table td{
+        @apply px-2 py-2;
+    }
+}
+
 
 .service-content p {
     margin-block-start: 1em;

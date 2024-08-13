@@ -86,7 +86,7 @@
                             <div class="grid grid-cols-3 gap-4">
                                 @if ($order_settings['type_of_paper']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="type_of_paper">
                                             Type of Paper
                                         </label>
                                         <select wire:model="type_of_paper" wire:change="field_change"
@@ -94,7 +94,7 @@
                                             id="type_of_paper">
                                             <option data-price="0" value="">Select One</option>
                                             @foreach ($order_settings['type_of_paper']['items'] as $item)
-                                                <option data-price="{{ $item['price'] }}" value="{{ $item['title'] }}">
+                                                <option value="{{ $item['title'] }}">
                                                     {{ $item['title'] }}</option>
                                             @endforeach
                                         </select>
@@ -105,7 +105,7 @@
                                 @endif
                                 @if ($order_settings['type_of_service']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="type_of_service">
                                             Type of Service
                                         </label>
                                         <select wire:model="type_of_service" wire:change="field_change"
@@ -113,7 +113,7 @@
                                             id="type_of_service">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['type_of_service']['items'] as $item)
-                                                <option data-price="{{ $item['price'] }}" value="{{ $item['title'] }}">
+                                                <option value="{{ $item['title'] }}">
                                                     {{ $item['title'] }}</option>
                                             @endforeach
                                         </select>
@@ -124,7 +124,7 @@
                                 @endif
                                 @if ($order_settings['urgency']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="urgency">
                                             Urgency
                                         </label>
                                         <select wire:model="urgency" wire:change="field_change"
@@ -132,8 +132,7 @@
                                             id="urgency">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['urgency']['items'] as $item)
-                                                <option data-price="{{ $item['price'] }}"
-                                                    value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
                                             @endforeach
                                         </select>
                                         @error('urgency')
@@ -143,7 +142,7 @@
                                 @endif
                                 @if ($order_settings['quality_level']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="quality_level">
                                             Quality Level
                                         </label>
                                         <select wire:model="quality_level" wire:change="field_change"
@@ -151,8 +150,7 @@
                                             id="quality_level">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['quality_level']['items'] as $item)
-                                                <option data-price="{{ $item['price'] }}"
-                                                    value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
                                             @endforeach
                                         </select>
                                         @error('quality_level')
@@ -162,7 +160,7 @@
                                 @endif
                                 @if ($order_settings['software_service']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="software_service">
                                             Software Service
                                         </label>
                                         <select wire:model="software_service" wire:change="field_change"
@@ -170,8 +168,7 @@
                                             id="software_service">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['software_service']['items'] as $item)
-                                                <option data-price="{{ $item['price'] }}"
-                                                    value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
                                             @endforeach
                                         </select>
                                         @error('software_service')
@@ -203,7 +200,8 @@
                                 @endif
                                 @if ($order_settings['plagiarism_report']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white"
+                                            for="plagiarism-report-group">
                                             Plagiarism Report
                                         </label>
                                         <div class="flex py-2">
@@ -274,7 +272,7 @@
                             <div class="grid grid-cols-3 gap-4">
                                 @if ($order_settings['subject_area']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="subject_area">
                                             Subject Area
                                         </label>
                                         <select wire:model="subject_area"
@@ -292,7 +290,7 @@
                                 @endif
                                 @if ($order_settings['your_topic']['active'])
                                     <div class="col-span-2">
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="your_topic">
                                             Your Topic
                                         </label>
                                         <input wire:model="your_topic"
@@ -306,7 +304,7 @@
                                 @endif
                                 @if ($order_settings['academic_level']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="academic_level">
                                             Academic Level
                                         </label>
                                         <select wire:model="academic_level"
@@ -324,7 +322,7 @@
                                 @endif
                                 @if ($order_settings['writing_style']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="writing_style">
                                             Writing Style
                                         </label>
                                         <select wire:model="writing_style"
@@ -342,7 +340,8 @@
                                 @endif
                                 @if ($order_settings['preferred_language']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white"
+                                            for="preferred_language">
                                             Preferred Language
                                         </label>
                                         <select wire:model="preferred_language"
@@ -360,7 +359,8 @@
                                 @endif
                                 @if ($order_settings['required_references']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white"
+                                            for="required_references">
                                             Required References
                                         </label>
                                         <select wire:model="required_references"
@@ -379,7 +379,7 @@
                                 @endif
                                 @if ($order_settings['find_us']['active'])
                                     <div>
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white" for="find_us">
                                             How Did You Find Us?
                                         </label>
                                         <select wire:model="find_us"
@@ -397,7 +397,8 @@
                                 @endif
                                 @if ($order_settings['detailed_instructions']['active'])
                                     <div class="col-span-3">
-                                        <label class="block mb-1 text-gray-700 dark:text-white" for="address">
+                                        <label class="block mb-1 text-gray-700 dark:text-white"
+                                            for="detailed_instructions">
                                             Detailed Instructions
                                         </label>
                                         <textarea wire:model="detailed_instructions" rows="4"

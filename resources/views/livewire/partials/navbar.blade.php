@@ -39,17 +39,17 @@
                         class="flex flex-col mt-5 divide-y divide-gray-200 gap-x-0 divide-dashed lg:flex-row lg:items-center lg:justify-end lg:gap-x-4 lg:mt-0 lg:ps-7 lg:divide-y-0 lg:divide-solid dark:divide-gray-700">
 
                         <a wire:navigate
-                            class="font-medium lg:px-2 {{ request()->is('/') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="font-medium lg:px-2 {{ request()->is('/') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-blue-600 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="/" aria-current="page">Home</a>
 
                         <a wire:navigate
-                            class="font-medium lg:px-2 {{ request()->is('about-us') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="font-medium lg:px-2 {{ request()->is('about-us') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-blue-600 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="/about-us" aria-current="page">About Us</a>
 
                         <div
-                            class="hs-dropdown lg:px-2 [--strategy:static] lg:[--strategy:fixed] [--adaptive:none] lg:[--trigger:hover] py-3 lg:py-6">
+                            class="hs-dropdown lg:-mr-2 lg:px-2 [--strategy:static] lg:[--strategy:fixed] [--adaptive:none] lg:[--trigger:hover] py-3 lg:py-6">
                             <button type="button"
-                                class="flex items-center w-full font-medium text-gray-500 lg:hidden hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500">
+                                class="flex items-center w-full font-medium text-gray-500 transition-all lg:hidden hover:text-blue-600 dark:text-gray-400 dark:hover:text-gray-500">
                                 Services
                                 <svg class="w-4 h-4 ms-2" xmlns="http://www.w3.org/2000/svg" width="24"
                                     height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -58,7 +58,7 @@
                                 </svg>
                             </button>
                             <a wire:navigate
-                                class="items-center hidden w-full font-medium text-gray-500 lg:flex hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500"
+                                class="items-center hidden w-full font-medium text-gray-500 transition-all lg:flex hover:text-blue-600 dark:text-gray-400 dark:hover:text-gray-500"
                                 href="{{ route('service') }}">
                                 Services
                                 <svg class="w-4 h-4 ms-2" xmlns="http://www.w3.org/2000/svg" width="24"
@@ -74,7 +74,7 @@
                                 @if ($categories)
                                     @foreach ($categories as $category)
                                         <a wire:navigate wire:key={{ $loop->index }}
-                                            class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                            class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 transition-all hover:text-blue-600 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                             href="{{ route('service.category', $category->slug) }}">
                                             {{ $category->name }}
                                         </a>
@@ -85,15 +85,19 @@
                         </div>
 
                         <a wire:navigate
-                            class="font-medium lg:px-2 {{ request()->is('blog') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="font-medium lg:px-2 {{ request()->is('pricing') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-blue-600 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            href="/pricing" aria-current="page">Pricing</a>
+
+                        <a wire:navigate
+                            class="font-medium lg:px-2 {{ request()->is('blog') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-blue-600 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('blog') }}" aria-current="page">Blog</a>
 
                         <a wire:navigate
-                            class="font-medium lg:px-2 {{ request()->is('faqs') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="font-medium lg:px-2 {{ request()->is('faqs') ? 'text-blue-600' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-blue-600 dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="/faqs" aria-current="page">FAQs</a>
 
                         <a wire:navigate
-                            class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent bg-[#25D366] text-white hover:bg-green-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-[#25D366] text-white hover:bg-green-500 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="#">
                             <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
@@ -109,7 +113,7 @@
                         </a>
 
                         <a wire:navigate
-                            class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('checkout') }}">
                             {{-- <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
@@ -140,7 +144,7 @@
                             <div
                                 class="hs-dropdown [--strategy:static] lg:[--strategy:fixed] [--adaptive:none] lg:[--trigger:hover] py-3 lg:py-6">
                                 <button type="button"
-                                    class="flex items-center w-full font-medium text-gray-500 hover:text-gray-400 dark:text-gray-400 dark:hover:text-gray-500">
+                                    class="flex items-center w-full font-medium text-gray-500 transition-all hover:text-blue-600 dark:text-gray-400 dark:hover:text-gray-500">
                                     {{ auth()->user()->name }}
                                     <svg class="w-4 h-4 ms-2" xmlns="http://www.w3.org/2000/svg" width="24"
                                         height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -152,7 +156,7 @@
                                 <div
                                     class="hs-dropdown-menu transition-[opacity,margin] duration-[0.1ms] lg:duration-[150ms] hs-dropdown-open:opacity-100 opacity-0 lg:w-48 hidden z-10 bg-white divide-y divide-gray-200 gap-x-0 divide-dashed lg:shadow-lg rounded-lg p-2 dark:bg-gray-800 lg:dark:border dark:border-gray-700 dark:divide-gray-700 before:absolute top-full lg:border before:-top-5 before:start-0 before:w-full before:h-5">
                                     <a wire:navigate
-                                        class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                        class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 transition-all hover:text-blue-600 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                         href="{{ route('my-orders') }}">
                                         My Orders
                                     </a>
@@ -161,7 +165,7 @@
                                         href="#">
                                         My Account
                                     </a> --}}
-                                    <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                    <a class="flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 transition-all hover:text-blue-600 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-300 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                         href="/logout">
                                         Logout
                                     </a>

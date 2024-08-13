@@ -7,7 +7,7 @@
 
         {{-- Start Breadcrumbs --}}
         <nav class="flex mb-8" aria-label="Breadcrumb">
-            <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+            <ol class="inline-flex flex-wrap items-center space-x-1 gap-y-2 md:space-x-2 rtl:space-x-reverse">
                 <li class="inline-flex items-center">
                     <a wire:navigate href="/"
                         class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">
@@ -29,7 +29,7 @@
                             class="text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">{{ $service->category->name }}</a>
                     </div>
                 </li>
-                <li aria-current="page" class="flex-wrap">
+                <li aria-current="page" class="ml-0 md:ml-1">
                     <div class="flex items-center">
                         <x-heroicon-c-chevron-right class="w-5 h-5 mr-2 text-gray-700" />
                         <span class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ $service->title }}</span>
@@ -40,7 +40,7 @@
         {{-- End Breadcrumbs --}}
 
         <div class="lg:grid lg:grid-cols-4 lg:gap-12">
-            <div class="service-body lg:col-span-3">
+            <div class="mb-12 service-body lg:col-span-3 lg:mb-0">
                 @if ($service->featured_image_id)
                     <div class="mb-8 service-image">
                         <x-curator-glider :media="$service->featured_image_id" class="object-cover w-full transition-all rounded-lg"
@@ -77,13 +77,17 @@
                         </ul>
                     </div>
                 @endif
-                {{-- <div class="mt-12">
+                <div class="mt-8 pricing-sidebar">
+                    <h4 class="mb-6 text-2xl font-bold">Price Calculator</h4>
+                    <livewire:pricing-section />
+                </div>
+                <div class="mt-8 text-center">
                     <a wire:navigate
-                        class="inline-flex px-8 py-3 text-lg font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                        class="inline-flex items-center justify-center w-full px-8 py-3 text-base font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
                         href="{{ route('checkout') }}">
                         Order Now
                     </a>
-                </div> --}}
+                </div>
             </div>
         </div>
     </div>

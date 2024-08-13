@@ -106,6 +106,8 @@ class Settings extends BaseSettings
                                         ->schema([
                                             TextInput::make('title')
                                                 ->required()
+                                                ->readOnly()
+                                                // ->disabled()
                                                 ->columnSpan(6),
 
                                                 TextInput::make('price')
@@ -115,7 +117,11 @@ class Settings extends BaseSettings
                                                 ->default(0)
                                                 ->columnSpan(6),
 
-                                        ])->columns(12)
+                                        ])
+                                        ->columns(12)
+                                        ->addable(false)
+                                        ->deletable(false)
+                                        ->reorderable(false)
                                     ]),
 
                                 Tab::make('No of Pages')

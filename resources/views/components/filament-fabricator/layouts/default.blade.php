@@ -19,7 +19,7 @@
     @livewireStyles
 </head>
 
-<body class="bg-white dark:bg-slate-700">
+<body class="bg-white dark:bg-slate-700 testt page-{{ $page->slug == '/' ? 'home' : $page->slug }}">
     @livewire('partials.navbar')
     <main>
         {{ $slot }}
