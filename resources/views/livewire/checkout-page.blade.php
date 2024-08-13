@@ -550,7 +550,7 @@
                             <div>
                                 <button type="button" wire:click='discount'
                                     @if ($coupon_disabled) disabled @endif
-                                    class="px-4 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                                    class="px-4 py-2 text-white rounded-lg bg-primary hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
                             </div>
                         </div>
                     </div>

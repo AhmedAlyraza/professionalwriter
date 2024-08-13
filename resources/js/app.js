@@ -20,14 +20,16 @@ document.addEventListener("livewire:navigated", () => {
     const heroSlider = new Swiper(".hero-slider", {
         loop: true,
         effect: "fade",
+        allowTouchMove: false,
 
-        // autoplay: {
-        //     delay: 7000,
-        //     disableOnInteraction: true,
-        // },
+        autoplay: {
+            delay: 7000,
+            disableOnInteraction: true,
+        },
 
         // If we need pagination
         pagination: {
+            clickable: true,
             el: ".swiper-pagination",
         },
 
@@ -62,6 +64,7 @@ document.addEventListener("livewire:navigated", () => {
 
         // If we need pagination
         pagination: {
+            clickable: true,
             el: ".swiper-pagination",
         },
 
@@ -75,8 +78,14 @@ document.addEventListener("livewire:navigated", () => {
     const testimonialSwiper = new Swiper(".testimonial-slider", {
         loop: true,
 
+        autoplay: {
+            delay: 7000,
+            disableOnInteraction: true,
+        },
+
         // If we need pagination
         pagination: {
+            clickable: true,
             el: ".swiper-pagination",
         },
 

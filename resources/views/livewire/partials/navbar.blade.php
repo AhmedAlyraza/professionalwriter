@@ -7,7 +7,7 @@
                     class="flex-none font-semibold lg:py-2 dark:text-white dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                     href="/" aria-label="Brand">
                     <img src="{{ url('storage', 'pw-logo.png') }}" alt="Logo"
-                        class="object-cover cursor-pointer max-h-14"></a>
+                        class="object-cover cursor-pointer max-h-16"></a>
                 <div class="lg:hidden">
                     <button type="button"
                         class="flex items-center justify-center text-sm font-semibold text-gray-800 border border-gray-200 rounded-lg hs-collapse-toggle w-9 h-9 hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
@@ -113,7 +113,7 @@
                         </a>
 
                         <a wire:navigate
-                            class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('checkout') }}">
                             {{-- <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
@@ -128,7 +128,7 @@
 
                         @guest
                             <a wire:navigate
-                                class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                class="w-fit mb-3 lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                 href="{{ route('login') }}">
                                 {{-- <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"

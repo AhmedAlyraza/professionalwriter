@@ -9,7 +9,7 @@
                     </div>
                     <div class="flex-1 h-2 bg-blue-400">
                     </div>
-                    <div class="flex-1 h-2 bg-blue-600">
+                    <div class="flex-1 h-2 bg-primary">
                     </div>
                 </div>
             </div>

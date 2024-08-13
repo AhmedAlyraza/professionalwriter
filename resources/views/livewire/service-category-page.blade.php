@@ -1,7 +1,16 @@
-<div class="w-full px-4 py-10 pb-24 mx-auto sm:px-6 lg:px-8">
+<div class="w-full py-10 pb-24 mx-auto sm:px-6 lg:px-8">
     <div class="container">
 
-        <h1 class="mb-8 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">{{ $heading }}</h1>
+        <h1 class="mb-8 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">{{ $category->name }}</h1>
+
+
+        @if ($category->featured_image_id)
+            <div class="mb-8 service-image">
+                <x-curator-glider :media="$category->featured_image_id" class="object-cover w-full transition-all rounded-lg"
+                    :srcset="['1600w', '800w']"
+                    sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
+            </div>
+        @endif
 
         <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
             @foreach ($services as $service)

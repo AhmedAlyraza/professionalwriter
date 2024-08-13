@@ -10,6 +10,9 @@ export default {
     ],
     theme: {
         extend: {
+            colors: {
+                primary: "#1c64f2",
+            },
             container: {
                 center: true,
                 padding: "1.5em",

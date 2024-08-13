@@ -1,4 +1,4 @@
-<div class="w-full px-4 py-10 pb-24 mx-auto sm:px-6 lg:px-8">
+<div class="w-full py-10 pb-24 mx-auto sm:px-6 lg:px-8">
     <div class="container">
 
         <h1 class="mb-8 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl ">{{ $heading }} - Blog

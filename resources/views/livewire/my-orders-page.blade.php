@@ -36,7 +36,7 @@
 
                                         if ($order->status == 'new') {
                                             $status =
-                                                '<span class="px-3 py-1 text-white bg-blue-500 rounded shadow">New</span>';
+                                                '<span class="px-3 py-1 text-white bg-primary rounded shadow">New</span>';
                                         }
 
                                         if ($order->status == 'procesing') {
@@ -56,7 +56,7 @@
 
                                         if ($order->payment_status == 'pending') {
                                             $payment_status =
-                                                '<span class="px-3 py-1 text-white bg-blue-500 rounded shadow">Pending</span>';
+                                                '<span class="px-3 py-1 text-white bg-primary rounded shadow">Pending</span>';
                                         }
 
                                         if ($order->payment_status == 'paid') {
@@ -92,7 +92,7 @@
                                             {{ Number::currency($order->grand_total) }}</td>
                                         <td class="px-6 py-4 text-sm font-medium whitespace-nowrap text-end">
                                             <a wire:navigate href="/my-orders/{{ $order->id }}"
-                                                class="px-4 py-2 text-white bg-blue-500 rounded-md hover:bg-slate-500">View
+                                                class="px-4 py-2 text-white bg-primary rounded-md hover:bg-slate-500">View
                                                 Details</a>
                                         </td>
                                     </tr>

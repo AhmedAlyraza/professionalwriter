@@ -33,7 +33,7 @@
         @endif
 
         {{-- <div class="flex justify-center mt-8">
-            <div class="inline-flex w-16 h-1 bg-blue-500 rounded-full"></div>
+            <div class="inline-flex w-16 h-1 bg-primary rounded-full"></div>
         </div> --}}
 
         <div class="flex flex-wrap mt-10">
