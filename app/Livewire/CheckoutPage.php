@@ -12,6 +12,7 @@ use Livewire\Attributes\Title;
 use App\Models\OrderInfo;
 use App\Models\OrderStripe;
 use App\Models\User;
+use Livewire\Attributes\Url;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules\Password;
@@ -26,6 +27,17 @@ class CheckoutPage extends Component
 {
 
     use WithFileUploads;
+
+
+    #[Url]
+    public $paper;
+
+    #[Url]
+    public $service;
+
+    #[Url]
+    public $pages;
+
 
     public $email;
     public $account = false;
@@ -84,6 +96,20 @@ class CheckoutPage extends Component
     public $settings = null;
 
 
+
+    public function mount() {
+        $this->settings = setting();
+
+        if($this->paper || $this->service || $this->pages){
+            $this->type_of_paper = $this->paper;
+            $this->type_of_service = $this->service;
+            $this->no_of_pages = $this->pages;
+
+            $this->field_change();
+        }
+    }
+
+
     public function rules()
     {
         if($this->account){
@@ -103,11 +129,6 @@ class CheckoutPage extends Component
         }
     }
 
-
-    public function mount() {
-        $this->settings = setting();
-
-    }
 
     public function field_change() {
         $settings = $this->settings;

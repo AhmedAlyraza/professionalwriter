@@ -25,7 +25,7 @@
             <ol class="inline-flex flex-wrap items-center space-x-1 gap-y-2 md:space-x-2 rtl:space-x-reverse">
                 <li class="inline-flex items-center">
                     <a wire:navigate href="/"
-                        class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">
+                        class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-400 dark:hover:text-white">
                         <x-heroicon-c-home class="w-4 h-4 mr-2 text-gray-700" />
                         Home
                     </a>
@@ -34,7 +34,7 @@
                     <div class="flex items-center">
                         <x-heroicon-c-chevron-right class="w-5 h-5 mr-2 text-gray-700" />
                         <a wire:navigate href="{{ route('blog') }}"
-                            class="text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">Blogs</a>
+                            class="text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-400 dark:hover:text-white">Blogs</a>
                     </div>
                 </li>
                 <li aria-current="page">

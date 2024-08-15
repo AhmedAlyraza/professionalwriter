@@ -8,7 +8,7 @@
                         <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
                             Don't have an account yet?
                             <a wire:navigate
-                                class="font-medium text-blue-600 decoration-2 hover:underline dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                class="font-medium text-primary decoration-2 hover:underline dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                 href="/register">
                                 Sign up here
                             </a>
@@ -55,7 +55,7 @@
                                 <div class="flex items-center justify-between">
                                     <label for="password" class="block mb-2 text-sm dark:text-white">Password</label>
                                     <a wire:navigate
-                                        class="text-sm font-medium text-blue-600 decoration-2 hover:underline dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                        class="text-sm font-medium text-primary decoration-2 hover:underline dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                         href="/forgot">Forgot password?</a>
                                 </div>
                                 <div class="relative">

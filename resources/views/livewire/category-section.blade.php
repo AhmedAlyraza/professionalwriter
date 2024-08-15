@@ -34,7 +34,7 @@
                                     src="{{ url('storage', $category->image) }}" alt="{{ $category->name }}">
                                 <div class="ms-3">
                                     <h3
-                                        class="group-hover:text-blue-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                        class="group-hover:text-primary font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                         {{ $category->name }}
                                     </h3>
                                 </div>

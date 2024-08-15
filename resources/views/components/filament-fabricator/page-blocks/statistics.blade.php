@@ -33,13 +33,13 @@
         @endif
 
         {{-- <div class="flex justify-center mt-8">
-            <div class="inline-flex w-16 h-1 bg-primary rounded-full"></div>
+            <div class="inline-flex w-16 h-1 rounded-full bg-primary"></div>
         </div> --}}
 
         <div class="flex flex-wrap mt-10">
             <div class="flex flex-col items-center w-full p-4 text-center md:w-1/2 lg:w-1/4">
                 <div
-                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 text-blue-500 rounded-full bg-blue-50">
+                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 rounded-full text-primary bg-blue-50">
                     <x-heroicon-o-hand-thumb-up class="w-14 h-14" />
                 </div>
                 <div class="flex-grow">
@@ -57,7 +57,7 @@
             </div>
             <div class="flex flex-col items-center w-full p-4 text-center md:w-1/2 lg:w-1/4">
                 <div
-                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 text-blue-500 rounded-full bg-blue-50">
+                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 rounded-full text-primary bg-blue-50">
                     <x-heroicon-o-document-check class="w-14 h-14" />
                 </div>
                 <div class="flex-grow">
@@ -75,7 +75,7 @@
             </div>
             <div class="flex flex-col items-center w-full p-4 text-center md:w-1/2 lg:w-1/4">
                 <div
-                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 text-blue-500 rounded-full bg-blue-50">
+                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 rounded-full text-primary bg-blue-50">
                     <x-heroicon-o-arrow-path class="w-14 h-14" />
                 </div>
                 <div class="flex-grow">
@@ -93,7 +93,7 @@
             </div>
             <div class="flex flex-col items-center w-full p-4 text-center md:w-1/2 lg:w-1/4">
                 <div
-                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 text-blue-500 rounded-full bg-blue-50">
+                    class="inline-flex items-center justify-center flex-shrink-0 w-20 h-20 mb-5 rounded-full text-primary bg-blue-50">
                     <x-heroicon-o-face-smile class="w-14 h-14" />
                 </div>
                 <div class="flex-grow">

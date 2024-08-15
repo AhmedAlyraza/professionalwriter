@@ -37,7 +37,7 @@
                     <div class="w-full px-4 mb-4 md:w-1/4">
                         <p class="mb-2 text-sm font-medium leading-5 text-gray-800 dark:text-gray-400 ">
                             Total: </p>
-                        <p class="text-base font-semibold leading-4 text-blue-600 dark:text-gray-400">
+                        <p class="text-base font-semibold leading-4 text-primary dark:text-gray-400">
                             {{ Number::currency($order->grand_total) }}</p>
                     </div>
                     <div class="w-full px-4 mb-4 md:w-1/4">
@@ -59,12 +59,12 @@
                                     <p class="text-base leading-4 text-gray-600 dark:text-gray-400">
                                         {{ Number::currency($order->grand_total) }}</p>
                                 </div>
-                                <div class="flex items-center justify-between hidden w-full">
+                                {{-- <div class="flex items-center justify-between w-full">
                                     <p class="text-base leading-4 text-gray-800 dark:text-gray-400">Discount
                                     </p>
                                     <p class="text-base leading-4 text-gray-600 dark:text-gray-400">
                                         {{ Number::currency(0) }}</p>
-                                </div>
+                                </div> --}}
                             </div>
                             <div class="flex items-center justify-between w-full">
                                 <p class="text-base font-semibold leading-4 text-gray-800 dark:text-gray-400">Total</p>
@@ -77,7 +77,7 @@
                 @auth
                     <div class="flex items-center justify-start gap-4 px-4 mt-6 ">
                         <a wire:navigate href="/my-orders"
-                            class="w-full px-4 py-2 text-center bg-primary rounded-md text-gray-50 md:w-auto dark:text-gray-300 hover:bg-blue-700 dark:hover:bg-gray-700 dark:bg-gray-800">
+                            class="w-full px-4 py-2 text-center rounded-md bg-primary text-gray-50 md:w-auto dark:text-gray-300 hover:bg-blue-700 dark:hover:bg-gray-700 dark:bg-gray-800">
                             View My Orders
                         </a>
                     </div>

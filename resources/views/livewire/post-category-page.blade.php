@@ -12,7 +12,7 @@
                     <div class="flex items-center">
                         <x-heroicon-c-chevron-left class="w-5 h-5 mr-2 text-gray-700" />
                         <a wire:navigate href="{{ route('blog') }}"
-                            class="text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-400 dark:hover:text-white">All
+                            class="text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-400 dark:hover:text-white">All
                             Post</a>
                     </div>
                 </li>

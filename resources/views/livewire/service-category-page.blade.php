@@ -26,7 +26,7 @@
                         <div class="flex items-center justify-between mt-4">
                             <div class="">
                                 <h3
-                                    class="text-2xl font-semibold text-gray-800 group-hover:text-blue-600 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                    class="text-2xl font-semibold text-gray-800 group-hover:text-primary dark:group-hover:text-gray-400 dark:text-gray-200">
                                     {{ $service->title }}
                                 </h3>
                             </div>

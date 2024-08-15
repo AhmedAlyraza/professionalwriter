@@ -15,7 +15,7 @@
 
         @if ($items)
             <div id="accordion-flush" data-accordion="collapse" class="mt-10 faq-accordion"
-                data-active-classes="bg-white dark:bg-gray-900 text-blue-600 dark:text-white"
+                data-active-classes="bg-white dark:bg-gray-900 text-primary dark:text-white"
                 data-inactive-classes="text-gray-500 dark:text-gray-400">
                 @foreach ($items as $item)
                     <h2 id="accordion-flush-heading-{{ $loop->index }}">

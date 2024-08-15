@@ -8,7 +8,7 @@
                         <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
                             Remember your password?
                             <a wire:navigate
-                                class="font-medium text-blue-600 decoration-2 hover:underline dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                                class="font-medium text-primary decoration-2 hover:underline dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                 href="/login">
                                 Sign in here
                             </a>

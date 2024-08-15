@@ -2,7 +2,8 @@
 
 
 
-<section id="section-expert-team" class="py-12 lg:py-16">
+<section id="section-expert-team" class="py-12 lg:py-16"
+    @if ($bgcolor) style="background-color: {{ $bgcolor }}" @endif>
     <div class="container">
         @if ($heading)
             <h2 class="mb-6 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">{{ $heading }}
