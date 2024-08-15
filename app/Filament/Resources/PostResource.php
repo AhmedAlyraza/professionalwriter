@@ -8,7 +8,6 @@ use App\Models\Post;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Forms;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
@@ -79,7 +78,6 @@ class PostResource extends Resource
                         ->schema([
                             TextInput::make('meta_title')
                                 ->label('Meta Title')
-                                ->required()
                                 ->dehydrated()
                                 ->maxLength(255),
 

@@ -9,11 +9,6 @@ use Livewire\Component;
 class Navbar extends Component
 {
 
-    public function mount(){
-
-    }
-
-
     public function render()
     {
         $categories = ServiceCategory::get();

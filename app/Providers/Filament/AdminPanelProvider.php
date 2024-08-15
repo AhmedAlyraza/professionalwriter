@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
 
         PageBuilder::configureUsing(function (PageBuilder $builder) {
             $builder->collapsible(); // You can use any method supported by the Builder field
+            $builder->cloneable(); // You can use any method supported by the Builder field
         });
 
         PageResource::navigationGroup('Content');

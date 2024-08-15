@@ -20,7 +20,9 @@
     @endif
     <div class="container relative z-10" @if ($textcolor) style="color: {{ $textcolor }}" @endif>
         @if ($heading)
-            <h2 class="mb-6 text-3xl font-bold text-center md:text-3xl lg:text-4xl">{{ $heading }}
+            <h2
+                class="@if ($description) mb-6 @endif text-3xl font-bold text-center md:text-3xl lg:text-4xl">
+                {{ $heading }}
             </h2>
         @endif
 
@@ -30,8 +32,8 @@
         @endif
 
         @if ($items)
-            <div class="mt-12 swiper testimonial-slider">
-                <div class="items-center pb-12 swiper-wrapper">
+            <div class="swiper testimonial-slider">
+                <div class="items-center py-12 swiper-wrapper">
                     @foreach ($items as $item)
                         <div class="swiper-slide" wire:key={{ $loop->index }}>
                             <div class="w-full mx-auto text-center lg:w-3/4">

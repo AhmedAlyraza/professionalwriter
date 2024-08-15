@@ -16,18 +16,17 @@
         @endif
 
         @if ($images)
-            <div class="py-16 swiper lg:px-12 expert-team-slider">
+            <div class="pt-8 pb-12 md:pb-16 md:pt-12 swiper expert-team-slider">
                 <div class=" swiper-wrapper">
                     @foreach ($images as $image)
                         <div class="swiper-slide" wire:key="{{ $loop->index }}">
-                            <x-curator-glider class="object-cover mx-auto" :media=$image />
+                            <div class="px-6">
+                                <x-curator-glider class="object-cover mx-auto" :media=$image />
+                            </div>
                         </div>
                     @endforeach
                 </div>
                 <div class="swiper-pagination"></div>
-
-                <div class="hidden swiper-button-prev md:block"></div>
-                <div class="hidden swiper-button-next md:block"></div>
             </div>
         @endif()
     </div>

@@ -44,7 +44,6 @@ document.addEventListener("livewire:navigated", () => {
         loop: true,
         slidesPerView: 2,
         spaceBetween: 10,
-        centeredSlides: true,
 
         autoplay: {
             delay: 5000,
@@ -54,12 +53,62 @@ document.addEventListener("livewire:navigated", () => {
         breakpoints: {
             768: {
                 slidesPerView: 4,
-                spaceBetween: 10,
+                spaceBetween: 20,
             },
             1024: {
                 slidesPerView: 5,
-                spaceBetween: 10,
+                spaceBetween: 40,
             },
+        },
+
+        // If we need pagination
+        pagination: {
+            clickable: true,
+            el: ".swiper-pagination",
+        },
+    });
+
+    const featuredPostwiper = new Swiper(".featured-posts-slider", {
+        loop: true,
+        slidesPerView: 1,
+        spaceBetween: 10,
+        allowTouchMove: false,
+
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+
+        breakpoints: {
+            768: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+            },
+            1024: {
+                slidesPerView: 3,
+                spaceBetween: 40,
+            },
+        },
+
+        // If we need pagination
+        pagination: {
+            clickable: true,
+            el: ".swiper-pagination",
+        },
+
+        // Navigation arrows
+        // navigation: {
+        //     nextEl: ".swiper-button-next",
+        //     prevEl: ".swiper-button-prev",
+        // },
+    });
+
+    const testimonialSwiper = new Swiper(".testimonial-slider", {
+        loop: true,
+
+        autoplay: {
+            delay: 7000,
+            disableOnInteraction: true,
         },
 
         // If we need pagination
@@ -75,9 +124,9 @@ document.addEventListener("livewire:navigated", () => {
         },
     });
 
-    const testimonialSwiper = new Swiper(".testimonial-slider", {
+    const videotestimonialSwiper = new Swiper(".video-testimonial-slider", {
         loop: true,
-
+        // allowTouchMove: false,
         autoplay: {
             delay: 7000,
             disableOnInteraction: true,

@@ -55,7 +55,8 @@
 
 
 #section-content,
-.article-content{
+.article-content,
+.text_and_image-content{
     /* Typography */
     h1, h2, h3, h4, h5, h6 {
         margin: 0 0 10px;
@@ -158,6 +159,9 @@
     fill: #ffbe00
 }
 
+.video-testimonial-slider .swiper-pagination-bullets.swiper-pagination-horizontal{
+    bottom: 0 !important;
+}
 
 @property --num-student {
     syntax: '<integer>';
