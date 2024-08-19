@@ -21,7 +21,7 @@ use Livewire\WithFileUploads;
 
 use function Filament\Support\format_number;
 
-#[Title('Order Form')]
+#[Title('Order')]
 
 class CheckoutPage extends Component
 {
@@ -57,7 +57,7 @@ class CheckoutPage extends Component
     #[Validate('required')]
     public $quality_level;
     #[Validate('required')]
-    public $no_of_pages;
+    public $no_of_pages = 1;
     #[Validate('required')]
     public $software_service;
     #[Validate('required')]
@@ -198,6 +198,19 @@ class CheckoutPage extends Component
         $this->discounted_price = null;
         $this->subtotal = $pricing;
         $this->calculated_price = $pricing;
+    }
+
+    public function decrementPage ()
+    {
+        if($this->no_of_pages > 1){
+            $this->no_of_pages--;
+        }
+    }
+    public function incrementPage ()
+    {
+        if($this->no_of_pages < $this->settings['no_of_pages']['pages']){
+            $this->no_of_pages++;
+        }
     }
 
     public function discount(){

@@ -1,149 +1,43 @@
-<div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
-    <h1 class="mb-4 text-2xl font-bold text-gray-800 dark:text-white">
-        Order Form
-    </h1>
-    <form wire:submit.prevent="placeOrder">
-        <div class="grid grid-cols-12 gap-8">
-            <div class="col-span-12 md:col-span-12 lg:col-span-8">
-                <!-- Card -->
-                <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                    <div class="text-lg font-semibold dark:text-white">
-                        Customer Information
-                    </div>
-                    <div class="mt-4 mb-6">
-                        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                            <div>
-                                <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="full_name">
-                                    Full Name
-                                </label>
-                                <div class="relative">
-                                    <div
-                                        class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
-                                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
-                                            xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z" />
-                                        </svg>
-                                    </div>
-                                    <input wire:model="full_name"
-                                        class="w-full rounded-lg text-sm md:text-base border border-inherit ps-10 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('full_name') border-red-500 @enderror"
-                                        id="full_name" type="text">
-                                    </input>
-                                </div>
-                                @error('full_name')
-                                    <div class="text-sm text-red-500">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div>
-                                <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="email">
-                                    Email Address
-                                </label>
-                                <div class="relative">
-                                    <div
-                                        class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
-                                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
-                                            xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 16">
-                                            <path
-                                                d="m10.036 8.278 9.258-7.79A1.979 1.979 0 0 0 18 0H2A1.987 1.987 0 0 0 .641.541l9.395 7.737Z" />
-                                            <path
-                                                d="M11.241 9.817c-.36.275-.801.425-1.255.427-.428 0-.845-.138-1.187-.395L0 2.6V14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V2.5l-8.759 7.317Z" />
-                                        </svg>
-                                    </div>
-                                    <input wire:model="email"
-                                        class="w-full rounded-lg text-sm md:text-base border border-inherit ps-10 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('email') border-red-500 @enderror"
-                                        id="email" type="email">
-                                    </input>
-                                </div>
-                                @error('email')
-                                    <div class="text-sm text-red-500">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            @guest
-                                <div>
-                                    <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="account">
-                                        Create Account
-                                    </label>
-                                    <input wire:model.live="account"
-                                        class="w-4 h-4 text-blue-600 border-gray-400 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 "
-                                        id="account" type="checkbox">
-                                    </input>
-                                    @error('account')
-                                        <div class="text-sm text-red-500">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                            @endguest
-                            <div>
-                                <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="phone">
-                                    Phone Number
-                                </label>
-                                <div class="relative">
-                                    <div
-                                        class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
-                                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
-                                            xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 19 18">
-                                            <path
-                                                d="M18 13.446a3.02 3.02 0 0 0-.946-1.985l-1.4-1.4a3.054 3.054 0 0 0-4.218 0l-.7.7a.983.983 0 0 1-1.39 0l-2.1-2.1a.983.983 0 0 1 0-1.389l.7-.7a2.98 2.98 0 0 0 0-4.217l-1.4-1.4a2.824 2.824 0 0 0-4.218 0c-3.619 3.619-3 8.229 1.752 12.979C6.785 16.639 9.45 18 11.912 18a7.175 7.175 0 0 0 5.139-2.325A2.9 2.9 0 0 0 18 13.446Z" />
-                                        </svg>
-                                    </div>
-                                    <input wire:model="phone"
-                                        class="w-full rounded-lg text-sm md:text-base border border-inherit ps-10 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('phone') border-red-500 @enderror"
-                                        id="phone" type="tel">
-                                    </input>
-                                </div>
-                                @error('phone')
-                                    <div class="text-sm text-red-500">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            @guest
-                                @if ($account)
-                                    <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="password">
-                                            Password
-                                        </label>
-                                        <input wire:model="password"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('password') border-red-500 @enderror"
-                                            id="password" type="password">
-                                        </input>
-                                        @error('password')
-                                            <div class="text-sm text-red-500">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                @endif
-                            @endguest
+<div class="px-4 py-10 mx-auto sm:px-6 lg:px-8">
+    <div class="container">
+        <form wire:submit.prevent="placeOrder">
+            <div class="grid grid-cols-12 gap-8 md:gap-12">
+                <div class="col-span-12 md:col-span-12 lg:col-span-8">
+                    <!-- Card -->
+                    <div class=" dark:bg-slate-900">
+                        <div class="text-lg font-semibold dark:text-white">
+                            Order Details
                         </div>
-                        <div class="mt-6 text-lg font-semibold dark:text-white">
-                            Order Pricing
-                        </div>
-                        <div class="mt-4">
-                            <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+                        <div class="mt-6">
+                            <div class="grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-2">
                                 @if ($order_settings['type_of_paper']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="type_of_paper">
                                             Type of Paper
                                         </label>
                                         <select wire:model="type_of_paper" wire:change="field_change"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_paper') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('type_of_paper') border-red-500 @enderror"
                                             id="type_of_paper">
-                                            <option data-price="0" value="">Select One</option>
+                                            <option value="">Select One</option>
                                             @foreach ($order_settings['type_of_paper']['items'] as $item)
                                                 <option value="{{ $item['title'] }}">
                                                     {{ $item['title'] }}</option>
                                             @endforeach
                                         </select>
                                         @error('type_of_paper')
-                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                            <div class="mt-1 text-xs text-red-500">{{ $message }}</div>
                                         @enderror
                                     </div>
                                 @endif
                                 @if ($order_settings['type_of_service']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="type_of_service">
                                             Type of Service
                                         </label>
                                         <select wire:model="type_of_service" wire:change="field_change"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('type_of_service') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('type_of_service') border-red-500 @enderror"
                                             id="type_of_service">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['type_of_service']['items'] as $item)
@@ -158,11 +52,12 @@
                                 @endif
                                 @if ($order_settings['urgency']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="urgency">
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                            for="urgency">
                                             Urgency
                                         </label>
                                         <select wire:model="urgency" wire:change="field_change"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('urgency') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('urgency') border-red-500 @enderror"
                                             id="urgency">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['urgency']['items'] as $item)
@@ -174,37 +69,19 @@
                                         @enderror
                                     </div>
                                 @endif
-                                @if ($order_settings['quality_level']['active'])
-                                    <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
-                                            for="quality_level">
-                                            Quality Level
-                                        </label>
-                                        <select wire:model="quality_level" wire:change="field_change"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('quality_level') border-red-500 @enderror"
-                                            id="quality_level">
-                                            <option value="">Select One</option>
-                                            @foreach ($order_settings['quality_level']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('quality_level')
-                                            <div class="text-sm text-red-500">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                @endif
                                 @if ($order_settings['software_service']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="software_service">
                                             Software Service
                                         </label>
                                         <select wire:model="software_service" wire:change="field_change"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('software_service') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('software_service') border-red-500 @enderror"
                                             id="software_service">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['software_service']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('software_service')
@@ -214,30 +91,60 @@
                                 @endif
                                 @if ($order_settings['no_of_pages']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="no_of_pages">
                                             No of Pages
                                         </label>
-                                        <select wire:model="no_of_pages" wire:change="field_change"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('no_of_pages') border-red-500 @enderror"
-                                            id="no_of_pages">
-                                            <option value="">Select One</option>
+                                        <div class="relative flex items-center mb-2">
+                                            <button type="button" id="decrement-button" wire:click="decrementPage"
+                                                data-input-counter-decrement="no_of_pages"
+                                                class="p-3 bg-gray-100 border border-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 rounded-s-lg h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none">
+                                                <svg class="w-3 h-3 text-gray-900 dark:text-white" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 18 2">
+                                                    <path stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" stroke-width="2" d="M1 1h16" />
+                                                </svg>
+                                            </button>
+                                            <input wire:model="no_of_pages" wire:change="field_change" type="text"
+                                                id="no_of_pages" data-input-counter="no_of_pages"
+                                                data-input-counter-min="1"
+                                                data-input-counter-max="{{ $order_settings['no_of_pages']['pages'] }}"
+                                                class="block w-full pb-6 text-sm font-medium text-center text-gray-900 border-gray-200 bg-gray-50 border-x-0 h-11 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                placeholder="" required />
+                                            <div
+                                                class="absolute flex items-center space-x-1 text-xs text-gray-400 -translate-x-1/2 bottom-1 start-1/2 rtl:translate-x-1/2 rtl:space-x-reverse">
+                                                <svg class="w-3 h-3 text-gray-400" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 20 20">
+                                                    <path stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" stroke-width="2"
+                                                        d="M19 7h1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11.5M7 14h6m-6 3h6m0-10h.5m-.5 3h.5M7 7h3v3H7V7Z" />
+                                                </svg>
 
-                                            @for ($i = 1; $i <= $order_settings['no_of_pages']['pages']; $i++)
-                                                <option value="{{ $i }}">{{ $i }}
-                                                    {{ $i == 1 ? 'Page' : 'Pages' }} -
-                                                    ({{ Number::format($order_settings['no_of_pages']['words'] * $i) }}
-                                                    words)</option>
-                                            @endfor
-                                        </select>
+                                                <span>{{ $no_of_pages == 1 ? 'Page' : 'Pages' }} -
+                                                    ({{ Number::format($order_settings['no_of_pages']['words'] * $no_of_pages) }}
+                                                    words)</span>
+                                            </div>
+                                            <button type="button" id="increment-button" wire:click="incrementPage"
+                                                data-input-counter-increment="no_of_pages"
+                                                class="p-3 bg-gray-100 border border-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 rounded-e-lg h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none">
+                                                <svg class="w-3 h-3 text-gray-900 dark:text-white" aria-hidden="true"
+                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                    viewBox="0 0 18 18">
+                                                    <path stroke="currentColor" stroke-linecap="round"
+                                                        stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
+                                                </svg>
+                                            </button>
+                                        </div>
                                         @error('no_of_pages')
                                             <div class="text-sm text-red-500">{{ $message }}</div>
                                         @enderror
                                     </div>
                                 @endif
                                 @if ($order_settings['plagiarism_report']['active'])
-                                    <div class="col-span-2 md:col-span-1">
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                    <div>
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="plagiarism-report-group">
                                             Plagiarism Report
                                         </label>
@@ -271,9 +178,58 @@
                                         @enderror
                                     </div>
                                 @endif
-                                <div class="col-span-2">
+                                @if ($order_settings['quality_level']['active'])
+                                    <div class="col-span-2 lg:w-8/12">
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                            for="quality_level">
+                                            Quality Level
+                                        </label>
 
-                                    <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <ul class="grid w-full gap-6 md:grid-cols-2">
+                                            @foreach ($order_settings['quality_level']['items'] as $item)
+                                                <li class="">
+                                                    <label
+                                                        class="inline-flex items-center justify-between w-full p-4 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer md:p-5 dark:hover:text-gray-300 dark:border-gray-700 dark:has-[:checked]:text-blue-500 has-[:checked]:border-blue-600 has-[:checked]:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700"
+                                                        for="quality_level_{{ $loop->index }}">
+                                                        <div class="block">
+                                                            <div class="w-full text-lg font-semibold">
+                                                                {{ $item['title'] }}
+                                                            </div>
+                                                        </div>
+
+                                                        <input wire:model="quality_level"
+                                                            class="focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-0"
+                                                            id="quality_level_{{ $loop->index }}" required=""
+                                                            type="radio" name="quality_level"
+                                                            value="{{ $item['title'] }}" />
+                                                        {{-- <svg aria-hidden="true" class="w-5 h-5 ms-3 rtl:rotate-180"
+                                                            fill="none" viewbox="0 0 14 10"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor"
+                                                                stroke-linecap="round" stroke-linejoin="round"
+                                                                stroke-width="2">
+                                                            </path>
+                                                        </svg> --}}
+                                                    </label>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                        {{-- <select wire:model="quality_level" wire:change="field_change"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('quality_level') border-red-500 @enderror"
+                                            id="quality_level">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['quality_level']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
+                                            @endforeach
+                                        </select> --}}
+                                        @error('quality_level')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                @endif
+                                <div class="col-span-2">
+                                    <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                         for="attach_files">Attach
                                         Files</label>
                                     <input wire:model="attach_files"
@@ -296,37 +252,18 @@
                             </div>
                         </div>
                         <div class="mt-6 text-lg font-semibold dark:text-white">
-                            Order Information
+                            Additional Information
                         </div>
                         <div class="mt-4">
-                            <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
-                                @if ($order_settings['subject_area']['active'])
-                                    <div class="col-span-2 md:col-span-1">
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
-                                            for="subject_area">
-                                            Subject Area
-                                        </label>
-                                        <select wire:model="subject_area"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('subject_area') border-red-500 @enderror"
-                                            id="subject_area">
-                                            <option value="">Select One</option>
-                                            @foreach ($order_settings['subject_area']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('subject_area')
-                                            <div class="text-sm text-red-500">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                @endif
+                            <div class="grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-2">
                                 @if ($order_settings['your_topic']['active'])
                                     <div class="col-span-2">
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="your_topic">
                                             Your Topic
                                         </label>
                                         <input wire:model="your_topic"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('your_topic') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('your_topic') border-red-500 @enderror"
                                             id="your_topic" type="text">
                                         </input>
                                         @error('your_topic')
@@ -334,18 +271,39 @@
                                         @enderror
                                     </div>
                                 @endif
+                                @if ($order_settings['subject_area']['active'])
+                                    <div class="col-span-2 md:col-span-1">
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                            for="subject_area">
+                                            Subject Area
+                                        </label>
+                                        <select wire:model="subject_area"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('subject_area') border-red-500 @enderror"
+                                            id="subject_area">
+                                            <option value="">Select One</option>
+                                            @foreach ($order_settings['subject_area']['items'] as $item)
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error('subject_area')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                @endif
                                 @if ($order_settings['academic_level']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="academic_level">
                                             Academic Level
                                         </label>
                                         <select wire:model="academic_level"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('academic_level') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('academic_level') border-red-500 @enderror"
                                             id="academic_level">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['academic_level']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('academic_level')
@@ -355,16 +313,17 @@
                                 @endif
                                 @if ($order_settings['writing_style']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="writing_style">
                                             Writing Style
                                         </label>
                                         <select wire:model="writing_style"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('writing_style') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('writing_style') border-red-500 @enderror"
                                             id="writing_style">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['writing_style']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('writing_style')
@@ -374,16 +333,17 @@
                                 @endif
                                 @if ($order_settings['preferred_language']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="preferred_language">
                                             Preferred Language
                                         </label>
                                         <select wire:model="preferred_language"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('preferred_language') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('preferred_language') border-red-500 @enderror"
                                             id="preferred_language">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['preferred_language']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('preferred_language')
@@ -393,12 +353,12 @@
                                 @endif
                                 @if ($order_settings['required_references']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="required_references">
                                             Required References
                                         </label>
                                         <select wire:model="required_references"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('required_references') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('required_references') border-red-500 @enderror"
                                             id="required_references">
                                             <option value="">Select One</option>
                                             <option value="Not Required">Not Required</option>
@@ -413,16 +373,17 @@
                                 @endif
                                 @if ($order_settings['find_us']['active'])
                                     <div>
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="find_us">
                                             How Did You Find Us?
                                         </label>
                                         <select wire:model="find_us"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('find_us') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('find_us') border-red-500 @enderror"
                                             id="find_us">
                                             <option value="">Select One</option>
                                             @foreach ($order_settings['find_us']['items'] as $item)
-                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}</option>
+                                                <option value="{{ $item['title'] }}">{{ $item['title'] }}
+                                                </option>
                                             @endforeach
                                         </select>
                                         @error('find_us')
@@ -431,13 +392,13 @@
                                     </div>
                                 @endif
                                 @if ($order_settings['detailed_instructions']['active'])
-                                    <div class="col-span-2 md:col-span-3">
-                                        <label class="block mb-1 text-sm text-gray-700 dark:text-white"
+                                    <div class="col-span-2 md:col-span-2">
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="detailed_instructions">
                                             Detailed Instructions
                                         </label>
                                         <textarea wire:model="detailed_instructions" rows="4"
-                                            class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('detailed_instructions') border-red-500 @enderror"
+                                            class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('detailed_instructions') border-red-500 @enderror"
                                             id="detailed_instructions" type="text">
                                     </textarea>
                                         @error('detailed_instructions')
@@ -447,155 +408,271 @@
                                 @endif
                             </div>
                         </div>
-                    </div>
-                    <div class="mb-4 text-lg font-semibold">
-                        Select Payment Method
-                    </div>
-                    <ul class="grid w-full gap-6 md:grid-cols-2">
-                        <li class="hidden pointer-events-none disabled">
-                            <input wire:model="payment_method" class="hidden peer" id="hosting-small" required=""
-                                type="radio" value="cod" />
-                            <label
-                                class="inline-flex items-center justify-between w-full p-4 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer md:p-5 dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700"
-                                for="hosting-small">
-                                <div class="block">
-                                    <div class="w-full text-lg font-semibold">
-                                        Cash on Delivery
-                                    </div>
-                                </div>
-                                <svg aria-hidden="true" class="w-5 h-5 ms-3 rtl:rotate-180" fill="none"
-                                    viewbox="0 0 14 10" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-linecap="round"
-                                        stroke-linejoin="round" stroke-width="2">
-                                    </path>
-                                </svg>
-                            </label>
-                        </li>
-                        <li>
-                            <input wire:model="payment_method" class="hidden peer" id="hosting-big" type="radio"
-                                value="stripe">
-                            <label
-                                class="inline-flex items-center justify-between w-full p-4 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer md:p-5 dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700"
-                                for="hosting-big">
-                                <div class="block">
-                                    <div class="w-full text-lg font-semibold">
-                                        Stripe
-                                    </div>
-                                </div>
-                                <svg aria-hidden="true" class="w-5 h-5 ms-3 rtl:rotate-180" fill="none"
-                                    viewbox="0 0 14 10" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor" stroke-linecap="round"
-                                        stroke-linejoin="round" stroke-width="2">
-                                    </path>
-                                </svg>
-                            </label>
-                            </input>
-                        </li>
-                    </ul>
-                    @error('payment_method')
-                        <div class="text-sm text-red-500">{{ $message }}</div>
-                    @enderror
-                </div>
-                <!-- End Card -->
-            </div>
-            <div class="col-span-12 md:col-span-12 lg:col-span-4">
-                <div class="lg:sticky lg:top-[90px]">
-                    <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                        <div class="mb-2 text-lg font-semibold dark:text-white">
-                            ORDER SUMMARY
+                        <div class="mt-6 text-lg font-semibold dark:text-white">
+                            Customer Information
                         </div>
-                        <div class="flex justify-between mb-2 font-bold">
-                            <span>
-                                Price per Page
-                            </span>
-                            <span wire:model="calculated_price">
-                                {{-- {{$calculated_price}} --}}
-                                {{ Number::currency($price_per_page, 'GBP') }}
-                            </span>
+                        <div class="mt-4">
+                            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                                <div>
+                                    <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                        for="full_name">
+                                        Full Name
+                                    </label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path
+                                                    d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z" />
+                                            </svg>
+                                        </div>
+                                        <input wire:model="full_name"
+                                            class="w-full rounded-lg text-sm md:text-base border border-gray-300 ps-10 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('full_name') border-red-500 @enderror"
+                                            id="full_name" type="text">
+                                        </input>
+                                    </div>
+                                    @error('full_name')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div>
+                                    <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                        for="email">
+                                        Email Address
+                                    </label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                viewBox="0 0 20 16">
+                                                <path
+                                                    d="m10.036 8.278 9.258-7.79A1.979 1.979 0 0 0 18 0H2A1.987 1.987 0 0 0 .641.541l9.395 7.737Z" />
+                                                <path
+                                                    d="M11.241 9.817c-.36.275-.801.425-1.255.427-.428 0-.845-.138-1.187-.395L0 2.6V14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V2.5l-8.759 7.317Z" />
+                                            </svg>
+                                        </div>
+                                        <input wire:model="email"
+                                            class="w-full rounded-lg text-sm md:text-base border border-gray-300 ps-10 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('email') border-red-500 @enderror"
+                                            id="email" type="email">
+                                        </input>
+                                    </div>
+                                    @error('email')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                @guest
+                                    <div>
+                                        <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                            for="account">
+                                            Create Account
+                                        </label>
+                                        <input wire:model.live="account"
+                                            class="w-4 h-4 text-blue-600 border-gray-400 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 "
+                                            id="account" type="checkbox">
+                                        </input>
+                                        @error('account')
+                                            <div class="text-sm text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                @endguest
+                                <div>
+                                    <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                        for="phone">
+                                        Phone Number
+                                    </label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                viewBox="0 0 19 18">
+                                                <path
+                                                    d="M18 13.446a3.02 3.02 0 0 0-.946-1.985l-1.4-1.4a3.054 3.054 0 0 0-4.218 0l-.7.7a.983.983 0 0 1-1.39 0l-2.1-2.1a.983.983 0 0 1 0-1.389l.7-.7a2.98 2.98 0 0 0 0-4.217l-1.4-1.4a2.824 2.824 0 0 0-4.218 0c-3.619 3.619-3 8.229 1.752 12.979C6.785 16.639 9.45 18 11.912 18a7.175 7.175 0 0 0 5.139-2.325A2.9 2.9 0 0 0 18 13.446Z" />
+                                            </svg>
+                                        </div>
+                                        <input wire:model="phone"
+                                            class="w-full rounded-lg text-sm md:text-base border border-gray-300 ps-10 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none @error('phone') border-red-500 @enderror"
+                                            id="phone" type="tel">
+                                        </input>
+                                    </div>
+                                    @error('phone')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                @guest
+                                    @if ($account)
+                                        <div>
+                                            <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
+                                                for="password">
+                                                Password
+                                            </label>
+                                            <input wire:model="password"
+                                                class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer @error('password') border-red-500 @enderror"
+                                                id="password" type="password">
+                                            </input>
+                                            @error('password')
+                                                <div class="text-sm text-red-500">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    @endif
+                                @endguest
+                            </div>
                         </div>
+                        <div class="mt-6 text-lg font-semibold dark:text-white">
+                            Select Payment Method
+                        </div>
+                        <div class="mt-4">
+                            <ul class="grid w-full gap-6 md:grid-cols-2">
+                                <li class="hidden pointer-events-none disabled">
+                                    <input wire:model="payment_method" class="hidden peer" id="hosting-small"
+                                        required="" type="radio" value="cod" />
+                                    <label
+                                        class="inline-flex items-center justify-between w-full p-4 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer md:p-5 dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700"
+                                        for="hosting-small">
+                                        <div class="block">
+                                            <div class="w-full text-lg font-semibold">
+                                                Cash on Delivery
+                                            </div>
+                                        </div>
+                                        <svg aria-hidden="true" class="w-5 h-5 ms-3 rtl:rotate-180" fill="none"
+                                            viewbox="0 0 14 10" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor"
+                                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                                            </path>
+                                        </svg>
+                                    </label>
+                                </li>
+                                <li>
+                                    <input wire:model="payment_method" class="hidden peer" id="hosting-big"
+                                        type="radio" value="stripe">
+                                    <label
+                                        class="inline-flex items-center justify-between w-full p-4 text-gray-500 bg-white border border-gray-200 rounded-lg cursor-pointer md:p-5 dark:hover:text-gray-300 dark:border-gray-700 dark:peer-checked:text-blue-500 peer-checked:border-blue-600 peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:bg-gray-800 dark:hover:bg-gray-700"
+                                        for="hosting-big">
+                                        <div class="block">
+                                            <div class="w-full text-lg font-semibold">
+                                                Stripe
+                                            </div>
+                                        </div>
+                                        <svg aria-hidden="true" class="w-5 h-5 ms-3 rtl:rotate-180" fill="none"
+                                            viewbox="0 0 14 10" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 5h12m0 0L9 1m4 4L9 9" stroke="currentColor"
+                                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                                            </path>
+                                        </svg>
+                                    </label>
+                                    </input>
+                                </li>
+                            </ul>
+                            @error('payment_method')
+                                <div class="text-sm text-red-500">{{ $message }}</div>
+                            @enderror
 
-                        @if ($no_of_pages != null)
+                        </div>
+                    </div>
+                    <!-- End Card -->
+                </div>
+                <div class="col-span-12 md:col-span-12 lg:col-span-4">
+                    <div class="lg:sticky lg:top-[90px]">
+                        <div class="p-4 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
+                            <div class="mb-2 text-lg font-semibold dark:text-white">
+                                ORDER SUMMARY
+                            </div>
                             <div class="flex justify-between mb-2 font-bold">
                                 <span>
-                                    No of Pages
+                                    Price per Page
                                 </span>
-                                <span>
-                                    {{ $no_of_pages }} {{ $no_of_pages == 1 ? 'Page' : 'Pages' }}
+                                <span wire:model="calculated_price">
+                                    {{-- {{$calculated_price}} --}}
+                                    {{ Number::currency($price_per_page, 'GBP') }}
                                 </span>
                             </div>
-                        @endif
 
-                        @if ($plagiarism_report == 'Yes')
+                            @if ($no_of_pages != null)
+                                <div class="flex justify-between mb-2 font-bold">
+                                    <span>
+                                        No of Pages
+                                    </span>
+                                    <span>
+                                        {{ $no_of_pages }} {{ $no_of_pages == 1 ? 'Page' : 'Pages' }}
+                                    </span>
+                                </div>
+                            @endif
+
+                            @if ($plagiarism_report == 'Yes')
+                                <div class="flex justify-between mb-2 font-bold">
+                                    <span>
+                                        Plagiarism Report
+                                    </span>
+                                    <span>
+                                        {{ Number::currency($plag_price, 'GBP') }}
+                                    </span>
+                                </div>
+                            @endif
                             <div class="flex justify-between mb-2 font-bold">
                                 <span>
-                                    Plagiarism Report
+                                    Subtotal
                                 </span>
                                 <span>
-                                    {{ Number::currency($plag_price, 'GBP') }}
+                                    {{ Number::currency($subtotal, 'GBP') }}
                                 </span>
                             </div>
-                        @endif
-                        <div class="flex justify-between mb-2 font-bold">
-                            <span>
-                                Subtotal
-                            </span>
-                            <span>
-                                {{ Number::currency($subtotal, 'GBP') }}
-                            </span>
-                        </div>
-                        @if ($discounted_price)
-                            <div class="flex justify-between mb-2 font-bold text-green-600">
-                                <div class="flex items-center gap-2">
-                                    Discount <div
-                                        class="flex items-center gap-1 px-2 py-1 text-sm font-medium text-white bg-green-600 rounded">
-                                        <x-heroicon-o-tag
-                                            class="w-5 h-5 text-white -scale-x-100 " />{{ $coupon_code }}
+                            @if ($discounted_price)
+                                <div class="flex justify-between mb-2 font-bold text-green-600">
+                                    <div class="flex items-center gap-2">
+                                        Discount <div
+                                            class="flex items-center gap-1 px-2 py-1 text-sm font-medium text-white bg-green-600 rounded">
+                                            <x-heroicon-o-tag
+                                                class="w-5 h-5 text-white -scale-x-100 " />{{ $coupon_code }}
+                                        </div>
                                     </div>
+                                    <span>
+                                        - {{ Number::currency($discounted_price, 'GBP') }}
+                                    </span>
                                 </div>
+                            @endif
+                            <hr class="h-1 my-4 rounded bg-slate-400">
+                            <div class="flex justify-between mb-2 font-bold">
                                 <span>
-                                    - {{ Number::currency($discounted_price, 'GBP') }}
+                                    Grand Total
+                                </span>
+                                <span>
+                                    {{ Number::currency($calculated_price, 'GBP') }}
                                 </span>
                             </div>
-                        @endif
-                        <hr class="h-1 my-4 rounded bg-slate-400">
-                        <div class="flex justify-between mb-2 font-bold">
-                            <span>
-                                Grand Total
-                            </span>
-                            <span>
-                                {{ Number::currency($calculated_price, 'GBP') }}
-                            </span>
+                            </hr>
                         </div>
-                        </hr>
-                    </div>
-                    <div class="p-4 mt-8 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
-                        <div class="mb-2 text-lg font-semibold dark:text-white">
-                            APPLY COUPON
-                        </div>
-                        <div class="flex gap-2">
-                            <div class="w-full">
-                                <input wire:model="coupon_code" @if ($coupon_disabled) disabled @endif
-                                    class="w-full rounded-lg text-sm md:text-base  border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed @error('coupon_code') border-red-500 @enderror"
-                                    id="coupon_code" type="text">
-                                </input>
-                                @error('coupon_code')
-                                    <div class="text-sm text-red-500">{{ $message }}</div>
-                                @enderror
+                        <div class="p-4 mt-8 bg-white shadow rounded-xl sm:p-7 dark:bg-slate-900">
+                            <div class="mb-2 text-lg font-semibold dark:text-white">
+                                APPLY COUPON
                             </div>
-                            <div>
-                                <button type="button" wire:click='discount'
-                                    @if ($coupon_disabled) disabled @endif
-                                    class="px-4 py-2 text-white rounded-lg bg-primary hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                            <div class="flex gap-2">
+                                <div class="w-full">
+                                    <input wire:model="coupon_code" @if ($coupon_disabled) disabled @endif
+                                        class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer disabled:cursor-not-allowed @error('coupon_code') border-red-500 @enderror"
+                                        id="coupon_code" type="text">
+                                    </input>
+                                    @error('coupon_code')
+                                        <div class="text-sm text-red-500">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div>
+                                    <button type="button" wire:click='discount'
+                                        @if ($coupon_disabled) disabled @endif
+                                        class="px-4 py-2 text-white rounded-lg bg-primary hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                                </div>
                             </div>
                         </div>
+                        <button type="submit"
+                            class="w-full p-3 mt-8 text-lg text-white rounded-lg bg-primary hover:bg-blue-700">
+                            <span wire:loading.remove>Place Order</span>
+                            <span wire:loading>Processing...</span>
+                        </button>
                     </div>
-                    <button type="submit"
-                        class="w-full p-3 mt-4 text-lg text-white rounded-lg bg-primary hover:bg-blue-700">
-                        <span wire:loading.remove>Place Order</span>
-                        <span wire:loading>Processing...</span>
-                    </button>
                 </div>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 </div>
