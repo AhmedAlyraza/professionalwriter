@@ -29,7 +29,7 @@ class OrderPlaced extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Placed - Ecommerce',
+            subject: 'Order Placed',
         );
     }
 
@@ -41,8 +41,11 @@ class OrderPlaced extends Mailable
         return new Content(
             markdown: 'mail.orders.placed',
             with: [
-                'url' => route('my-orders.show', $this->order)
-            ]
+                'url' => route('my-orders.show', $this->order->id),
+                'orderinfo' => $this->order->orderinfo,
+                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'Card'
+            ],
+            view: 'mail.orders.placed',
         );
     }
 

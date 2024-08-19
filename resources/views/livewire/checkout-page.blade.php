@@ -452,7 +452,7 @@
                         Select Payment Method
                     </div>
                     <ul class="grid w-full gap-6 md:grid-cols-2">
-                        <li>
+                        <li class="hidden pointer-events-none disabled">
                             <input wire:model="payment_method" class="hidden peer" id="hosting-small" required=""
                                 type="radio" value="cod" />
                             <label

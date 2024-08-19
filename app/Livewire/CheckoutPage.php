@@ -245,7 +245,7 @@ class CheckoutPage extends Component
                 'currency' => 'gbp',
                 'unit_amount' => $this->calculated_price * 100,
                 'product_data' => [
-                    'name' => "Assignment Writer",
+                    'name' => "Professional Writer UK",
                 ]
             ],
             'quantity' => 1,
@@ -341,6 +341,8 @@ class CheckoutPage extends Component
         } else {
             $redirect_url = route('success').'?order_id='. $order->id;
         }
+
+        Mail::to($this->email)->send(new OrderPlaced($order));
 
         return redirect($redirect_url);
     }
