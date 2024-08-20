@@ -1,10 +1,10 @@
 <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
-    <h1 class="text-4xl font-bold text-slate-500">Order Details</h1>
+    <h1 class="text-2xl font-bold text-gray-800">Order Details</h1>
 
     <!-- Grid -->
     <div class="grid gap-4 mt-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
         <!-- Card -->
-        <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
+        <div class="flex flex-col bg-white border rounded-lg shadow-sm dark:bg-slate-900 dark:border-gray-800">
             <div class="flex p-4 md:p-5 gap-x-4">
                 <div
                     class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
@@ -33,7 +33,7 @@
         <!-- End Card -->
 
         <!-- Card -->
-        <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
+        <div class="flex flex-col bg-white border rounded-lg shadow-sm dark:bg-slate-900 dark:border-gray-800">
             <div class="flex p-4 md:p-5 gap-x-4">
                 <div
                     class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
@@ -65,7 +65,7 @@
         <!-- End Card -->
 
         <!-- Card -->
-        <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
+        <div class="flex flex-col bg-white border rounded-lg shadow-sm dark:bg-slate-900 dark:border-gray-800">
             <div class="flex p-4 md:p-5 gap-x-4">
                 <div
                     class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
@@ -89,7 +89,7 @@
                             $status = '';
 
                             if ($order->status == 'new') {
-                                $status = '<span class="px-3 py-1 text-white bg-primary rounded shadow">New</span>';
+                                $status = '<span class="px-3 py-1 text-white rounded shadow bg-primary">New</span>';
                             }
 
                             if ($order->status == 'procesing') {
@@ -117,7 +117,7 @@
         <!-- End Card -->
 
         <!-- Card -->
-        <div class="flex flex-col bg-white border shadow-sm rounded-xl dark:bg-slate-900 dark:border-gray-800">
+        <div class="flex flex-col bg-white border rounded-lg shadow-sm dark:bg-slate-900 dark:border-gray-800">
             <div class="flex p-4 md:p-5 gap-x-4">
                 <div
                     class="flex-shrink-0 flex justify-center items-center size-[46px] bg-gray-100 rounded-lg dark:bg-gray-800">
@@ -167,82 +167,95 @@
     </div>
     <!-- End Grid -->
 
-    <div class="flex flex-col gap-4 mt-4 md:flex-row">
-        <div class="md:w-3/4">
-            <div class="p-6 mb-4 overflow-x-auto bg-white rounded-lg shadow-md">
-                <h2 class="mb-3 text-xl font-bold text-slate-500">Order Information</h2>
+    <div class="grid grid-cols-1 gap-6 mt-6 md:grid-cols-4">
+        <div class="col-span-3">
+            <div class="p-6 mb-4 overflow-x-auto border rounded-lg shadow-sm">
+                <h2 class="mb-3 text-xl font-bold text-gray-800">Order Information</h2>
                 <div class="grid grid-cols-3 gap-8 mb-6">
                     <div>
-                        <p class="mb-1 font-semibold">Type of Paper:</p>
+                        <p class="mb-1 text-sm font-semibold">Type of Paper:</p>
                         <p>{{ $orderinfo->type_of_paper }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Type of Service:</p>
+                        <p class="mb-1 text-sm font-semibold">Type of Service:</p>
                         <p>{{ $orderinfo->type_of_service }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Urgency:</p>
+                        <p class="mb-1 text-sm font-semibold">Urgency:</p>
                         <p>{{ $orderinfo->urgency }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Quality Level:</p>
+                        <p class="mb-1 text-sm font-semibold">Quality Level:</p>
                         <p>{{ $orderinfo->quality_level }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">No of Pages:</p>
+                        <p class="mb-1 text-sm font-semibold">No of Pages:</p>
                         <p>{{ $orderinfo->no_of_pages }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Software Service:</p>
+                        <p class="mb-1 text-sm font-semibold">Software Service:</p>
                         <p>{{ $orderinfo->software_service }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Plagiarism Report:</p>
+                        <p class="mb-1 text-sm font-semibold">Plagiarism Report:</p>
                         <p>{{ $orderinfo->plagiarism_report }}</p>
                     </div>
                 </div>
-                <h2 class="mb-3 text-xl font-bold text-slate-500">Additional Information</h2>
+                <h2 class="mb-3 text-xl font-bold text-gray-800">Additional Information</h2>
                 <div class="grid grid-cols-3 gap-8">
                     <div>
-                        <p class="mb-1 font-semibold">Subject Area:</p>
+                        <p class="mb-1 text-sm font-semibold">Subject Area:</p>
                         <p>{{ $orderinfo->subject_area }}</p>
                     </div>
                     <div class="col-span-2">
-                        <p class="mb-1 font-semibold">Your Topic:</p>
+                        <p class="mb-1 text-sm font-semibold">Your Topic:</p>
                         <p>{{ $orderinfo->your_topic }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Academic Level:</p>
+                        <p class="mb-1 text-sm font-semibold">Academic Level:</p>
                         <p>{{ $orderinfo->academic_level }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Writing Style:</p>
+                        <p class="mb-1 text-sm font-semibold">Writing Style:</p>
                         <p>{{ $orderinfo->writing_style }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Preferred Language:</p>
+                        <p class="mb-1 text-sm font-semibold">Preferred Language:</p>
                         <p>{{ $orderinfo->preferred_language }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">Required References:</p>
+                        <p class="mb-1 text-sm font-semibold">Required References:</p>
                         <p>{{ $orderinfo->required_references }}</p>
                     </div>
                     <div>
-                        <p class="mb-1 font-semibold">How Did You Find Us?</p>
+                        <p class="mb-1 text-sm font-semibold">How Did You Find Us?</p>
                         <p>{{ $orderinfo->find_us }}</p>
                     </div>
                     <div class="col-span-3">
-                        <p class="mb-1 font-semibold">Detailed Instructions:</p>
+                        <p class="mb-1 text-sm font-semibold">Detailed Instructions:</p>
                         <p>{{ $orderinfo->detailed_instructions }}</p>
                     </div>
                 </div>
             </div>
 
         </div>
-        <div class="md:w-1/4">
-            <div class="p-6 bg-white rounded-lg shadow-md">
+        <div class="col-span-1">
+            @if ($order->files_by_admin)
+                <div class="p-6 mb-4 bg-white border rounded-lg shadow-sm">
+                    <h2 class="mb-4 text-lg font-semibold">Downloadable Files</h2>
+                    <ul class="space-y-2">
+                        @foreach ($order->files_by_admin as $file)
+                            <li>
+                                <a href="{{ url('storage', $file) }}"
+                                    class="inline-flex p-2.5 text-sm text-white rounded bg-primary">Download File</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+            <div class="p-6 bg-white border rounded-lg shadow-sm">
                 <h2 class="mb-4 text-lg font-semibold">Summary</h2>
-                <div class="flex justify-between mb-2">
+                <div class="flex justify-between mb-2 text-sm">
                     <span>Subtotal</span>
                     <span>{{ Number::currency($order->grand_total) }}</span>
                 </div>

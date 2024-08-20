@@ -21,6 +21,11 @@ class Order extends Model
         'currency',
         'coupon_id',
         'notes',
+        'files_by_admin',
+    ];
+
+    protected $casts = [
+        'files_by_admin' => 'array',
     ];
 
     public function user() {

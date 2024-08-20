@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\OrderResource\Pages;
 use App\Filament\Resources\OrderResource\RelationManagers\OrderinfoRelationManager;
 use App\Models\Order;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
@@ -110,7 +111,32 @@ class OrderResource extends Resource
                             ->preload(),
 
                         Textarea::make('notes')
-                            ->columnSpanFull()
+                            ->columnSpan(1),
+
+                        FileUpload::make('files_by_admin')
+                            ->label('Files by Admin')
+                            ->multiple()
+                            ->directory('order-attachments')
+                            ->acceptedFileTypes([
+                                    'application/vnd.ms-excel',
+                                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                                    'application/msword',
+                                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                    'application/vnd.ms-powerpoint',
+                                    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                                    'text/plain',
+                                    'image/gif',
+                                    'image/jpeg',
+                                    'image/png',
+                                    'image/svg+xml',
+                                    'image/tiff',
+                                    'image/webp',
+                                ])
+                            ->openable()
+                            ->downloadable()
+                            ->panelLayout('grid')
+                            ->columnSpan(2)
+
                     ])->columns(3),
 
                 ])->columnSpanFull()
