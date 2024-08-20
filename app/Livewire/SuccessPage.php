@@ -26,7 +26,7 @@ class SuccessPage extends Component
     public function mount()
     {
         if(!$this->order_id){
-            return redirect(route('checkout'));
+            return redirect(route('order'));
         }
     }
 

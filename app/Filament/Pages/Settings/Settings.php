@@ -7,6 +7,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Tabs\Tab;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Outerweb\FilamentSettings\Filament\Pages\Settings as BaseSettings;
@@ -107,15 +108,17 @@ class Settings extends BaseSettings
                                             TextInput::make('title')
                                                 ->required()
                                                 ->readOnly()
-                                                // ->disabled()
-                                                ->columnSpan(6),
+                                                ->columnSpan(4),
 
                                                 TextInput::make('price')
                                                 ->numeric()
                                                 ->required()
                                                 ->prefix('GBP')
                                                 ->default(0)
-                                                ->columnSpan(6),
+                                                ->columnSpan(4),
+
+                                                Textarea::make('description')
+                                                    ->columnSpan(4),
 
                                         ])
                                         ->columns(12)

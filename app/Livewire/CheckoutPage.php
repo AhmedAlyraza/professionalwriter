@@ -43,6 +43,8 @@ class CheckoutPage extends Component
     public $account = false;
     public $password;
 
+    public $showCoupon = false;
+
 
     #[Validate('required')]
     public $full_name;
@@ -63,7 +65,7 @@ class CheckoutPage extends Component
     #[Validate('required')]
     public $subject_area;
     #[Validate('required')]
-    public $plagiarism_report;
+    public $plagiarism_report = 'No';
     #[Validate('required')]
     public $your_topic;
     #[Validate(['attach_files.*' => 'mimetypes:application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp|max:20000'])]
@@ -200,16 +202,30 @@ class CheckoutPage extends Component
         $this->calculated_price = $pricing;
     }
 
-    public function decrementPage ()
+    public function decrementCount ($field)
     {
-        if($this->no_of_pages > 1){
-            $this->no_of_pages--;
+        if($field == 'page'){
+            if($this->no_of_pages > 1){
+                $this->no_of_pages--;
+            }
+        }
+        else if($field == 'reference'){
+            if($this->required_references > 0){
+                $this->required_references--;
+            }
         }
     }
-    public function incrementPage ()
+    public function incrementCount ($field)
     {
-        if($this->no_of_pages < $this->settings['no_of_pages']['pages']){
-            $this->no_of_pages++;
+        if($field == 'page'){
+            if($this->no_of_pages < $this->settings['no_of_pages']['pages']){
+                $this->no_of_pages++;
+            }
+        }
+        else if($field == 'reference'){
+            if($this->required_references < $this->settings['required_references']['last_number']){
+                $this->required_references++;
+            }
         }
     }
 

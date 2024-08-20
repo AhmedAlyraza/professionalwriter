@@ -31,7 +31,7 @@ Route::get('/blog/{slug}', PostDetailPage::class)->name('blog.detail');
 Route::get('/blog-category/{slug}', PostCategoryPage::class)->name('blog.category');
 
 
-Route::get('/checkout', CheckoutPage::class)->name('checkout');
+Route::get('/order', CheckoutPage::class)->name('order');
 Route::get('/success', SuccessPage::class)->name('success');
 Route::get('/cancel', CancelPage::class)->name('cancel');
 
