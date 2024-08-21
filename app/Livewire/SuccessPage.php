@@ -11,32 +11,32 @@ use Livewire\Component;
 use Stripe\Checkout\Session;
 use Stripe\Stripe;
 
-#[Title('Success - Ecommerce')]
+#[Title('Success')]
 
 class SuccessPage extends Component
 {
 
     #[Url]
-    public $session_id;
+    public $sessionid;
 
     #[Url]
-    public $order_id;
+    public $orderid;
 
 
     public function mount()
     {
-        if(!$this->order_id){
+        if(!$this->orderid){
             return redirect(route('order'));
         }
     }
 
     public function render()
     {
-        $latest_order = Order::where('id', $this->order_id)->firstorFail();
+        $latest_order = Order::where('id', $this->orderid)->firstorFail();
 
-        if($this->session_id) {
+        if($this->sessionid) {
             Stripe::setApiKey(env('STRIPE_SECRET'));
-            $session_info = Session::retrieve($this->session_id);
+            $session_info = Session::retrieve($this->sessionid);
 
 
             if ($session_info->payment_status != 'paid') {

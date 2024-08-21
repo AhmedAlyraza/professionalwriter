@@ -347,6 +347,7 @@ class CheckoutPage extends Component
             $coupon ->save();
         }
         // Mail::to(request()->user())->send(new OrderPlaced($order));
+        Mail::to($this->email)->send(new OrderPlaced($order));
 
         $redirect_url = "";
 
@@ -357,8 +358,8 @@ class CheckoutPage extends Component
                 'customer_email' => $this->email,
                 'line_items' => $line_items,
                 'mode' => 'payment',
-                'success_url' => route('success').'?session_id={CHECKOUT_SESSION_ID}&order_id='. $order->id,
-                'cancel_url' =>  route('cancel').'?order_id='. $order->id,
+                'success_url' => route('success').'?sessionid={CHECKOUT_SESSION_ID}&orderid='. $order->id,
+                'cancel_url' =>  route('cancel').'?orderid='. $order->id,
             ]);
 
             $order_stripe = new OrderStripe();
@@ -371,7 +372,6 @@ class CheckoutPage extends Component
             $redirect_url = route('success').'?order_id='. $order->id;
         }
 
-        Mail::to($this->email)->send(new OrderPlaced($order));
 
         return redirect($redirect_url);
     }

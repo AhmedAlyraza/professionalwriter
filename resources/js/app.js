@@ -77,6 +77,7 @@ document.addEventListener("livewire:navigated", () => {
         autoplay: {
             delay: 5000,
             disableOnInteraction: false,
+            pauseOnMouseEnter: true,
         },
 
         breakpoints: {
@@ -129,7 +130,8 @@ document.addEventListener("livewire:navigated", () => {
         // allowTouchMove: false,
         autoplay: {
             delay: 7000,
-            disableOnInteraction: true,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
         },
 
         // If we need pagination

@@ -12,7 +12,7 @@ class CancelPage extends Component
 {
 
     #[Url]
-    public $order_id;
+    public $orderid;
 
     public function mount()
     {
@@ -21,13 +21,13 @@ class CancelPage extends Component
 
     public function render()
     {
-        $order_id = null;
-        if($this->order_id){
-            $order_id = $this->order_id;
+        $orderid = null;
+        if($this->orderid){
+            $orderid = $this->orderid;
         }
 
         return view('livewire.cancel-page', [
-            'order_id' => $order_id,
+            'order_id' => $orderid,
         ]);
     }
 }

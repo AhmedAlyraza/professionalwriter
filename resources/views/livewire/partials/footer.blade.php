@@ -1,7 +1,7 @@
 <footer class="py-10 bg-gray-900 lg:px-8 lg:pt-20">
     <div class="container">
         <!-- Grid -->
-        <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+        <div class="grid grid-cols-1 gap-10 md:gap-2.5 lg:gap-6 md:grid-cols-4">
 
             <div class="col-span-1">
                 <h4 class="font-semibold text-gray-100">Quick Links</h4>
@@ -34,7 +34,7 @@
                     </p>
                 </div>
 
-                <h4 class="mt-4 mb-3 font-semibold text-gray-100">Website Secure</h4>
+                <h4 class="mt-8 mb-3 font-semibold text-gray-100 md:mt-4">Website Secure</h4>
                 <img src="{{ url('storage', 'security.png') }}" class="w-auto" />
             </div>
 
@@ -114,7 +114,7 @@
                     </p>
                 </div>
 
-                <h4 class="mt-4 mb-3 font-semibold text-gray-100">Payment Options</h4>
+                <h4 class="mt-8 mb-4 font-semibold text-gray-100 md:mb-3 md:mt-4">Payment Options</h4>
                 <img src="{{ url('storage', 'payment.png') }}" class="w-auto" />
             </div>
             <!-- End Col -->

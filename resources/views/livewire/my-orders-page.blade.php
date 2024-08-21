@@ -1,5 +1,5 @@
 <div class="w-full max-w-[85rem] py-10 px-4 sm:px-6 lg:px-8 mx-auto">
-    <h1 class="text-4xl font-bold text-slate-500">My Orders</h1>
+    <h1 class="text-2xl font-bold text-gray-800">My Orders</h1>
     <div class="flex flex-col p-5 mt-4 bg-white rounded shadow-lg">
         @if (!$orders->isEmpty())
             <div class="-m-1.5 overflow-x-auto">
@@ -36,7 +36,7 @@
 
                                         if ($order->status == 'new') {
                                             $status =
-                                                '<span class="px-3 py-1 text-white bg-primary rounded shadow">New</span>';
+                                                '<span class="px-3 py-1 text-white rounded shadow bg-primary">New</span>';
                                         }
 
                                         if ($order->status == 'procesing') {
@@ -56,7 +56,7 @@
 
                                         if ($order->payment_status == 'pending') {
                                             $payment_status =
-                                                '<span class="px-3 py-1 text-white bg-primary rounded shadow">Pending</span>';
+                                                '<span class="px-3 py-1 text-white rounded shadow bg-primary">Pending</span>';
                                         }
 
                                         if ($order->payment_status == 'paid') {
@@ -92,7 +92,7 @@
                                             {{ Number::currency($order->grand_total) }}</td>
                                         <td class="px-6 py-4 text-sm font-medium whitespace-nowrap text-end">
                                             <a wire:navigate href="/my-orders/{{ $order->id }}"
-                                                class="px-4 py-2 text-white bg-primary rounded-md hover:bg-slate-500">View
+                                                class="px-4 py-2 text-white rounded-md bg-primary hover:bg-slate-500">View
                                                 Details</a>
                                         </td>
                                     </tr>

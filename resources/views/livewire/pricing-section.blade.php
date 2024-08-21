@@ -1,5 +1,5 @@
 <div>
-    <div class="grid grid-cols-2 gap-4 mb-8 md:grid-cols-3 pricing-field-group">
+    <div class="grid grid-cols-1 gap-4 mb-8 md:grid-cols-3 pricing-field-group">
         <div class="">
             <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="type_of_paper">
                 Type of Paper
@@ -34,7 +34,7 @@
             @enderror
         </div>
 
-        <div class="col-span-2 md:col-span-1">
+        <div class="md:col-span-1">
             <label class="block mb-1 text-sm text-gray-700 dark:text-white" for="no_of_pages">
                 No of Pages
             </label>

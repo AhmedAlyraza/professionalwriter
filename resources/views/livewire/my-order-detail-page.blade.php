@@ -55,7 +55,7 @@
                         </p>
                     </div>
                     <div class="flex items-center mt-1 gap-x-2">
-                        <h3 class="text-xl font-medium text-gray-800 dark:text-gray-200">
+                        <h3 class="font-medium text-gray-800 dark:text-gray-200">
                             {{ $order->created_at->format('d-m-Y') }}
                         </h3>
                     </div>
@@ -84,7 +84,7 @@
                             Order Status
                         </p>
                     </div>
-                    <div class="flex items-center mt-1 gap-x-2">
+                    <div class="flex items-center mt-1 text-sm gap-x-2">
                         @php
                             $status = '';
 
@@ -138,7 +138,7 @@
                             Payment Status
                         </p>
                     </div>
-                    <div class="flex items-center mt-1 gap-x-2">
+                    <div class="flex items-center mt-1 text-sm gap-x-2">
                         @php
                             $payment_status = '';
 
@@ -167,11 +167,11 @@
     </div>
     <!-- End Grid -->
 
-    <div class="grid grid-cols-1 gap-6 mt-6 md:grid-cols-4">
-        <div class="col-span-3">
+    <div class="grid grid-cols-1 gap-6 mt-6 lg:grid-cols-4">
+        <div class="lg:col-span-3">
             <div class="p-6 mb-4 overflow-x-auto border rounded-lg shadow-sm">
                 <h2 class="mb-3 text-xl font-bold text-gray-800">Order Information</h2>
-                <div class="grid grid-cols-3 gap-8 mb-6">
+                <div class="grid grid-cols-2 gap-6 mb-6 md:gap-8 md:grid-cols-3">
                     <div>
                         <p class="mb-1 text-sm font-semibold">Type of Paper:</p>
                         <p>{{ $orderinfo->type_of_paper }}</p>
@@ -202,7 +202,7 @@
                     </div>
                 </div>
                 <h2 class="mb-3 text-xl font-bold text-gray-800">Additional Information</h2>
-                <div class="grid grid-cols-3 gap-8">
+                <div class="grid grid-cols-2 gap-6 mb-6 md:gap-8 md:grid-cols-3">
                     <div>
                         <p class="mb-1 text-sm font-semibold">Subject Area:</p>
                         <p>{{ $orderinfo->subject_area }}</p>
@@ -231,7 +231,7 @@
                         <p class="mb-1 text-sm font-semibold">How Did You Find Us?</p>
                         <p>{{ $orderinfo->find_us }}</p>
                     </div>
-                    <div class="col-span-3">
+                    <div class="col-span-2 md:col-span-3">
                         <p class="mb-1 text-sm font-semibold">Detailed Instructions:</p>
                         <p>{{ $orderinfo->detailed_instructions }}</p>
                     </div>
@@ -239,14 +239,14 @@
             </div>
 
         </div>
-        <div class="col-span-1">
+        <div class="lg:col-span-1">
             @if ($order->files_by_admin)
                 <div class="p-6 mb-4 bg-white border rounded-lg shadow-sm">
                     <h2 class="mb-4 text-lg font-semibold">Downloadable Files</h2>
                     <ul class="space-y-2">
                         @foreach ($order->files_by_admin as $file)
                             <li>
-                                <a href="{{ url('storage', $file) }}"
+                                <a href="{{ urldecode(url('storage', $file)) }}"
                                     class="inline-flex p-2.5 text-sm text-white rounded bg-primary">Download File</a>
                             </li>
                         @endforeach

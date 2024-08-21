@@ -26,7 +26,8 @@
                                             aria-label="{{ $post->title }}" class="relative block aspect-video">
                                             <x-curator-glider :media="$post->featured_image_id"
                                                 class="absolute inset-0 object-cover w-full h-full transition-all"
-                                                :srcset="['400w']" />
+                                                :srcset="['600w']"
+                                                sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
                                         </a>
                                     </div>
                                 @endif

@@ -1,15 +1,15 @@
-<div class="px-4 py-10 mx-auto sm:px-6 lg:px-8 bg-[#f9f9f9]">
+<div class="py-10 mx-auto bg-[#f9f9f9]">
     <div class="container">
         <form wire:submit.prevent="placeOrder">
-            <div class="grid grid-cols-12 gap-8 md:gap-20">
-                <div class="col-span-12 md:col-span-12 lg:col-span-8">
+            <div class="grid grid-cols-6 gap-8 md:gap-20">
+                <div class="col-span-full lg:col-span-4">
                     <!-- Card -->
-                    <div class=" dark:bg-slate-900">
+                    <div class="dark:bg-slate-900">
                         <div class="text-lg font-semibold dark:text-white">
                             Order Details
                         </div>
                         <div class="mt-6">
-                            <div class="grid grid-cols-2 gap-x-12 gap-y-5 md:grid-cols-2">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 md:gap-x-8 lg:gap-x-12 gap-y-5">
                                 @if ($order_settings['type_of_paper']['active'])
                                     <div>
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
@@ -176,8 +176,6 @@
                                                 <label for="plagiarism-report-no"
                                                     class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">No</label>
                                             </div>
-                                            {{-- @foreach ($order_settings['plagiarism_report']['items'] as $item)
-                                        @endforeach --}}
                                         </div>
                                         @error('plagiarism_report')
                                             <div class="mt-1 text-xs text-red-500">{{ $message }}</div>
@@ -185,7 +183,7 @@
                                     </div>
                                 @endif
                                 @if ($order_settings['quality_level']['active'])
-                                    <div class="col-span-2">
+                                    <div class="md:col-span-2">
                                         <label class="block mb-2 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="quality_level">
                                             Quality Level
@@ -208,9 +206,11 @@
                                                                 </span>
                                                                 <span> / per page</span>
                                                             </div>
-                                                            <div class="mt-2.5 text-xs">
-                                                                {{ $item['description'] }}
-                                                            </div>
+                                                            @if ($item['description'])
+                                                                <div class="mt-2.5 text-xs">
+                                                                    {{ $item['description'] }}
+                                                                </div>
+                                                            @endif
                                                         </div>
 
                                                         <input wire:model="quality_level" wire:change="field_change"
@@ -226,7 +226,7 @@
                                         @enderror
                                     </div>
                                 @endif
-                                <div class="col-span-2">
+                                <div class="md:col-span-2">
                                     <label class="block mb-1.5 text-xs font-semibold text-gray-700 dark:text-white"
                                         for="attach_files">Attach Files</label>
                                     <input wire:model="attach_files"
@@ -251,9 +251,9 @@
                             Additional Information
                         </div>
                         <div class="mt-4">
-                            <div class="grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-2">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 md:gap-x-8 lg:gap-x-12 gap-y-5">
                                 @if ($order_settings['your_topic']['active'])
-                                    <div class="col-span-2">
+                                    <div class="md:col-span-2">
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="your_topic">
                                             Your Topic
@@ -269,7 +269,7 @@
                                     </div>
                                 @endif
                                 @if ($order_settings['subject_area']['active'])
-                                    <div class="col-span-2 md:col-span-1">
+                                    <div class="">
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="subject_area">
                                             Subject Area
@@ -368,49 +368,6 @@
                                                 <option value="{{ $i }}">{{ $i }}</option>
                                             @endfor
                                         </select>
-
-                                        {{-- <div class="relative flex items-center mb-2">
-                                            <button type="button" id="decrement-button"
-                                                wire:click="decrementCount('reference')"
-                                                data-input-counter-decrement="required_references"
-                                                class="p-3 border border-gray-200 bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 rounded-s-lg h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none">
-                                                <svg class="w-3 h-3 text-gray-900 dark:text-white" aria-hidden="true"
-                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 18 2">
-                                                    <path stroke="currentColor" stroke-linecap="round"
-                                                        stroke-linejoin="round" stroke-width="2" d="M1 1h16" />
-                                                </svg>
-                                            </button>
-                                            <input wire:model="required_references" type="text"
-                                                id="required_references" data-input-counter="required_references"
-                                                data-input-counter-min="0"
-                                                data-input-counter-max="{{ $order_settings['required_references']['last_number'] }}"
-                                                class="block w-full pb-6 text-sm font-medium text-center text-gray-900 bg-white border-gray-200 border-x-0 h-11 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                placeholder="" required />
-                                            <div
-                                                class="absolute flex items-center space-x-1 text-xs text-gray-400 -translate-x-1/2 bottom-1 start-1/2 rtl:translate-x-1/2 rtl:space-x-reverse">
-                                                <svg class="w-3 h-3 text-gray-400" aria-hidden="true"
-                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 20 20">
-                                                    <path stroke="currentColor" stroke-linecap="round"
-                                                        stroke-linejoin="round" stroke-width="2"
-                                                        d="M19 7h1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11.5M7 14h6m-6 3h6m0-10h.5m-.5 3h.5M7 7h3v3H7V7Z" />
-                                                </svg>
-
-                                                <span>References</span>
-                                            </div>
-                                            <button type="button" id="increment-button"
-                                                wire:click="incrementCount('reference')"
-                                                data-input-counter-increment="required_references"
-                                                class="p-3 border border-gray-200 bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 rounded-e-lg h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none">
-                                                <svg class="w-3 h-3 text-gray-900 dark:text-white" aria-hidden="true"
-                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 18 18">
-                                                    <path stroke="currentColor" stroke-linecap="round"
-                                                        stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
-                                                </svg>
-                                            </button>
-                                        </div> --}}
                                         @error('required_references')
                                             <div class="mt-1 text-xs text-red-500">{{ $message }}</div>
                                         @enderror
@@ -438,7 +395,7 @@
                                     </div>
                                 @endif
                                 @if ($order_settings['detailed_instructions']['active'])
-                                    <div class="col-span-2 md:col-span-2">
+                                    <div class="md:col-span-2">
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="detailed_instructions">
                                             Detailed Instructions
@@ -618,7 +575,7 @@
                     </div>
                     <!-- End Card -->
                 </div>
-                <div class="col-span-12 md:col-span-12 lg:col-span-4">
+                <div class="col-span-full md:w-4/6 md:mx-auto lg:w-full lg:col-span-2">
                     <div class="lg:sticky lg:top-[90px]">
                         <div class="p-4 bg-white rounded-lg shadow sm:p-7 dark:bg-slate-900">
                             <div class="mb-2 text-lg font-semibold dark:text-white">
@@ -712,20 +669,11 @@
                                 @endif
                             </div>
                         </div>
-                        {{-- <div class="p-4 mt-4 bg-white rounded-lg shadow sm:p-7 dark:bg-slate-900">
-                            <div class="mb-2 text-lg font-semibold dark:text-white">
-                                APPLY COUPON
-                            </div>
-                        </div> --}}
                         <button type="submit"
                             class="w-full p-3 mt-8 text-lg font-semibold text-white border rounded-lg bg-primary border-primary hover:bg-blue-700">
                             <span wire:loading.remove>Checkout</span>
                             <span wire:loading>Processing...</span>
                         </button>
-                        {{-- <div class="mt-4">
-                            <img src="{{ url('storage', 'payment.png') }}"
-                                class="w-auto mx-auto lg:w-9/12 grayscale" />
-                        </div> --}}
                     </div>
                 </div>
             </div>
