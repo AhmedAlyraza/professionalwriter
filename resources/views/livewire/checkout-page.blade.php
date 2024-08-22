@@ -77,7 +77,6 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="software_service">
                                             Software Service
-                                            <span class="text-red-500">*</span>
                                         </label>
                                         <select wire:model="software_service" wire:change="field_change"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('software_service') border-red-500 @enderror"
@@ -100,9 +99,7 @@
                                             No of Pages
                                         </label>
                                         <div class="relative flex items-center mb-2">
-                                            <button type="button" id="decrement-button"
-                                                wire:click="decrementCount('page')"
-                                                data-input-counter-decrement="no_of_pages"
+                                            <button type="button" wire:click="decrementCount('page')"
                                                 class="p-3 border border-gray-200 bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 rounded-s-lg h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none">
                                                 <svg class="w-3 h-3 text-gray-900 dark:text-white" aria-hidden="true"
                                                     xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -111,29 +108,26 @@
                                                         stroke-linejoin="round" stroke-width="2" d="M1 1h16" />
                                                 </svg>
                                             </button>
-                                            <input wire:model="no_of_pages" wire:change="field_change" type="text"
+                                            {{-- <input wire:model="no_of_pages" wire:change="field_change" type="text"
                                                 id="no_of_pages" data-input-counter="no_of_pages"
                                                 data-input-counter-min="1"
                                                 data-input-counter-max="{{ $order_settings['no_of_pages']['pages'] }}"
                                                 class="block w-full pb-6 text-sm font-medium text-center text-gray-900 bg-white border-gray-200 border-x-0 h-11 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                placeholder="" required />
-                                            <div
+                                                placeholder="" required /> --}}
+                                            <p
+                                                class="block w-full py-3 text-sm font-medium text-center text-gray-900 bg-white border-gray-200 border-x-0 border-y h-11 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                                                {{ $no_of_pages }} {{ $no_of_pages == 1 ? 'Page' : 'Pages' }} -
+                                                ({{ Number::format($order_settings['no_of_pages']['words'] * $no_of_pages) }}
+                                                words)</p>
+                                            {{-- <div
                                                 class="absolute flex items-center space-x-1 text-xs text-gray-400 -translate-x-1/2 bottom-1 start-1/2 rtl:translate-x-1/2 rtl:space-x-reverse">
-                                                <svg class="w-3 h-3 text-gray-400" aria-hidden="true"
-                                                    xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                    viewBox="0 0 20 20">
-                                                    <path stroke="currentColor" stroke-linecap="round"
-                                                        stroke-linejoin="round" stroke-width="2"
-                                                        d="M19 7h1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11.5M7 14h6m-6 3h6m0-10h.5m-.5 3h.5M7 7h3v3H7V7Z" />
-                                                </svg>
+
 
                                                 <span>{{ $no_of_pages == 1 ? 'Page' : 'Pages' }} -
                                                     ({{ Number::format($order_settings['no_of_pages']['words'] * $no_of_pages) }}
                                                     words)</span>
-                                            </div>
-                                            <button type="button" id="increment-button"
-                                                wire:click="incrementCount('page')"
-                                                data-input-counter-increment="no_of_pages"
+                                            </div> --}}
+                                            <button type="button" wire:click="incrementCount('page')"
                                                 class="p-3 border border-gray-200 bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600 dark:border-gray-600 hover:bg-gray-200 rounded-e-lg h-11 focus:ring-gray-100 dark:focus:ring-gray-700 focus:ring-2 focus:outline-none">
                                                 <svg class="w-3 h-3 text-gray-900 dark:text-white" aria-hidden="true"
                                                     xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -163,7 +157,7 @@
                                                 <label for="plagiarism-report-yes"
                                                     class="text-sm font-medium text-gray-700 ms-2 dark:text-gray-300">Yes
                                                     <span
-                                                        class="text-xs font-normal">({{ Number::currency($order_settings['plagiarism_report']['price'], 'GBP') }}
+                                                        class="text-xs font-normal">({{ Number::currency($order_settings['plagiarism_report']['price'] * $exchange_amount, $user_currency) }}
                                                         for
                                                         {{ Number::format($order_settings['plagiarism_report']['words']) }}
                                                         words)</span></label>
@@ -186,7 +180,7 @@
                                     <div class="md:col-span-2">
                                         <label class="block mb-2 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="quality_level">
-                                            Quality Level
+                                            Quality Level {{ $quality_level }}
                                             <span class="text-red-500">*</span>
                                         </label>
 
@@ -200,9 +194,9 @@
                                                             <div class="text-xl font-bold text-gray-900">
                                                                 {{ $item['title'] }}
                                                             </div>
-                                                            <div class="mt-2.5 text-xs">
+                                                            <div class="hidden mt-2.5 text-xs">
                                                                 <span class="font-bold text-gray-900">
-                                                                    +{{ Number::currency($item['price'], 'GBP') }}
+                                                                    +{{ Number::currency($item['price'] * $exchange_amount, $user_currency) }}
                                                                 </span>
                                                                 <span> / per page</span>
                                                             </div>
@@ -581,13 +575,29 @@
                             <div class="mb-2 text-lg font-semibold dark:text-white">
                                 ORDER SUMMARY
                             </div>
+                            <div class="flex items-center justify-between mb-4 text-sm font-medium text-gray-600">
+                                <span>
+                                    Currency
+                                </span>
+
+                                <div>
+                                    <select wire:model="user_currency" wire:change="currency_change"
+                                        class="block py-1.5 ps-2.5 w-full text-sm bg-white border border-gray-300 appearance-none rounded dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer"
+                                        id="user_currency">
+                                        <option value="GBP" selected>GBP</option>
+                                        <option value="USD">USD</option>
+                                        <option value="EUR">EUR</option>
+                                    </select>
+                                </div>
+                            </div>
+
                             <div class="flex justify-between mb-2 text-sm font-medium text-gray-600">
                                 <span>
                                     Price per Page
                                 </span>
-                                <span wire:model="calculated_price">
+                                <span>
                                     {{-- {{$calculated_price}} --}}
-                                    {{ Number::currency($price_per_page, 'GBP') }}
+                                    {{ Number::currency($price_per_page * $exchange_amount, $user_currency) }}
                                 </span>
                             </div>
 
@@ -608,7 +618,7 @@
                                         Plagiarism Report
                                     </span>
                                     <span>
-                                        {{ Number::currency($plag_price, 'GBP') }}
+                                        {{ Number::currency($plag_price * $exchange_amount, $user_currency) }}
                                     </span>
                                 </div>
                             @endif
@@ -617,7 +627,7 @@
                                     Subtotal
                                 </span>
                                 <span>
-                                    {{ Number::currency($subtotal, 'GBP') }}
+                                    {{ Number::currency($subtotal * $exchange_amount, $user_currency) }}
                                 </span>
                             </div>
                             @if ($discounted_price)
@@ -630,7 +640,7 @@
                                         </div>
                                     </div>
                                     <span>
-                                        - {{ Number::currency($discounted_price, 'GBP') }}
+                                        - {{ Number::currency($discounted_price * $exchange_amount, $user_currency) }}
                                     </span>
                                 </div>
                             @endif
@@ -640,7 +650,7 @@
                                     Grand Total
                                 </span>
                                 <span class="text-primary">
-                                    {{ Number::currency($calculated_price, 'GBP') }}
+                                    {{ Number::currency($calculated_price * $exchange_amount, $user_currency) }}
                                 </span>
                             </div>
                             <div class="mt-2.5">
@@ -667,6 +677,12 @@
                                         </div>
                                     </div>
                                 @endif
+                            </div>
+
+                            <div class="fixed bottom-0 left-0 w-full px-4 py-2 bg-gray-900 lg:hidden ">
+                                <span class="font-medium text-gray-300">Grand Total:</span>
+                                <span
+                                    class="text-xl font-bold text-slate-50">{{ Number::currency($calculated_price * $exchange_amount, $user_currency) }}</span>
                             </div>
                         </div>
                         <button type="submit"

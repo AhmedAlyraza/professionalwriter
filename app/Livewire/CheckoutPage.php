@@ -12,6 +12,7 @@ use Livewire\Attributes\Title;
 use App\Models\OrderInfo;
 use App\Models\OrderStripe;
 use App\Models\User;
+use Exception;
 use Livewire\Attributes\Url;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -36,7 +37,16 @@ class CheckoutPage extends Component
     public $service;
 
     #[Url]
+    public $quality;
+
+    #[Url]
+    public $urg;
+
+    #[Url]
     public $pages;
+
+    #[Url]
+    public $currency;
 
 
     public $email;
@@ -60,7 +70,7 @@ class CheckoutPage extends Component
     public $quality_level;
     #[Validate('required')]
     public $no_of_pages = 1;
-    #[Validate('required')]
+
     public $software_service;
     #[Validate('required')]
     public $subject_area;
@@ -98,6 +108,10 @@ class CheckoutPage extends Component
     public $settings = null;
 
 
+    public $user_currency = "GBP";
+    public $exchange_api_response = null;
+    public $exchange_amount = 1;
+
 
     public function mount() {
         $this->settings = setting();
@@ -105,9 +119,68 @@ class CheckoutPage extends Component
         if($this->paper || $this->service || $this->pages){
             $this->type_of_paper = $this->paper;
             $this->type_of_service = $this->service;
+            $this->quality_level = $this->quality;
+            $this->urgency = $this->urg;
             $this->no_of_pages = $this->pages;
 
+            if($this->currency == 'GBP' || $this->currency ==  'USD' || $this->currency ==  'EUR'){
+                $this->user_currency = $this->currency;
+                $this->currency_change();
+            }
+
             $this->field_change();
+        }
+    }
+
+    public function currency_change() {
+        if($this->user_currency != 'GBP'){
+            if($this->exchange_api_response == null){
+                // $req_url = 'https://v6.exchangerate-api.com/v6/d20d73ae20c6f8131a1ca10e/latest/GBP';
+                $req_url = 'https://api.exchangerate-api.com/v4/latest/GBP';
+                $response_json = file_get_contents($req_url);
+
+                // Continuing if we got a result
+                if(false !== $response_json) {
+
+                    // Try/catch for json_decode operation
+                    try {
+
+                        // Decoding
+                        $response = json_decode($response_json);
+                        // Check for success
+
+                        if($response->rates) {
+                            $this->exchange_api_response = $response->rates;
+                            // dd('chal');
+
+                            if($this->user_currency == 'GBP'){
+                                $this->exchange_amount = $response->rates->GBP;
+                            }else if ($this->user_currency == 'USD'){
+                                $this->exchange_amount = $response->rates->USD;
+                            }else if ($this->user_currency == 'EUR'){
+                                $this->exchange_amount = $response->rates->EUR;
+                            }
+
+                        }
+
+                    }
+                    catch(Exception $e) {
+                        // Handle JSON parse error...
+                    }
+
+                }
+            }else {
+
+                if($this->user_currency == 'GBP'){
+                    $this->exchange_amount = $this->exchange_api_response->GBP;
+                }else if ($this->user_currency == 'USD'){
+                    $this->exchange_amount = $this->exchange_api_response->USD;
+                }else if ($this->user_currency == 'EUR'){
+                    $this->exchange_amount = $this->exchange_api_response->EUR;
+                }
+            }
+        }else{
+            $this->exchange_amount = 1;
         }
     }
 
@@ -207,6 +280,7 @@ class CheckoutPage extends Component
         if($field == 'page'){
             if($this->no_of_pages > 1){
                 $this->no_of_pages--;
+                $this->field_change();
             }
         }
         else if($field == 'reference'){
@@ -220,6 +294,7 @@ class CheckoutPage extends Component
         if($field == 'page'){
             if($this->no_of_pages < $this->settings['no_of_pages']['pages']){
                 $this->no_of_pages++;
+                $this->field_change();
             }
         }
         else if($field == 'reference'){

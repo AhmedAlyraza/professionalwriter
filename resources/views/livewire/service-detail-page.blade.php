@@ -77,17 +77,6 @@
                         </ul>
                     </div>
                 @endif
-                <div class="mt-8 pricing-sidebar">
-                    <h4 class="mb-6 text-2xl font-bold">Price Calculator</h4>
-                    <livewire:pricing-section />
-                </div>
-                <div class="mt-8 text-center">
-                    <a wire:navigate
-                        class="inline-flex items-center justify-center w-full px-8 py-3 text-base font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                        href="{{ route('order') }}">
-                        Order Now
-                    </a>
-                </div>
             </div>
         </div>
     </div>

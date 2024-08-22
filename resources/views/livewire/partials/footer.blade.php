@@ -1,4 +1,4 @@
-<footer class="py-10 bg-gray-900 lg:px-8 lg:pt-20">
+<footer class="relative z-10 py-10 bg-gray-900 lg:px-8 lg:pt-20">
     <div class="container">
         <!-- Grid -->
         <div class="grid grid-cols-1 gap-10 md:gap-2.5 lg:gap-6 md:grid-cols-4">
@@ -33,9 +33,6 @@
                             href="/faqs">Faqs</a>
                     </p>
                 </div>
-
-                <h4 class="mt-8 mb-3 font-semibold text-gray-100 md:mt-4">Website Secure</h4>
-                <img src="{{ url('storage', 'security.png') }}" class="w-auto" />
             </div>
 
             <div class="col-span-1">
@@ -74,7 +71,7 @@
                 <div class="grid mt-3 space-y-3">
                     <p>
                         <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
-                            href="#">
+                            href="#" target="_blank">
                             <svg class="flex-shrink-0 w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="16"
                                 height="16" fill="currentColor" viewBox="0 0 16 16">
                                 <path
@@ -84,7 +81,7 @@
                     </p>
                     <p>
                         <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
-                            href="#">
+                            href="#" target="_blank">
                             <svg class="flex-shrink-0 w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="16"
                                 height="16" fill="currentColor" viewBox="0 0 16 16">
                                 <path
@@ -94,17 +91,18 @@
                     </p>
                     <p>
                         <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
-                            href="#">
-                            <svg class="flex-shrink-0 w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="16"
-                                height="16" fill="currentColor" viewBox="0 0 16 16">
+                            href="#" target="_blank">
+                            <svg class="flex-shrink-0 w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
                                 <path
-                                    d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z" />
-                            </svg> Follow us on Twitter
+                                    d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z" />
+                            </svg>
+                            Follow us on X
                         </a>
                     </p>
                     <p>
                         <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
-                            href="#">
+                            href="#" target="_blank">
                             <svg class="flex-shrink-0 w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="16"
                                 height="16" fill="currentColor" viewBox="0 0 16 16">
                                 <path
@@ -113,13 +111,26 @@
                         </a>
                     </p>
                 </div>
-
-                <h4 class="mt-8 mb-4 font-semibold text-gray-100 md:mb-3 md:mt-4">Payment Options</h4>
-                <img src="{{ url('storage', 'payment.png') }}" class="w-auto" />
             </div>
             <!-- End Col -->
         </div>
         <!-- End Grid -->
+
+        <div class="grid grid-cols-1 gap-6 mt-8 md:mt-8 md:gap-2.5 lg:gap-6 md:grid-cols-4">
+            <div>
+                <div class="">
+                    <h4 class="mb-3 font-semibold text-gray-100 ">Website Secure</h4>
+                    <img src="{{ url('storage', 'security.png') }}" class="w-auto" />
+                </div>
+            </div>
+            <div class="hidden col-span-2 md:block"></div>
+            <div>
+                <div class="">
+                    <h4 class="mb-4 font-semibold text-gray-100 md:mb-3">Payment Options</h4>
+                    <img src="{{ url('storage', 'payment.png') }}" class="w-auto" />
+                </div>
+            </div>
+        </div>
 
         <div class="flex items-center justify-center pt-4 mt-8 border-t border-gray-800">
             <p class="max-w-5xl text-sm text-center text-gray-400">© 2024 Professional Writer. All rights reserved.</p>
