@@ -35,6 +35,11 @@ class PostCategoryResource extends Resource
     //for sorting sidebar
     protected static ?int $navigationSort = 9;
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->user_role == 'admin';
+    }
+
     public static function form(Form $form): Form
     {
         return $form

@@ -147,7 +147,7 @@ class OrderResource extends Resource
     {
         return $table
             ->defaultPaginationPageOption(10)
-            ->defaultSort('created_at', 'desc')
+            ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('id')
                 ->label('Order ID')

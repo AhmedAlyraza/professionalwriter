@@ -180,7 +180,7 @@
                                     <div class="md:col-span-2">
                                         <label class="block mb-2 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="quality_level">
-                                            Quality Level {{ $quality_level }}
+                                            Quality Level
                                             <span class="text-red-500">*</span>
                                         </label>
 
@@ -654,35 +654,50 @@
                                 </span>
                             </div>
                             <div class="mt-2.5">
-                                @if (!$showCoupon)
-                                    <p wire:click="$set('showCoupon', true)"
-                                        class="text-sm font-semibold cursor-pointer text-primary hover:text-blue-800 w-fit">
-                                        Enter coupon code</p>
-                                @else
-                                    <div class="flex mt-4">
-                                        <div class="w-full">
-                                            <input wire:model="coupon_code"
-                                                @if ($coupon_disabled) disabled @endif
-                                                class="w-full rounded-l text-sm md:text-base border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed focus:outline-none focus:ring-0  @error('coupon_code') border-red-500 @enderror"
-                                                id="coupon_code" placeholder="Enter coupon code" type="text">
-                                            </input>
-                                            @error('coupon_code')
-                                                <div class="mt-1 text-xs text-red-500">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        <div>
-                                            <button type="button" wire:click='discount'
-                                                @if ($coupon_disabled) disabled @endif
-                                                class="px-4 py-2 text-white rounded-r bg-primary hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
-                                        </div>
+                                <div class="flex mt-4">
+                                    <div class="w-full">
+                                        <input wire:model="coupon_code"
+                                            @if ($coupon_disabled) disabled @endif
+                                            class="w-full rounded-l text-sm md:text-base border border-inherit py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed focus:outline-none focus:ring-0  @error('coupon_code') border-red-500 @enderror"
+                                            id="coupon_code" placeholder="Enter coupon code" type="text">
+                                        </input>
+                                        @error('coupon_code')
+                                            <div class="mt-1 text-xs text-red-500">{{ $message }}</div>
+                                        @enderror
                                     </div>
-                                @endif
+                                    <div>
+                                        <button type="button" wire:click='discount'
+                                            @if ($coupon_disabled) disabled @endif
+                                            class="px-4 py-2 text-white rounded-r bg-primary hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="fixed bottom-0 left-0 w-full px-4 py-2 bg-gray-900 lg:hidden ">
-                                <span class="font-medium text-gray-300">Grand Total:</span>
-                                <span
-                                    class="text-xl font-bold text-slate-50">{{ Number::currency($calculated_price * $exchange_amount, $user_currency) }}</span>
+                            <div
+                                class="fixed bottom-0 left-0 flex items-center justify-between w-full px-4 py-2 bg-gray-900 md:px-6 md:py-2.5 lg:hidden">
+                                <div>
+                                    <span class="text-sm font-medium text-gray-300">Grand Total:</span>
+                                    <span
+                                        class="text-xl font-bold text-slate-50">{{ Number::currency($calculated_price * $exchange_amount, $user_currency) }}</span>
+                                </div>
+
+                                <div class="flex">
+                                    <div class="w-full">
+                                        <input wire:model="coupon_code"
+                                            @if ($coupon_disabled) disabled @endif
+                                            class="w-full rounded-l text-sm border-0 py-2 px-3 dark:bg-gray-700 dark:text-white dark:border-none disabled:cursor-not-allowed focus:outline-none focus:ring-0  @error('coupon_code') border-red-500 @enderror"
+                                            id="coupon_code" placeholder="Enter coupon code" type="text">
+                                        </input>
+                                        @error('coupon_code')
+                                            <div class="mt-1 text-xs text-red-500">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div>
+                                        <button type="button" wire:click='discount'
+                                            @if ($coupon_disabled) disabled @endif
+                                            class="px-3 py-2 text-sm text-white rounded-r bg-primary hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed">Apply</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <button type="submit"

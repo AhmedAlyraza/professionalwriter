@@ -4,6 +4,7 @@ namespace App\Filament\Pages\Settings;
 use Closure;
 use Filament\Forms\Components\Group;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Tabs;
 use Filament\Forms\Components\Tabs\Tab;
@@ -21,6 +22,11 @@ class Settings extends BaseSettings
 
     //for sorting sidebar
     protected static ?int $navigationSort = 7;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->user_role == 'admin';
+    }
 
     public function schema(): array|Closure
     {
@@ -297,7 +303,39 @@ class Settings extends BaseSettings
                                 ]),
                         ])
                     ]),
-            ])->contained(false)->activeTab(1)
+                    Tab::make('Site Settings')
+                    ->schema([
+                        Section::make()
+                        ->label("Site Settings")
+                        ->schema([
+                            TextInput::make('site.social.facebook')
+                            ->label('Facebook URL'),
+
+                            TextInput::make('site.social.instagram')
+                            ->label('Instagram URL'),
+
+                            TextInput::make('site.social.x')
+                            ->label('X URL'),
+
+                            TextInput::make('site.social.linkedin')
+                            ->label('LinkedIn URL'),
+
+                            RichEditor::make('site.footer.disclaimer')
+                            ->label('Footer Disclaimer')
+                            ->toolbarButtons([
+                                'bold',
+                                'italic',
+                                'link',
+                                'redo',
+                                'strike',
+                                'underline',
+                                'undo',
+                            ])->columnSpan(2),
+
+                        ])->columns(2)
+
+                    ]),
+            ])->contained(false)
         ];
     }
 }

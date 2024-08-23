@@ -12,7 +12,7 @@ class PostStats extends BaseWidget
     {
         return [
             Stat::make('Published Posts', Post::query()->where('is_active', 1)->count()),
-            Stat::make('Unpublished Posts', Post::query()->where('is_active', 0)->count()),
+            Stat::make('Draft Posts', Post::query()->where('is_active', 0)->count()),
             Stat::make('Featured Posts', Post::query()->where('is_featured', 1)->count()),
             // Stat::make('Post Processing', Post::query()->where('status', 'procesing')->count()),
             // Stat::make('Post Delivered', Post::query()->where('status', 'delivered')->count()),

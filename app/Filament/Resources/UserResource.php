@@ -7,10 +7,14 @@ use App\Filament\Resources\UserResource\RelationManagers;
 use App\Filament\Resources\UserResource\RelationManagers\OrdersRelationManager;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Pages\CreateRecord;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -26,7 +30,7 @@ class UserResource extends Resource
     protected static ?string $recordTitleAttribute = 'name';
 
     //for change name in sidebar
-    protected static ?string $navigationLabel = 'Customers';
+    // protected static ?string $navigationLabel = 'Customers';
 
     //for sorting sidebar
     protected static ?int $navigationSort = 5;
@@ -34,25 +38,36 @@ class UserResource extends Resource
     //for group navigation
     protected static ?string $navigationGroup = 'Shop';
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->user_role == 'admin';
+    }
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
+                TextInput::make('name')
                 ->required(),
 
-                Forms\Components\TextInput::make('email')
+                TextInput::make('email')
                 ->label('Email Address')
                 ->email()
                 ->unique(ignoreRecord: true)
                 ->maxlength(255)
                 ->required(),
 
-                Forms\Components\DateTimePicker::make('email_verified_at')
-                ->label('Email Verified At')
-                ->default(now()),
+                Select::make('user_role')
+                    ->label('User Role')
+                    ->options([
+                        'user' => 'Customer',
+                        'csr' => 'CSR',
+                        'admin' => 'Administrator',
+                    ])
+                    ->default('user')
+                    ->required(),
 
-                Forms\Components\TextInput::make('password')
+                TextInput::make('password')
                 ->password()
                 ->dehydrated(fn ($state) => filled($state))
                 ->required(fn ($livewire): bool => $livewire instanceof CreateRecord),
@@ -63,23 +78,42 @@ class UserResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultSort('id', 'desc')
             ->columns([
-                Tables\Columns\TextColumn::make('name')
+                TextColumn::make('id')
+                ->label('User ID')
+                // ->alignCenter()
                 ->searchable(),
 
-                Tables\Columns\TextColumn::make('email')
+                TextColumn::make('name')
                 ->searchable(),
 
-                Tables\Columns\TextColumn::make('email_verified_at')
-                ->dateTime()
-                ->sortable(),
+                TextColumn::make('email')
+                ->searchable(),
 
-                Tables\Columns\TextColumn::make('created_at')
+                TextColumn::make('user_role')
+                ->sortable()
+                ->badge()
+                ->formatStateUsing(fn (string $state):string => match($state){
+                    'user' => 'Customer',
+                    'csr' => 'CSR',
+                    'admin' => 'Administrator',
+                }),
+
+                TextColumn::make('created_at')
+                ->label('Registered at')
                 ->dateTime()
                 ->sortable(),
             ])
             ->filters([
-                //
+
+                SelectFilter::make('user_role')
+                ->label('Filter by User Role')
+                ->options([
+                    'user' => 'Customer',
+                    'csr' => 'CSR',
+                    'admin' => 'Administrator',
+                ]),
             ])
             ->actions([
                 Tables\Actions\ActionGroup::make([

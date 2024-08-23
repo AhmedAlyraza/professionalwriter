@@ -32,6 +32,11 @@ class ServiceCategoryResource extends Resource
     //for group navigation
     protected static ?string $navigationGroup = 'Content';
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->user_role == 'admin';
+    }
+
     public static function form(Form $form): Form
     {
         return $form

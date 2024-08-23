@@ -31,7 +31,7 @@ class ListPosts extends ListRecords
         return [
             null => Tab::make('All'),
             'Published' => Tab::make()->query(fn ($query) => $query->where('is_active', true)),
-            'Unpublished' => Tab::make()->query(fn ($query) => $query->where('is_active', false)),
+            'Draft' => Tab::make()->query(fn ($query) => $query->where('is_active', false)),
         ];
     }
 }

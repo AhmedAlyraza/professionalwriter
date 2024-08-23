@@ -32,6 +32,11 @@ class CouponResource extends Resource
     //for sorting sidebar
     protected static ?int $navigationSort = 6;
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->user_role == 'admin';
+    }
+
     public static function form(Form $form): Form
     {
         return $form

@@ -42,6 +42,11 @@ class PostResource extends Resource
     //for sorting sidebar
     protected static ?int $navigationSort = 8;
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->user_role == 'admin';
+    }
+
     public static function form(Form $form): Form
     {
         return $form
@@ -116,6 +121,7 @@ class PostResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultSort('id', 'desc')
             ->columns([
                 CuratorColumn::make('featured_image_id')
                     ->size(40)

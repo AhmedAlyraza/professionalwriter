@@ -10,9 +10,11 @@ class Footer extends Component
     public function render()
     {
         $categories = ServiceCategory::get();
+        $settings = setting();
 
         return view('livewire.partials.footer', [
-            'categories' => $categories
+            'categories' => $categories,
+            'settings' => $settings
         ]);
     }
 }
