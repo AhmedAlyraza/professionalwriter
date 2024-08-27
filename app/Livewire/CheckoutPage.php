@@ -6,6 +6,7 @@ use Stripe\Stripe;
 use App\Models\Order;
 use Livewire\Component;
 use App\Mail\OrderPlaced;
+use App\Mail\OrderPlacedAdmin;
 use App\Models\Coupon;
 use Stripe\Checkout\Session;
 use Livewire\Attributes\Title;
@@ -423,6 +424,7 @@ class CheckoutPage extends Component
         }
         // Mail::to(request()->user())->send(new OrderPlaced($order));
         Mail::to($this->email)->send(new OrderPlaced($order));
+        Mail::to(config('app.admin_email'))->send(new OrderPlacedAdmin($order));
 
         $redirect_url = "";
 

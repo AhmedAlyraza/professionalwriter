@@ -18,6 +18,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+
+    'admin_email' => env('MAIL_FROM_ADDRESS', 'admin@professionalwriter.co.uk'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
