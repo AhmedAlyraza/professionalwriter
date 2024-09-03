@@ -5,7 +5,7 @@ namespace App\Filament\Resources\ServiceResource\Pages;
 use App\Filament\Resources\ServiceResource;
 use App\Models\Service;
 use Filament\Actions;
-use Filament\Pages\Actions\Action;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
 
 class EditService extends EditRecord

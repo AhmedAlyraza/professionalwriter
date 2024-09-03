@@ -13,34 +13,25 @@ Livewire.hook("commit", ({ component, commit, respond, succeed, fail }) => {
     });
 });
 
-// function loadTawkTo() {
-//     // Add the Tawk.to script
-//     var s1 = document.createElement("script"),
-//         s0 = document.getElementsByTagName("script")[0];
-//     s1.async = true;
-//     s1.src = "https://embed.tawk.to/66d57383ea492f34bc0ca917/1i6osmel4";
-//     s1.charset = "UTF-8";
-//     s1.setAttribute("crossorigin", "*");
-//     s0.parentNode.insertBefore(s1, s0);
-// }
+document.getElementById("nav_livechat").onclick = function () {
+    openChat();
+};
 
-// document.addEventListener("livewire:navigating", () => {
-//     // Remove any existing Tawk.to script
-//     var existingScript = document.querySelector(
-//         'script[src="https://embed.tawk.to/66d57383ea492f34bc0ca917/1i6osmel4"]'
-//     );
-//     if (existingScript) {
-//         console.log("ss removed");
-//         existingScript.remove();
-//     }
-// });
-
-// Initial load of the Tawk.to script
+function openChat() {
+    document.getElementById("_proprofs_trk_main_header_").click();
+}
 
 document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
     initFlowbite();
-    // loadTawkTo();
+
+    document.getElementById("nav_livechat").onclick = function () {
+        openChat();
+    };
+
+    function openChat() {
+        document.getElementById("_proprofs_trk_main_header_").click();
+    }
 
     const heroSlider = new Swiper(".hero-slider", {
         loop: true,

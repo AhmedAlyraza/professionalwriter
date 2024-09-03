@@ -163,6 +163,12 @@
     bottom: 0 !important;
 }
 
+button#ProProfs_prechat_button_submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 @media only screen and (max-width: 767px) {
     .swiper-button-prev:after,
     .swiper-button-next:after{

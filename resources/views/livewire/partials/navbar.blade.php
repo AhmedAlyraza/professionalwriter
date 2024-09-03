@@ -178,12 +178,11 @@
                             href="/faqs" aria-current="page">FAQs</a>
 
                         <div class="flex flex-wrap items-center gap-4 py-3 lg:py-0">
-                            <a wire:navigate
-                                class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                                href="#">
+                            <button type="button" id="nav_livechat"
+                                class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600">
 
                                 Live Chat
-                            </a>
+                            </button>
 
                             <a wire:navigate
                                 class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-[#25D366] text-white hover:bg-green-500 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"

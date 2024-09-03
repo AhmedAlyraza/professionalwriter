@@ -22,10 +22,26 @@
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <x-livewire-alert::scripts />
 
-    <!--Start of Tawk.to Script-->
-    {{-- <script async="" src="https://embed.tawk.to/66d57383ea492f34bc0ca917/1i6osmel4" charset="UTF-8" crossorigin="*">
-    </script> --}}
-    <!--End of Tawk.to Script-->
+    <!--Start of Proprofs Script-->
+    <script>
+        var existingScript = document.querySelector(
+            'script[src="http://s01.live2support.com/dashboardv2/chatwindow/"]'
+        );
+        if (existingScript) {
+            existingScript.remove();
+        }
+        (function() {
+            var pp = document.createElement('script'),
+                ppr = document.getElementsByTagName('script')[0];
+            stid = 'YXdNZm5QdzM1T1NOU1phd3g3SzVjdz09';
+            pp.type = 'text/javascript';
+            pp.async = true;
+            pp.src = ('https:' == document.location.protocol ? 'https://' : 'http://') +
+                's01.live2support.com/dashboardv2/chatwindow/';
+            ppr.parentNode.insertBefore(pp, ppr);
+        })();
+    </script>
+    <!--End of Proprofs Script-->
 </body>
 
 </html>
