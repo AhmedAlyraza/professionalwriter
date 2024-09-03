@@ -13,6 +13,8 @@ class Navbar extends Component
     {
         $categories = ServiceCategory::get();
 
+        // dd($categories);
+
         return view('livewire.partials.navbar', [
             'categories' => $categories
         ]);

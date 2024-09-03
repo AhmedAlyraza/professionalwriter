@@ -53,7 +53,13 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->user_role == 'admin' || $this->user_role == 'csr';
+        $roles = ['admin', 'manager', 'csr_2', 'csr_1', 'marketing'];
+
+        // if(!in_array($this->user_role, $roles)){
+        //     redirect(route('order'));
+        // }
+
+        return in_array($this->user_role, $roles);
     }
 
 }

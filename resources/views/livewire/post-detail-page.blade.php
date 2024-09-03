@@ -52,12 +52,12 @@
                 @if ($post->featured_image_id)
                     <div class="mb-8 article-image">
                         <x-curator-glider :media="$post->featured_image_id" class="object-cover w-full transition-all rounded-lg"
-                            :srcset="['1000w', '600w', '400w']"
+                            :srcset="['1000w', '600w', '600w']"
                             sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
                     </div>
                 @endif
                 <div class="article-content">
-                    {!! $post->content !!}
+                    {!! \Illuminate\Support\Str::markdown($post->content) !!}
                 </div>
             </div>
             <div class="article-sidebar">
@@ -71,7 +71,7 @@
                                         aria-label="{{ $similar_post->title }}" class="relative block aspect-video">
                                         <x-curator-glider :media="$similar_post->featured_image_id"
                                             class="absolute inset-0 object-cover w-full h-full transition-all"
-                                            :srcset="['400w']" />
+                                            :srcset="['600w']" />
                                     </a>
                                 </div>
                             @endif

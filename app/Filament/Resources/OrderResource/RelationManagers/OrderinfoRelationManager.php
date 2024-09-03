@@ -18,7 +18,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class OrderinfoRelationManager extends RelationManager
 {
     protected static string $relationship = 'orderinfo';
-    protected static ?string $title = 'Order Information';
+    protected static ?string $title = 'Additional Information';
+
 
     public function form(Form $form): Form
     {
@@ -176,6 +177,6 @@ class OrderinfoRelationManager extends RelationManager
 
     public function isReadOnly(): bool
     {
-        return false;
+        return auth()->user()->user_role == 'csr_1' ? true : false;
     }
 }

@@ -163,6 +163,14 @@
     bottom: 0 !important;
 }
 
+@media only screen and (max-width: 767px) {
+    .swiper-button-prev:after,
+    .swiper-button-next:after{
+        font-size: 30px;
+    }
+}
+
+
 @property --num-student {
     syntax: '<integer>';
     initial-value: 0;

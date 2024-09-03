@@ -18,6 +18,7 @@ use Filament\Tables;
 use Filament\Tables\Columns\SelectColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 
 use function Laravel\Prompts\select;
 
@@ -32,6 +33,35 @@ class OrderResource extends Resource
     protected static ?int $navigationSort = 4;
 
     protected static ?string $navigationGroup = 'Shop';
+
+    public static function canCreate(): bool
+    {
+        $roles = ['admin', 'manager', 'csr_2'];
+
+        return in_array(auth()->user()->user_role, $roles);
+    }
+
+
+    public static function canEdit(Model $record): bool
+    {
+        $roles = ['admin', 'manager', 'csr_2'];
+
+        return in_array(auth()->user()->user_role, $roles);
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        $roles = ['admin', 'manager', 'csr_2'];
+
+        return in_array(auth()->user()->user_role, $roles);
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        $roles = ['admin', 'manager', 'csr_2'];
+
+        return in_array(auth()->user()->user_role, $roles);
+    }
 
     public static function form(Form $form): Form
     {
@@ -165,34 +195,37 @@ class OrderResource extends Resource
                 ->money()
                 ->label('Grand Total'),
 
-                SelectColumn::make('status')
-                ->options([
-                    'new' => 'New',
-                    'procesing' => 'Processing',
-                    'delivered' => 'Delivered',
-                    'cancelled' => 'Cancelled'
-                ])
-                ->label('Status')
-                ->searchable()
-                ->sortable(),
+                TextColumn::make('status')
+                ->badge()
+                ->color(fn (string $state):string => match($state){
+                    'new' => 'info',
+                    'procesing' => 'warning',
+                    'delivered' => 'success',
+                    'cancelled' => 'danger'
+                })
+                ->formatStateUsing(fn (string $state): string => ucwords($state))
+                ->sortable()
+                ->alignCenter(),
 
                 TextColumn::make('payment_method')
+                ->label('Payment Method')
                 ->sortable()
                 ->searchable()
                 ->formatStateUsing(fn (string $state): string => ucwords($state))
-                ->label('Payment Method'),
+                ->alignCenter(),
 
                 TextColumn::make('payment_status')
+                ->label('Payment Status')
                 ->sortable()
                 ->searchable()
-                ->label('Payment Status')
                 ->badge()
                 ->formatStateUsing(fn (string $state): string => ucwords($state))
                 ->color(fn (string $state):string => match($state){
                     'pending' => 'warning',
                     'paid' => 'success',
                     'failed' => 'danger'
-                }),
+                })
+                ->alignCenter(),
 
                 TextColumn::make('created_at')
                 ->label('Order Date')

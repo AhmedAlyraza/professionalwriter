@@ -44,11 +44,11 @@
                 @if ($service->featured_image_id)
                     <div class="mb-8 service-image">
                         <x-curator-glider :media="$service->featured_image_id" class="object-cover w-full transition-all rounded-lg"
-                            :srcset="['1200w', '800w', '400w']" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                            :srcset="['1200w', '800w', '600w']" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                     </div>
                 @endif
                 <div class="service-content">
-                    {!! $service->content !!}
+                    {!! \Illuminate\Support\Str::markdown($service->content) !!}
                 </div>
                 <div class="mt-12 text-center">
                     <a wire:navigate
@@ -64,15 +64,17 @@
                         <h4 class="mb-6 text-2xl font-bold">Categories</h4>
                         <ul>
                             @foreach ($categories as $category)
-                                <li class="mb-2" wire:key={{ $loop->index }}>
-                                    <a wire:navigate href="{{ route('service.category', $category->slug) }}"
-                                        aria-label="{{ $category->name }}" class="">
-                                        <span
-                                            class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase transition-all rounded-md bg-blue-50 hover:scale-105">
-                                            {{ $category->name }}
-                                        </span>
-                                    </a>
-                                </li>
+                                @if (count($category->services) > 0)
+                                    <li class="mb-2" wire:key={{ $loop->index }}>
+                                        <a wire:navigate href="{{ route('service.category', $category->slug) }}"
+                                            aria-label="{{ $category->name }}" class="">
+                                            <span
+                                                class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase transition-all rounded-md bg-blue-50 hover:scale-105">
+                                                {{ $category->name }}
+                                            </span>
+                                        </a>
+                                    </li>
+                                @endif
                             @endforeach
                         </ul>
                     </div>

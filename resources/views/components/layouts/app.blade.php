@@ -21,6 +21,11 @@
     @livewireScripts
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <x-livewire-alert::scripts />
+
+    <!--Start of Tawk.to Script-->
+    {{-- <script async="" src="https://embed.tawk.to/66d57383ea492f34bc0ca917/1i6osmel4" charset="UTF-8" crossorigin="*">
+    </script> --}}
+    <!--End of Tawk.to Script-->
 </body>
 
 </html>

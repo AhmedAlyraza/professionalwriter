@@ -24,7 +24,9 @@ class TextAndImage extends PageBlock
                     ->label("Image"),
 
                 RichEditor::make('text')
-                    ->fileAttachmentsDirectory('pages')
+                    ->disableToolbarButtons([
+                        'attachFiles',
+                    ])
 
             ]);
     }

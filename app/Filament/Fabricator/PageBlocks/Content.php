@@ -3,7 +3,7 @@
 namespace App\Filament\Fabricator\PageBlocks;
 
 use Filament\Forms\Components\Builder\Block;
-use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\MarkdownEditor;
 use Z3d0X\FilamentFabricator\PageBlocks\PageBlock;
 use Z3d0X\FilamentFabricator\Forms\Components\PageBuilder;
 
@@ -19,7 +19,7 @@ class Content extends PageBlock
         return Block::make('content')
             ->label('Content Section')
             ->schema([
-                RichEditor::make('text')
+                MarkdownEditor::make('text')
                     ->fileAttachmentsDirectory('pages')
             ]);
 

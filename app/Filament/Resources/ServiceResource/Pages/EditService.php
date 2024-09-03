@@ -29,4 +29,13 @@ class EditService extends EditRecord
                 ->label('Save'),
         ];
     }
+
+
+
+    // protected function mutateFormDataBeforeSave(array $data): array
+    // {
+    //     $data['content'] = str_replace('&quot;', "'", $data['content']);
+
+    //     return $data;
+    // }
 }

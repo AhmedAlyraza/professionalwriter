@@ -9,7 +9,7 @@ use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Components\Tables\CuratorColumn;
 use Filament\Forms;
 use Filament\Forms\Components\Group;
-use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -44,7 +44,9 @@ class PostResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()->user_role == 'admin';
+        $roles = ['admin', 'manager', 'marketing'];
+
+        return in_array(auth()->user()->user_role, $roles);
     }
 
     public static function form(Form $form): Form
@@ -73,7 +75,7 @@ class PostResource extends Resource
                             ->dehydrated()
                             ->unique(Post::class, 'slug', ignoreRecord: true),
 
-                        RichEditor::make('content')
+                        MarkdownEditor::make('content')
                             ->fileAttachmentsDirectory('post')
 
                     ]),

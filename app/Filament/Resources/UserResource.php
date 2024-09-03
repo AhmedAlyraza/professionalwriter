@@ -61,7 +61,10 @@ class UserResource extends Resource
                     ->label('User Role')
                     ->options([
                         'user' => 'Customer',
-                        'csr' => 'CSR',
+                        'marketing' => 'Marketing',
+                        'csr_1' => 'CSR Level 1',
+                        'csr_2' => 'CSR Level 2',
+                        'manager' => 'Manager',
                         'admin' => 'Administrator',
                     ])
                     ->default('user')
@@ -82,13 +85,15 @@ class UserResource extends Resource
             ->columns([
                 TextColumn::make('id')
                 ->label('User ID')
-                // ->alignCenter()
+                ->sortable()
                 ->searchable(),
 
                 TextColumn::make('name')
+                ->sortable()
                 ->searchable(),
 
                 TextColumn::make('email')
+                ->sortable()
                 ->searchable(),
 
                 TextColumn::make('user_role')
@@ -96,12 +101,15 @@ class UserResource extends Resource
                 ->badge()
                 ->formatStateUsing(fn (string $state):string => match($state){
                     'user' => 'Customer',
-                    'csr' => 'CSR',
+                    'marketing' => 'Marketing',
+                    'csr_1' => 'CSR Level 1',
+                    'csr_2' => 'CSR Level 2',
+                    'manager' => 'Manager',
                     'admin' => 'Administrator',
                 }),
 
                 TextColumn::make('created_at')
-                ->label('Registered at')
+                ->label('Created at')
                 ->dateTime()
                 ->sortable(),
             ])
@@ -111,7 +119,10 @@ class UserResource extends Resource
                 ->label('Filter by User Role')
                 ->options([
                     'user' => 'Customer',
-                    'csr' => 'CSR',
+                    'marketing' => 'Marketing',
+                    'csr_1' => 'CSR Level 1',
+                    'csr_2' => 'CSR Level 2',
+                    'manager' => 'Manager',
                     'admin' => 'Administrator',
                 ]),
             ])

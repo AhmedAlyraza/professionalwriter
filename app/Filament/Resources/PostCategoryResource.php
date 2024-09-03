@@ -37,7 +37,9 @@ class PostCategoryResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return auth()->user()->user_role == 'admin';
+        $roles = ['admin', 'manager', 'marketing'];
+
+        return in_array(auth()->user()->user_role, $roles);
     }
 
     public static function form(Form $form): Form

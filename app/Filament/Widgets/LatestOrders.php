@@ -47,32 +47,29 @@ class LatestOrders extends BaseWidget
                     'delivered' => 'success',
                     'cancelled' => 'danger'
                 })
-                ->icon(fn (string $state):string => match($state){
-                    'new' => 'heroicon-m-sparkles',
-                    'procesing' => 'heroicon-m-arrow-path',
-                    'delivered' => 'heroicon-m-check-badge',
-                    'cancelled' => 'heroicon-m-x-circle'
-                })
                 ->formatStateUsing(fn (string $state): string => ucwords($state))
-                ->sortable(),
+                ->sortable()
+                ->alignCenter(),
 
                 TextColumn::make('payment_method')
+                ->label('Payment Method')
                 ->sortable()
                 ->searchable()
                 ->formatStateUsing(fn (string $state): string => ucwords($state))
-                ->label('Payment Method'),
+                ->alignCenter(),
 
                 TextColumn::make('payment_status')
+                ->label('Payment Status')
                 ->sortable()
                 ->searchable()
-                ->label('Payment Status')
                 ->badge()
                 ->formatStateUsing(fn (string $state): string => ucwords($state))
                 ->color(fn (string $state):string => match($state){
                     'pending' => 'warning',
                     'paid' => 'success',
                     'failed' => 'danger'
-                }),
+                })
+                ->alignCenter(),
 
                 TextColumn::make('created_at')
                 ->label('Order Date')
