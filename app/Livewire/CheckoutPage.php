@@ -16,6 +16,7 @@ use App\Models\User;
 use Exception;
 use Livewire\Attributes\Url;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Attributes\Validate;
@@ -137,8 +138,10 @@ class CheckoutPage extends Component
         if($this->user_currency != 'GBP'){
             if($this->exchange_api_response == null){
                 // $req_url = 'https://v6.exchangerate-api.com/v6/d20d73ae20c6f8131a1ca10e/latest/GBP';
+                // $response_json = file_get_contents($req_url);
+
                 $req_url = 'https://api.exchangerate-api.com/v4/latest/GBP';
-                $response_json = file_get_contents($req_url);
+                $response_json = Http::get($req_url);
 
                 // Continuing if we got a result
                 if(false !== $response_json) {

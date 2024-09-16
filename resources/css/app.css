@@ -168,11 +168,16 @@ button#ProProfs_prechat_button_submit {
     align-items: center;
     justify-content: center;
 }
-
+#proprofs_online_status{
+    position: unset !important;
+}
 @media only screen and (max-width: 767px) {
     .swiper-button-prev:after,
     .swiper-button-next:after{
         font-size: 30px;
+    }
+    .page-order #_proprofs_trk_main_header_{
+        bottom: 80px !important;
     }
 }
 

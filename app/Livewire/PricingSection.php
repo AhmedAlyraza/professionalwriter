@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Exception;
+use Illuminate\Support\Facades\Http;
 use Livewire\Component;
 
 class PricingSection extends Component
@@ -31,8 +32,10 @@ class PricingSection extends Component
         if($this->user_currency != 'GBP'){
             if($this->exchange_api_response == null){
                 // $req_url = 'https://v6.exchangerate-api.com/v6/d20d73ae20c6f8131a1ca10e/latest/GBP';
+                // $response_json = file_get_contents($req_url);
+
                 $req_url = 'https://api.exchangerate-api.com/v4/latest/GBP';
-                $response_json = file_get_contents($req_url);
+                $response_json = Http::get($req_url);
 
                 // Continuing if we got a result
                 if(false !== $response_json) {

@@ -229,8 +229,8 @@
                                         accept="application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp"
                                         multiple>
                                     <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-300" id="attach_files_help">
-                                        (Allowed file types, Excel, Word, PowerPoint, Notepad, Images) {Allowed size 20
-                                        MB}</p>
+                                        (Allowed file types, Excel, Word, PowerPoint, Notepad, Images) (Allowed size 20
+                                        MB)</p>
 
                                     @error('attach_files')
                                         <div class="mt-1 text-xs text-red-500">{{ $message }}</div>

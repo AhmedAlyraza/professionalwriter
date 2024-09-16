@@ -11,7 +11,7 @@
     @livewireStyles
 </head>
 
-<body class="bg-white dark:bg-slate-700">
+<body class="bg-white dark:bg-slate-700 page-{{ App\Helpers\Helper::convertTitleToSlug($title) }}">
     @livewire('partials.navbar')
     <main>
         {{ $slot }}
