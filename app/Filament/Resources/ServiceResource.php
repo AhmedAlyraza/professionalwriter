@@ -27,6 +27,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use FilamentTiptapEditor\TiptapEditor;
+use FilamentTiptapEditor\Enums\TiptapOutput;
 
 class ServiceResource extends Resource
 {
@@ -72,8 +74,13 @@ class ServiceResource extends Resource
                             ->dehydrated()
                             ->unique(Service::class, 'slug', ignoreRecord: true),
 
-                        MarkdownEditor::make('content')
-                            ->fileAttachmentsDirectory('services')
+                        // MarkdownEditor::make('content')
+                        //     ->fileAttachmentsDirectory('services')
+                        TiptapEditor::make('content')
+                            ->directory('services') // optional, defaults to config setting
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'application/pdf']) // optional, defaults to config setting
+                            ->output(TiptapOutput::Html) // optional, change the format for saved data, default is html
+                            ->required()
 
                     ]),
                     Section::make('SEO')

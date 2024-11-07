@@ -48,7 +48,9 @@
                     </div>
                 @endif
                 <div class="service-content">
-                    {!! \Illuminate\Support\Str::markdown($service->content) !!}
+                    @if ($service->content)
+                        {!! tiptap_converter()->asHTML($service->content) !!}
+                    @endif
                 </div>
                 <div class="mt-12 text-center">
                     <a wire:navigate

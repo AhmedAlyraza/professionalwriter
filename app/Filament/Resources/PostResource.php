@@ -29,6 +29,8 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use FilamentTiptapEditor\TiptapEditor;
+use FilamentTiptapEditor\Enums\TiptapOutput;
 
 class PostResource extends Resource
 {
@@ -75,8 +77,11 @@ class PostResource extends Resource
                             ->dehydrated()
                             ->unique(Post::class, 'slug', ignoreRecord: true),
 
-                        MarkdownEditor::make('content')
-                            ->fileAttachmentsDirectory('post')
+                        TiptapEditor::make('content')
+                            ->directory('post') // optional, defaults to config setting
+                            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'application/pdf']) // optional, defaults to config setting
+                            ->output(TiptapOutput::Html) // optional, change the format for saved data, default is html
+                            ->required()
 
                     ]),
 

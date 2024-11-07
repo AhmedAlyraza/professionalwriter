@@ -57,7 +57,9 @@
                     </div>
                 @endif
                 <div class="article-content">
-                    {!! \Illuminate\Support\Str::markdown($post->content) !!}
+                    @if ($post->content)
+                        {!! tiptap_converter()->asHTML($post->content) !!}
+                    @endif
                 </div>
             </div>
             <div class="article-sidebar">

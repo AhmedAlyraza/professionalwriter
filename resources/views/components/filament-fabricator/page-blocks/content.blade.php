@@ -3,7 +3,9 @@
 @if ($text)
     <section id="section-content" class="py-8 md:py-12">
         <div class="container">
-            {!! \Illuminate\Support\Str::markdown($text) !!}
+            @if ($text)
+                {!! tiptap_converter()->asHTML($text) !!}
+            @endif
         </div>
     </section>
 @endif

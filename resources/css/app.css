@@ -54,12 +54,13 @@
 }
 
 
+.service-content,
 #section-content,
 .article-content,
 .text_and_image-content{
     /* Typography */
     h1, h2, h3, h4, h5, h6 {
-        margin: 0 0 10px;
+        margin: 0 0 20px;
         font-weight: bold;
     }
 
@@ -143,6 +144,7 @@
 
     /* Images */
     img {
+        display: inline;
         max-width: 100%;
         height: auto;
     }

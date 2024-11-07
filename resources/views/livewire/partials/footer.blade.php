@@ -1,7 +1,7 @@
 <footer class="relative z-10 py-10 pb-6 bg-gray-900 lg:px-8 lg:pt-20">
     <div class="container">
         <!-- Grid -->
-        <div class="grid grid-cols-1 gap-10 md:gap-2.5 lg:gap-6 md:grid-cols-4">
+        <div class="grid grid-cols-1 gap-10 md:gap-2.5 lg:gap-6 md:grid-cols-3 lg:grid-cols-4">
 
             <div class="col-span-1">
                 <h4 class="font-semibold text-gray-100">Quick Links</h4>
@@ -27,33 +27,15 @@
                             class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('blog') }}">Blog</a>
                     </p>
-                    <p>
-                        <a wire:navigate
-                            class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                            href="/faqs">Faqs</a>
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100">What We Offer</h4>
-
-                <div class="grid mt-3 space-y-3">
-                    <p><a class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                            href="#">Categories</a></p>
-                    <p><a class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                            href="#">All Products</a></p>
-                    <p><a class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                            href="#">Featured Products</a></p>
                 </div>
             </div>
             <!-- End Col -->
 
-            <div class="col-span-1">
+            <div class="col-span-1 lg:col-span-2">
                 <h4 class="font-semibold text-gray-100">Services</h4>
 
                 @if ($categories)
-                    <div class="grid mt-3 space-y-3">
+                    <div class="grid mt-3 lg:grid-cols-2 gap-y-3">
                         @foreach ($categories as $category)
                             <p>
                                 <a wire:navigate wire:key={{ $loop->index }}
@@ -71,7 +53,7 @@
                 <div class="grid mt-3 space-y-3">
                     @if ($settings['site']['social']['facebook'])
                         <p>
-                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
+                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2"
                                 href="{{ $settings['site']['social']['facebook'] }}" target="_blank">
                                 <svg class="flex-shrink-0 w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="16"
                                     height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -83,7 +65,7 @@
                     @endif
                     @if ($settings['site']['social']['instagram'])
                         <p>
-                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
+                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2"
                                 href="{{ $settings['site']['social']['instagram'] }}" target="_blank">
                                 <svg class="flex-shrink-0 w-5 h-5 " aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
@@ -99,10 +81,11 @@
                     @endif
                     @if ($settings['site']['social']['x'])
                         <p>
-                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
+                            <a class="inline-flex items-center justify-center lg:pl-[2px] text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2"
                                 href="{{ $settings['site']['social']['x'] }}" target="_blank">
-                                <svg class="flex-shrink-0 w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                                    width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <svg class="flex-shrink-0 w-4 h-4 lg:mr-[2px]" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 24 24">
                                     <path
                                         d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z" />
                                 </svg>
@@ -112,7 +95,7 @@
                     @endif
                     @if ($settings['site']['social']['linkedin'])
                         <p>
-                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-1 focus:ring-gray-600"
+                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2"
                                 href="{{ $settings['site']['social']['linkedin'] }}" target="_blank">
                                 <svg class="flex-shrink-0 w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                     width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
@@ -122,6 +105,21 @@
                                     <path d="M7.2 8.809H4V19.5h3.2V8.809Z" />
                                 </svg>
                                 Follow us on LinkedIn
+                            </a>
+                        </p>
+                    @endif
+                    @if ($settings['site']['social']['youtube'])
+                        <p>
+                            <a class="inline-flex items-center justify-center text-sm font-semibold text-gray-400 border border-transparent rounded-lg hover:text-gray-200 gap-x-2"
+                                href="{{ $settings['site']['social']['youtube'] }}" target="_blank">
+                                <svg class="flex-shrink-0 w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                    width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M21.7 8.037a4.26 4.26 0 0 0-.789-1.964 2.84 2.84 0 0 0-1.984-.839c-2.767-.2-6.926-.2-6.926-.2s-4.157 0-6.928.2a2.836 2.836 0 0 0-1.983.839 4.225 4.225 0 0 0-.79 1.965 30.146 30.146 0 0 0-.2 3.206v1.5a30.12 30.12 0 0 0 .2 3.206c.094.712.364 1.39.784 1.972.604.536 1.38.837 2.187.848 1.583.151 6.731.2 6.731.2s4.161 0 6.928-.2a2.844 2.844 0 0 0 1.985-.84 4.27 4.27 0 0 0 .787-1.965 30.12 30.12 0 0 0 .2-3.206v-1.516a30.672 30.672 0 0 0-.202-3.206Zm-11.692 6.554v-5.62l5.4 2.819-5.4 2.801Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+                                Connect us on YouTube
                             </a>
                         </p>
                     @endif

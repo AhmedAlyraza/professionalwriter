@@ -320,6 +320,9 @@ class Settings extends BaseSettings
                             TextInput::make('site.social.linkedin')
                             ->label('LinkedIn URL'),
 
+                            TextInput::make('site.social.youtube')
+                            ->label('Youtube URL'),
+
                             RichEditor::make('site.footer.disclaimer')
                             ->label('Footer Disclaimer')
                             ->toolbarButtons([
