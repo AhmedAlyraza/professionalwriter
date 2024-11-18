@@ -4,6 +4,7 @@ import "flowbite";
 import { initFlowbite } from "flowbite";
 
 import Swiper from "swiper/bundle";
+import "jquery-floating-social-share/dist/jquery.floating-social-share.min.js";
 
 Livewire.hook("commit", ({ component, commit, respond, succeed, fail }) => {
     succeed(({ snapshot, effect }) => {
@@ -13,9 +14,16 @@ Livewire.hook("commit", ({ component, commit, respond, succeed, fail }) => {
     });
 });
 
-document.getElementById("nav_livechat").onclick = function () {
-    openChat();
-};
+jQuery(document).ready(function ($) {
+    $("body").floatingSocialShare({
+        buttons: ["facebook", "twitter", "linkedin", "whatsapp"],
+        text: "share with:",
+    });
+});
+
+// document.getElementById("nav_livechat").onclick = function () {
+//     openChat();
+// };
 
 function openChat() {
     document.getElementById("_proprofs_trk_main_header_").click();
@@ -25,13 +33,18 @@ document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
     initFlowbite();
 
-    document.getElementById("nav_livechat").onclick = function () {
-        openChat();
-    };
+    jQuery("body").floatingSocialShare({
+        buttons: ["facebook", "twitter", "linkedin", "whatsapp"],
+        text: "share with:",
+    });
 
-    function openChat() {
-        document.getElementById("_proprofs_trk_main_header_").click();
-    }
+    // document.getElementById("nav_livechat").onclick = function () {
+    //     openChat();
+    // };
+
+    // function openChat() {
+    //     document.getElementById("_proprofs_trk_main_header_").click();
+    // }
 
     const heroSlider = new Swiper(".hero-slider", {
         loop: true,

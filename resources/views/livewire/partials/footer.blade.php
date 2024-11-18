@@ -27,6 +27,21 @@
                             class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('blog') }}">Blog</a>
                     </p>
+                    <p>
+                        <a wire:navigate
+                            class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            href="/faqs">FAQs</a>
+                    </p>
+                    <p>
+                        <a wire:navigate
+                            class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            href="/privacy-policy">Privacy Policy</a>
+                    </p>
+                    <p>
+                        <a wire:navigate
+                            class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            href="/terms-and-condition">Terms and Condition</a>
+                    </p>
                 </div>
             </div>
             <!-- End Col -->

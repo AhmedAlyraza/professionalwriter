@@ -1,16 +1,16 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-D1eaH1KZ.css",
+    "file": "assets/app-3Div18np.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-CFLCVRjT.css",
+    "file": "assets/theme-CsfU0sF6.css",
     "src": "resources/css/filament/admin/theme.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CJShig_T.js",
+    "file": "assets/app-BVrSyAUs.js",
     "src": "resources/js/app.js",
     "isEntry": true
   }

@@ -323,6 +323,9 @@ class Settings extends BaseSettings
                             TextInput::make('site.social.youtube')
                             ->label('Youtube URL'),
 
+                            TextInput::make('site.social.whatsapp')
+                            ->label('Whatsapp URL'),
+
                             RichEditor::make('site.footer.disclaimer')
                             ->label('Footer Disclaimer')
                             ->toolbarButtons([

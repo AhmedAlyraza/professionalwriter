@@ -1,6 +1,6 @@
 <header
-    class="sticky top-0 z-50 flex flex-wrap w-full py-2 text-sm bg-white shadow-lg lg:justify-start lg:flex-nowrap lg:py-0 dark:bg-gray-800">
-    <nav class="container w-full px-4 lg:px-8" aria-label="Global">
+    class="sticky top-0 z-50 flex flex-wrap w-full py-2 text-base bg-white shadow-lg lg:justify-start lg:flex-nowrap lg:py-0 dark:bg-gray-800">
+    <nav class="container w-full px-4 lg:px-4" aria-label="Global">
         <div class="relative lg:flex lg:items-center lg:justify-between">
             <div class="flex items-center justify-between">
                 <a wire:navigate
@@ -36,14 +36,14 @@
                 <div
                     class="overflow-hidden overflow-y-auto max-h-[75vh] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300 dark:[&::-webkit-scrollbar-track]:bg-slate-700 dark:[&::-webkit-scrollbar-thumb]:bg-slate-500">
                     <div
-                        class="flex flex-col mt-5 divide-y divide-gray-200 gap-x-0 divide-dashed lg:flex-row lg:items-center lg:justify-end lg:gap-x-4 lg:mt-0 lg:ps-7 lg:divide-y-0 lg:divide-solid dark:divide-gray-700">
+                        class="flex flex-col mt-5 divide-y divide-gray-200 gap-x-0 divide-dashed lg:flex-row lg:items-center lg:justify-end lg:gap-x-6 lg:mt-0 lg:ps-7 lg:divide-y-0 lg:divide-solid dark:divide-gray-700">
 
                         <a wire:navigate
-                            class="font-medium lg:px-2 {{ request()->is('/') ? 'text-primary' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-primary dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class=" font-medium lg:px-2 {{ request()->is('/') ? 'text-primary' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-primary"
                             href="/" aria-current="page">Home</a>
 
                         <a wire:navigate
-                            class="font-medium lg:px-2 {{ request()->is('about-us') ? 'text-primary' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-primary dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            class="font-medium lg:px-2 {{ request()->is('about-us') ? 'text-primary' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-primary"
                             href="/about-us" aria-current="page">About Us</a>
 
 
@@ -174,13 +174,13 @@
                             href="{{ route('blog') }}" aria-current="page">Blog</a>
 
                         <div class="flex flex-wrap items-center gap-4 py-3 lg:py-0">
-                            <button type="button" id="nav_livechat"
+                            {{-- <button type="button" id="nav_livechat"
                                 class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600">
 
                                 Live Chat
-                            </button>
+                            </button> --}}
 
-                            <a wire:navigate
+                            {{-- <a wire:navigate
                                 class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-[#25D366] text-white hover:bg-green-500 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                                 href="#">
                                 <svg class="w-5 h-5 text-white dark:text-white" aria-hidden="true"
@@ -194,7 +194,7 @@
                                 </svg>
 
                                 Whatsapp
-                            </a>
+                            </a> --}}
 
                             <a wire:navigate
                                 class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"

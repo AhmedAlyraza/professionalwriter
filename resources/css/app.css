@@ -2,6 +2,7 @@
 
 
 @import 'swiper/css/bundle';
+@import 'jquery-floating-social-share/dist/jquery.floating-social-share.min.css';
 
 
 @tailwind base;
@@ -30,7 +31,11 @@
     }
 }
 
-
+#floatingSocialShare .top-left{
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+}
 .service-content p {
     margin-block-start: 1em;
     margin-block-end: 1em;
@@ -178,9 +183,6 @@ button#ProProfs_prechat_button_submit {
     .swiper-button-next:after{
         font-size: 30px;
     }
-    .page-order #_proprofs_trk_main_header_{
-        bottom: 80px !important;
-    }
 }
 
 
@@ -207,3 +209,37 @@ button#ProProfs_prechat_button_submit {
     inherits: false;
 }
 
+
+.social-whatsapp-float,
+#_proprofs_trk_main_header_{
+    right: 40px !important;
+}
+
+@media (max-width: 998px){
+    .social-whatsapp-float,
+    #_proprofs_trk_main_header_{
+        right: 20px !important;
+    }
+    .page-order .social-whatsapp-float{
+        bottom: 10.5rem;
+    }
+    .page-order #_proprofs_trk_main_header_{
+        bottom: 80px !important;
+    }
+    #_proprofs_trk_main_header_{
+        width: 55px !important;
+        height: 55px !important;
+    }
+    #_proprofs_trk_main_header_ ._proprofs_icon-71:before {
+        font-size: 30px !important;
+    }
+    #proprofs_online_status{
+        margin-top: -48px !important;
+        margin-left: 35px !important;
+    }
+}
+@media (max-width: 1024px){
+    #floatingSocialShare{
+        display: none;
+    }
+}
