@@ -98,7 +98,7 @@ document.addEventListener("livewire:navigated", () => {
     });
 
     const featuredPostwiper = new Swiper(".featured-posts-slider", {
-        loop: true,
+        // loop: true,
         slidesPerView: 1,
         spaceBetween: 10,
         allowTouchMove: false,

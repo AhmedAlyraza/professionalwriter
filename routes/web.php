@@ -9,6 +9,7 @@ use App\Livewire\PostDetailPage;
 use App\Livewire\PostPage;
 use App\Livewire\CancelPage;
 use App\Livewire\CheckoutPage;
+use App\Livewire\ContactPage;
 use App\Livewire\HomePage;
 use App\Livewire\MyOrderDetailPage;
 use App\Livewire\MyOrdersPage;
@@ -34,6 +35,8 @@ Route::get('/blog-category/{slug}', PostCategoryPage::class)->name('blog.categor
 Route::get('/order', CheckoutPage::class)->name('order');
 Route::get('/success', SuccessPage::class)->name('success');
 Route::get('/cancel', CancelPage::class)->name('cancel');
+
+Route::get('/contact', ContactPage::class)->name('contact');
 
 
 Route::middleware('guest')->group(function () {

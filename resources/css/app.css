@@ -1,37 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
-
-@import 'swiper/css/bundle';
-@import 'jquery-floating-social-share/dist/jquery.floating-social-share.min.css';
-
+@import "swiper/css/bundle";
+@import "jquery-floating-social-share/dist/jquery.floating-social-share.min.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
 @layer utilities {
     .page-home .faq-accordion {
         @apply lg:w-9/12 lg:mx-auto;
     }
-    .pricing-sidebar .pricing-field-group{
+    .pricing-sidebar .pricing-field-group {
         @apply grid-cols-1 mb-4 md:grid-cols-1;
     }
-    .pricing-sidebar .pricing-field-group select{
+    .pricing-sidebar .pricing-field-group select {
         @apply text-sm;
     }
-    .pricing-sidebar .pricing-table{
+    .pricing-sidebar .pricing-table {
         @apply text-sm;
     }
-    .pricing-sidebar .pricing-table th{
+    .pricing-sidebar .pricing-table th {
         @apply px-2 py-3;
     }
-    .pricing-sidebar .pricing-table td{
+    .pricing-sidebar .pricing-table td {
         @apply px-2 py-2;
     }
 }
 
-#floatingSocialShare .top-left{
+.page-contact .footer-expert-team {
+    background-color: #ffffff !important;
+}
+.page-home .footer-expert-team,
+.page-home .footer-testimonials {
+    display: none;
+}
+
+#floatingSocialShare .top-left {
     z-index: 10;
     top: 50%;
     transform: translateY(-50%);
@@ -49,7 +54,7 @@
     margin-inline-end: 0px;
     padding-inline-start: 40px;
 }
-.service-content figcaption{
+.service-content figcaption {
     display: none;
 }
 
@@ -58,23 +63,39 @@
     padding-right: 1rem;
 }
 
-
 .service-content,
 #section-content,
 .article-content,
-.text_and_image-content{
+.text_and_image-content {
     /* Typography */
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         margin: 0 0 20px;
         font-weight: bold;
     }
 
-    h1 { font-size: 2em; }
-    h2 { font-size: 1.75em; }
-    h3 { font-size: 1.5em; }
-    h4 { font-size: 1.25em; }
-    h5 { font-size: 1em; }
-    h6 { font-size: 0.875em; }
+    h1 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.75em;
+    }
+    h3 {
+        font-size: 1.5em;
+    }
+    h4 {
+        font-size: 1.25em;
+    }
+    h5 {
+        font-size: 1em;
+    }
+    h6 {
+        font-size: 0.875em;
+    }
 
     p {
         margin: 0 0 10px;
@@ -98,7 +119,8 @@
     }
 
     /* Lists */
-    ul, ol {
+    ul,
+    ol {
         list-style: disc;
         margin: 0 0 10px 20px;
         padding: 0;
@@ -115,7 +137,8 @@
         margin: 0 0 10px;
     }
 
-    th, td {
+    th,
+    td {
         padding: 10px;
         border: 1px solid #ddd;
         text-align: left;
@@ -127,7 +150,10 @@
     }
 
     /* Forms */
-    input, textarea, select, button {
+    input,
+    textarea,
+    select,
+    button {
         margin: 0 0 10px;
         padding: 10px;
         font-size: 16px;
@@ -162,11 +188,12 @@
         background-color: #f9f9f9;
     }
 }
-.star-rating path{
-    fill: #ffbe00
+.star-rating path {
+    fill: #ffbe00;
 }
 
-.video-testimonial-slider .swiper-pagination-bullets.swiper-pagination-horizontal{
+.video-testimonial-slider
+    .swiper-pagination-bullets.swiper-pagination-horizontal {
     bottom: 0 !important;
 }
 
@@ -175,71 +202,69 @@ button#ProProfs_prechat_button_submit {
     align-items: center;
     justify-content: center;
 }
-#proprofs_online_status{
+#proprofs_online_status {
     position: unset !important;
 }
 @media only screen and (max-width: 767px) {
     .swiper-button-prev:after,
-    .swiper-button-next:after{
+    .swiper-button-next:after {
         font-size: 30px;
     }
 }
 
-
 @property --num-student {
-    syntax: '<integer>';
+    syntax: "<integer>";
     initial-value: 0;
     inherits: false;
 }
 
 @property --num-delivered {
-    syntax: '<integer>';
+    syntax: "<integer>";
     initial-value: 0;
     inherits: false;
 }
 @property --num-ongoing {
-    syntax: '<integer>';
+    syntax: "<integer>";
     initial-value: 0;
     inherits: false;
 }
 
 @property --num-rate {
-    syntax: '<integer>';
+    syntax: "<integer>";
     initial-value: 0;
     inherits: false;
 }
 
-
 .social-whatsapp-float,
-#_proprofs_trk_main_header_{
+#_proprofs_trk_main_header_ {
     right: 40px !important;
 }
 
-@media (max-width: 998px){
+@media (max-width: 998px) {
     .social-whatsapp-float,
-    #_proprofs_trk_main_header_{
+    #_proprofs_trk_main_header_ {
         right: 20px !important;
     }
-    .page-order .social-whatsapp-float{
+    .page-order .social-whatsapp-float {
         bottom: 10.5rem;
     }
-    .page-order #_proprofs_trk_main_header_{
+    .page-order #_proprofs_trk_main_header_ {
         bottom: 80px !important;
     }
-    #_proprofs_trk_main_header_{
+    #_proprofs_trk_main_header_ {
         width: 55px !important;
         height: 55px !important;
     }
     #_proprofs_trk_main_header_ ._proprofs_icon-71:before {
         font-size: 30px !important;
     }
-    #proprofs_online_status{
+    #proprofs_online_status {
         margin-top: -48px !important;
         margin-left: 35px !important;
     }
 }
-@media (max-width: 1024px){
-    #floatingSocialShare{
+@media (max-width: 1024px) {
+    #floatingSocialShare {
         display: none;
     }
 }

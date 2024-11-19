@@ -10,6 +10,10 @@
     <script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+
+    @if (setting('site.header.script'))
+        <?php echo setting('site.header.script'); ?>
+    @endif
 </head>
 
 <body class="bg-white dark:bg-slate-700 page-{{ App\Helpers\Helper::convertTitleToSlug($title) }}">

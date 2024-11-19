@@ -326,6 +326,10 @@ class Settings extends BaseSettings
                             TextInput::make('site.social.whatsapp')
                             ->label('Whatsapp URL'),
 
+                            Textarea::make('site.header.script')
+                            ->label('Header Script')
+                            ->columnSpan(2),
+
                             RichEditor::make('site.footer.disclaimer')
                             ->label('Footer Disclaimer')
                             ->toolbarButtons([

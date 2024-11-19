@@ -700,8 +700,8 @@
                                 </div>
                             </div>
                         </div>
-                        <button type="submit"
-                            class="w-full p-3 mt-8 text-lg font-semibold text-white border rounded-lg bg-primary border-primary hover:bg-blue-700">
+                        <button type="submit" wire:loading.attr="disabled"
+                            class="w-full p-3 mt-8 text-lg font-semibold text-white rounded-lg bg-primary hover:bg-blue-800 disabled:bg-blue-500 disabled:cursor-not-allowed">
                             <span wire:loading.remove>Checkout</span>
                             <span wire:loading>Processing...</span>
                         </button>

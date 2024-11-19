@@ -173,6 +173,10 @@
                             class="font-medium lg:px-2 {{ request()->is('blog') ? 'text-primary' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-primary dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
                             href="{{ route('blog') }}" aria-current="page">Blog</a>
 
+                        <a wire:navigate
+                            class="font-medium lg:px-2 {{ request()->is('contact') ? 'text-primary' : 'text-gray-500' }} py-3 lg:py-6 transition-all hover:text-primary dark:text-blue-500 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
+                            href="{{ route('contact') }}" aria-current="page">Contact</a>
+
                         <div class="flex flex-wrap items-center gap-4 py-3 lg:py-0">
                             {{-- <button type="button" id="nav_livechat"
                                 class="w-fit lg:mb-0 py-2.5 px-4 inline-flex items-center gap-x-1 text-sm font-medium rounded-lg border border-transparent transition-all bg-primary text-white hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600">

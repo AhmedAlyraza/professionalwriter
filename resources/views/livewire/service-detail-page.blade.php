@@ -39,7 +39,7 @@
         </nav>
         {{-- End Breadcrumbs --}}
 
-        <div class="lg:grid lg:grid-cols-4 lg:gap-12">
+        <div class="lg:grid lg:grid-cols-4 lg:gap-16">
             <div class="mb-12 service-body lg:col-span-3 lg:mb-0">
                 @if ($service->featured_image_id)
                     <div class="mb-8 service-image">
@@ -60,20 +60,29 @@
                     </a>
                 </div>
             </div>
-            <div class="service-sidebar">
+            <div class="md:w-2/4 md:mx-auto lg:w-full lg:sticky lg:top-28 service-sidebar lg:h-max">
                 @if ($categories)
-                    <div class="service-categories">
-                        <h4 class="mb-6 text-2xl font-bold">Categories</h4>
-                        <ul>
+                    <div class="shadow-sm service-categories">
+                        <h4 class="px-4 py-2 text-xl font-medium text-white bg-primary rounded-t-md">Categories
+                        </h4>
+                        <ul class="px-4 py-2 border divide-y bg-slate-50 border-slate-200 rounded-b-md">
                             @foreach ($categories as $category)
                                 @if (count($category->services) > 0)
-                                    <li class="mb-2" wire:key={{ $loop->index }}>
-                                        <a wire:navigate href="{{ route('service.category', $category->slug) }}"
-                                            aria-label="{{ $category->name }}" class="">
-                                            <span
-                                                class="inline-block px-3 py-2 text-xs font-medium tracking-wider text-blue-700 uppercase transition-all rounded-md bg-blue-50 hover:scale-105">
-                                                {{ $category->name }}
-                                            </span>
+                                    <li class="py-2" wire:key={{ $loop->index }}>
+                                        <a class="flex items-center rounded-lg group gap-x-2.5 hover:text-primary dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700"
+                                            wire:navigate href="{{ route('service.category', $category->slug) }}">
+                                            <svg class=" text-gray-600 group-hover:text-primary shrink-0 size-3.5 dark:text-neutral-200"
+                                                xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                                            </svg>
+                                            <div class="grow">
+                                                <p
+                                                    class="text-sm text-gray-600 group-hover:text-primary dark:text-neutral-200">
+                                                    {{ $category->name }}</p>
+                                            </div>
                                         </a>
                                     </li>
                                 @endif
@@ -81,6 +90,122 @@
                         </ul>
                     </div>
                 @endif
+
+                <div class="mt-8 shadow-sm">
+                    <h4 class="px-4 py-2 text-xl font-medium text-white bg-primary rounded-t-md">Benefits You Get
+                    </h4>
+                    <ul class="px-4 py-4 space-y-2.5 border bg-slate-50 border-slate-200 rounded-b-md">
+                        <li>
+                            <div
+                                class="flex items-center rounded-lg gap-x-1 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                <svg class="w-5 text-[#6ad153] dark:text-white" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+
+                                <div class="grow">
+                                    <p class="text-sm text-gray-600 dark:text-neutral-200">
+                                        Customer support 24/7</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div
+                                class="flex items-center rounded-lg gap-x-1 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                <svg class="w-5 text-[#6ad153] dark:text-white" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+
+                                <div class="grow">
+                                    <p class="text-sm text-gray-600 dark:text-neutral-200">
+                                        100% satisfaction guaranteed</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div
+                                class="flex items-center rounded-lg gap-x-1 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                <svg class="w-5 text-[#6ad153] dark:text-white" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+
+                                <div class="grow">
+                                    <p class="text-sm text-gray-600 dark:text-neutral-200">
+                                        100% confidentiality</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div
+                                class="flex items-center rounded-lg gap-x-1 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                <svg class="w-5 text-[#6ad153] dark:text-white" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+
+                                <div class="grow">
+                                    <p class="text-sm text-gray-600 dark:text-neutral-200">
+                                        On-time help provided</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div
+                                class="flex items-center rounded-lg gap-x-1 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                <svg class="w-5 text-[#6ad153] dark:text-white" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    fill="currentColor" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+
+                                <div class="grow">
+                                    <p class="text-sm text-gray-600 dark:text-neutral-200">
+                                        Contact directly to helper</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div
+                                class="flex items-center rounded-lg gap-x-1 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                <svg class="w-5 text-[#6ad153] dark:text-white" aria-hidden="true"
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                    fill="currentColor" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2c-.791 0-1.55.314-2.11.874l-.893.893a.985.985 0 0 1-.696.288H7.04A2.984 2.984 0 0 0 4.055 7.04v1.262a.986.986 0 0 1-.288.696l-.893.893a2.984 2.984 0 0 0 0 4.22l.893.893a.985.985 0 0 1 .288.696v1.262a2.984 2.984 0 0 0 2.984 2.984h1.262c.261 0 .512.104.696.288l.893.893a2.984 2.984 0 0 0 4.22 0l.893-.893a.985.985 0 0 1 .696-.288h1.262a2.984 2.984 0 0 0 2.984-2.984V15.7c0-.261.104-.512.288-.696l.893-.893a2.984 2.984 0 0 0 0-4.22l-.893-.893a.985.985 0 0 1-.288-.696V7.04a2.984 2.984 0 0 0-2.984-2.984h-1.262a.985.985 0 0 1-.696-.288l-.893-.893A2.984 2.984 0 0 0 12 2Zm3.683 7.73a1 1 0 1 0-1.414-1.413l-4.253 4.253-1.277-1.277a1 1 0 0 0-1.415 1.414l1.985 1.984a1 1 0 0 0 1.414 0l4.96-4.96Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+
+                                <div class="grow">
+                                    <p class="text-sm text-gray-600 dark:text-neutral-200">
+                                        Unique ideas and thoughts</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
         </div>
     </div>

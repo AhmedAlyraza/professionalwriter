@@ -13,18 +13,19 @@
             </p>
         @endif
 
-        @if ($posts)
+        @if ($services)
 
             <div class="mt-10 swiper featured-posts-slider">
                 <div class="pb-12 swiper-wrapper">
-                    @foreach ($posts as $post)
+                    @foreach ($services as $service)
                         <div class="swiper-slide" wire:key="{{ $loop->index }}">
                             <div class="cursor-pointer group" wire:key={{ $loop->index }}>
-                                @if ($post->featured_image_id)
+                                @if ($service->featured_image_id)
                                     <div class="overflow-hidden transition-all bg-gray-100 rounded-md hover:scale-105">
-                                        <a wire:navigate href="{{ route('blog.detail', $post->slug) }}"
-                                            aria-label="{{ $post->title }}" class="relative block aspect-video">
-                                            <x-curator-glider :media="$post->featured_image_id"
+                                        <a wire:navigate
+                                            href="{{ route('service.detail', ['category_slug' => $service->category->slug, 'slug' => $service->slug]) }}"
+                                            aria-label="{{ $service->title }}" class="relative block aspect-video">
+                                            <x-curator-glider :media="$service->featured_image_id"
                                                 class="absolute inset-0 object-cover w-full h-full transition-all"
                                                 :srcset="['600w']"
                                                 sizes="(max-width: 480px) 33vw, (max-width: 1024px) 50vw, (max-width: 1200px) 100vw, 100vw" />
@@ -32,7 +33,7 @@
                                     </div>
                                 @endif
                                 <div>
-                                    <div class="flex flex-wrap mb-3">
+                                    {{-- <div class="flex flex-wrap mb-3">
                                         <a wire:navigate href="{{ route('blog.category', $post->category->slug) }}"
                                             aria-label="{{ $post->category->name }}" class="mt-3 mr-3">
                                             <span
@@ -40,24 +41,17 @@
                                                 {{ $post->category->name }}
                                             </span>
                                         </a>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="mt-3 text-xl font-semibold leading-snug tracking-tight">
-                                        <a wire:navigate href="{{ route('blog.detail', $post->slug) }}"
-                                            aria-label="{{ $post->title }}">
+                                        <a wire:navigate
+                                            href="{{ route('service.detail', ['category_slug' => $service->category->slug, 'slug' => $service->slug]) }}"
+                                            aria-label="{{ $service->title }}">
                                             <span
                                                 class="bg-gradient-to-r from-blue-200 to-blue-100 bg-[length:0px_10px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 hover:bg-[length:100%_3px] group-hover:bg-[length:100%_10px]">
-                                                {{ $post->title }}
+                                                {{ $service->title }}
                                             </span>
                                         </a>
-                                    </div>
-
-                                    <div class="flex flex-wrap items-center space-x-3 text-gray-500">
-
-                                        <p class="mt-3 text-sm truncate">
-                                            {{ $post->created_at->format('F d, Y') }}
-                                        </p>
-
                                     </div>
                                 </div>
                             </div>
