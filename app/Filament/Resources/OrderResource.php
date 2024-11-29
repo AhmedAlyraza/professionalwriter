@@ -91,8 +91,7 @@ class OrderResource extends Resource
 
                         Select::make('payment_method')
                             ->options([
-                                'stripe' => 'Stripe',
-                                'cod' => 'Cash on delivery'
+                                'paypal' => 'PayPal'
                             ])
                             ->required(),
 
@@ -189,10 +188,9 @@ class OrderResource extends Resource
                 ->label('Customer Name'),
 
                 TextColumn::make('grand_total')
-                ->numeric()
                 ->sortable()
                 ->searchable()
-                ->money()
+                ->money('GBP')
                 ->label('Grand Total'),
 
                 TextColumn::make('status')

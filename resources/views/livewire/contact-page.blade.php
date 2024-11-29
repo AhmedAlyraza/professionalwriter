@@ -44,8 +44,8 @@
                     </div>
                     <div class="flex-grow lg:pl-6">
                         <h2 class="mb-2 text-xl font-bold text-gray-700">Or email at</h2>
-                        <a href="mailto:support@professionalwriter.co.uk"
-                            class="text-base leading-relaxed text-primary">support@professionalwriter.co.uk</a>
+                        <a href="mailto:care@professionalwriter.co.uk"
+                            class="text-base leading-relaxed text-primary">care@professionalwriter.co.uk</a>
                     </div>
                 </div>
             </div>

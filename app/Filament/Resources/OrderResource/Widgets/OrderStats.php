@@ -3,10 +3,8 @@
 namespace App\Filament\Resources\OrderResource\Widgets;
 
 use App\Models\Order;
-use Faker\Core\Number;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
-use Illuminate\Support\Number as SupportNumber;
 
 class OrderStats extends BaseWidget
 {

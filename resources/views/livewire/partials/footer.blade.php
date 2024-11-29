@@ -55,8 +55,7 @@
         </div>
     </section>
 
-    <section id="section-testimonials" class="relative py-12 overflow-hidden lg:py-16 footer-testimonials"
-        style="background-color: #ffffff">
+    <section id="section-testimonials" class="relative py-12 overflow-hidden lg:py-16 footer-testimonials">
 
 
         <div
@@ -74,53 +73,22 @@
 
             <div class="swiper testimonial-slider">
                 <div class="items-center py-12 swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="w-full mx-auto text-center lg:w-3/4">
-                            <p class="leading-relaxed md:text-lg">I had an excellent experience! Communication was
-                                effortless, and they were very responsive. The writer addressed all of my questions.
-                                They were extremely punctual! At the start, they provided me with a draft on request
-                                outlining my assignment. The quality of their work was exceptional, and the writing was
-                                clear. I would definitely recommend Professional Writer UK!</p>
-                            <div class="flex items-center justify-center gap-2 mt-4 mb-3 text-yellow-300 star-rating">
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
+                    @foreach ($testimonials as $item)
+                        <div class="swiper-slide">
+                            <div class="w-full mx-auto text-center lg:w-3/4">
+                                <p class="leading-relaxed md:text-lg">{{ $item['text'] }}</p>
+                                <div
+                                    class="flex items-center justify-center gap-2 mt-4 mb-3 text-yellow-300 star-rating">
+                                    <x-heroicon-s-star class="w-5 h-5" />
+                                    <x-heroicon-s-star class="w-5 h-5" />
+                                    <x-heroicon-s-star class="w-5 h-5" />
+                                    <x-heroicon-s-star class="w-5 h-5" />
+                                    <x-heroicon-s-star class="w-5 h-5" />
+                                </div>
+                                <p class="font-semibold">{{ $item['author'] }}</p>
                             </div>
-                            <p class="font-semibold">Alex</p>
                         </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="w-full mx-auto text-center lg:w-3/4">
-                            <p class="leading-relaxed md:text-lg">Thank you, Professional Writer UK! Their expertise in
-                                scientific academic writing is truly impressive. They skillfully provide the reader with
-                                a deep sense of knowledge and authentic material.</p>
-                            <div class="flex items-center justify-center gap-2 mt-4 mb-3 text-yellow-300 star-rating">
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                            </div>
-                            <p class="font-semibold">Bogdan</p>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="w-full mx-auto text-center lg:w-3/4">
-                            <p class="leading-relaxed md:text-lg">Their team diligently addressed every concern I had
-                                with the paper, persistently revising it until I was thoroughly pleased with the final
-                                draft. I am sincerely grateful for everything!</p>
-                            <div class="flex items-center justify-center gap-2 mt-4 mb-3 text-yellow-300 star-rating">
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                                <x-heroicon-s-star class="w-5 h-5" />
-                            </div>
-                            <p class="font-semibold">Daniela</p>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
 
 

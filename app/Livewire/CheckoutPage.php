@@ -2,13 +2,13 @@
 
 namespace App\Livewire;
 
-use Stripe\Stripe;
 use App\Models\Order;
 use Livewire\Component;
 use App\Mail\OrderPlaced;
 use App\Mail\OrderPlacedAdmin;
 use App\Models\Coupon;
-use Stripe\Checkout\Session;
+use App\Services\PayPalClient;
+use PayPalCheckoutSdk\Orders\OrdersCreateRequest;
 use Livewire\Attributes\Title;
 use App\Models\OrderInfo;
 use App\Models\OrderStripe;
@@ -429,27 +429,83 @@ class CheckoutPage extends Component
         Mail::to($this->email)->send(new OrderPlaced($order));
         Mail::to(config('app.admin_email'))->send(new OrderPlacedAdmin($order));
 
+        // $redirect_url = "";
+
+        // if ($this->payment_method == 'stripe') {
+        //     Stripe::setApiKey(env('STRIPE_SECRET'));
+        //     $sessionCheckout = Session::create([
+        //         'payment_method_types' => ['card'],
+        //         'customer_email' => $this->email,
+        //         'line_items' => $line_items,
+        //         'mode' => 'payment',
+        //         'success_url' => route('success').'?sessionid={CHECKOUT_SESSION_ID}&orderid='. $order->id,
+        //         'cancel_url' =>  route('cancel').'?orderid='. $order->id,
+        //     ]);
+
+        //     $order_stripe = new OrderStripe();
+        //     $order_stripe->order_id = $order->id;
+        //     $order_stripe->checkout_session_id = $sessionCheckout->id;
+        //     $order_stripe->save();
+
+        //     $redirect_url = $sessionCheckout->url;
+        // } else {
+        //     $redirect_url = route('success').'?order_id='. $order->id;
+        // }
+
+
+        // return redirect($redirect_url);
+
         $redirect_url = "";
 
-        if ($this->payment_method == 'stripe') {
-            Stripe::setApiKey(env('STRIPE_SECRET'));
-            $sessionCheckout = Session::create([
-                'payment_method_types' => ['card'],
-                'customer_email' => $this->email,
-                'line_items' => $line_items,
-                'mode' => 'payment',
-                'success_url' => route('success').'?sessionid={CHECKOUT_SESSION_ID}&orderid='. $order->id,
-                'cancel_url' =>  route('cancel').'?orderid='. $order->id,
-            ]);
+        if ($this->payment_method == 'paypal') {
+            $client = PayPalClient::client();
 
-            $order_stripe = new OrderStripe();
-            $order_stripe->order_id = $order->id;
-            $order_stripe->checkout_session_id = $sessionCheckout->id;
-            $order_stripe->save();
+            // dd($client);
 
-            $redirect_url = $sessionCheckout->url;
-        } else {
-            $redirect_url = route('success').'?order_id='. $order->id;
+            // Create a new PayPal order
+            $request = new OrdersCreateRequest();
+            $request->prefer('return=representation');
+            $request->body = [
+                'intent' => 'CAPTURE',
+                'purchase_units' => [
+                    [
+                        'amount' => [
+                            'currency_code' => 'GBP',
+                            'value' => $this->calculated_price, // Replace with order total
+                        ],
+                        'description' => 'Order Payment',
+                    ],
+                ],
+                'application_context' => [
+                    'cancel_url' => route('cancel') . '?orderid=' . $order->id,
+                    'return_url' => route('success') . '?orderid=' . $order->id,
+                ],
+            ];
+
+            try {
+                $response = $client->execute($request);
+
+                if ($response->statusCode === 201){
+                    $paypalOrderId = $response->result->id;
+
+
+                    $redirect_url = collect($response->result->links)
+                        ->firstWhere('rel', 'approve')
+                        ->href; // Extract approval URL
+
+
+                    $order_stripe = new OrderStripe();
+                    $order_stripe->order_id = $order->id;
+                    $order_stripe->checkout_session_id = $redirect_url;
+                    $order_stripe->save();
+                }
+
+            } catch (\Exception $e) {
+                // dd($e);
+                return redirect()->back()->withErrors('Error creating PayPal order.');
+            }
+
+            return redirect($redirect_url); // Redirect to PayPal for payment approval
         }
 
 

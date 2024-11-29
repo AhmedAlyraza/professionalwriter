@@ -265,11 +265,11 @@
                     <span class="font-semibold">{{ Number::currency($order->grand_total) }}</span>
                 </div>
             </div>
-            @if ($order->payment_status == 'pending' && $order->payment_method == 'stripe' && $order_stripe != null)
-                <button wire:click="pay_now"
-                    class="w-full p-3 mt-4 text-lg text-white bg-green-500 rounded-lg hover:bg-green-600">
+            @if ($order->payment_status == 'pending' && $order->payment_method == 'paypal' && $order_stripe != null)
+                <a href="{{ $order_stripe->checkout_session_id }}"
+                    class="block w-full p-3 mt-4 text-lg text-center text-white bg-green-500 rounded-lg hover:bg-green-600">
                     <span>Pay Now</span>
-                </button>
+                </a>
             @endif
         </div>
     </div>

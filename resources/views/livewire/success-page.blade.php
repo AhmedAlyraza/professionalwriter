@@ -44,7 +44,7 @@
                         <p class="mb-2 text-sm leading-5 text-gray-600 dark:text-gray-400 ">
                             Payment Method: </p>
                         <p class="text-base font-semibold leading-4 text-gray-800 dark:text-gray-400 ">
-                            {{ $order->payment_method == 'cod' ? 'Cash on Delivery' : 'Card' }} </p>
+                            PayPal </p>
                     </div>
                 </div>
                 <div class="px-4 mb-10">
