@@ -94,8 +94,8 @@ class CheckoutPage extends Component
     public $detailed_instructions;
     #[Validate('required')]
     public $find_us;
-    #[Validate('required')]
-    public $payment_method;
+
+    public $payment_method = 'paypal';
 
     public $calculated_price = 0;
     public $price_per_page = 0;

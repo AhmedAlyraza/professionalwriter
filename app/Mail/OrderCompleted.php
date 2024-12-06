@@ -41,7 +41,7 @@ class OrderCompleted extends Mailable
             markdown: 'mail.orders.completed',
             with: [
                 'url' => route('my-orders.show', $this->order->id),
-                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'Card',
+                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'PayPal',
                 'files_by_admin' => $this->order->files_by_admin,
             ],
             view: 'mail.orders.completed',

@@ -41,7 +41,7 @@ class OrderConfirmedAdmin extends Mailable
             markdown: 'mail.orders.confirmedadmin',
             with: [
                 'orderinfo' => $this->order->orderinfo,
-                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'Card',
+                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'PayPal',
                 'attach_files' => $this->order->orderinfo->attach_files,
             ],
             view: 'mail.orders.confirmedadmin',

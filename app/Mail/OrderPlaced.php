@@ -43,7 +43,7 @@ class OrderPlaced extends Mailable
             with: [
                 'url' => route('my-orders.show', $this->order->id),
                 'orderinfo' => $this->order->orderinfo,
-                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'Card'
+                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'PayPal'
             ],
             view: 'mail.orders.placed',
         );

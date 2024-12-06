@@ -257,12 +257,12 @@
                 <h2 class="mb-4 text-lg font-semibold">Summary</h2>
                 <div class="flex justify-between mb-2 text-sm">
                     <span>Subtotal</span>
-                    <span>{{ Number::currency($order->grand_total) }}</span>
+                    <span>{{ Number::currency($order->grand_total, 'GBP') }}</span>
                 </div>
                 <hr class="my-2">
                 <div class="flex justify-between mb-2">
                     <span class="font-semibold">Grand Total</span>
-                    <span class="font-semibold">{{ Number::currency($order->grand_total) }}</span>
+                    <span class="font-semibold">{{ Number::currency($order->grand_total, 'GBP') }}</span>
                 </div>
             </div>
             @if ($order->payment_status == 'pending' && $order->payment_method == 'paypal' && $order_stripe != null)

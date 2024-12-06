@@ -520,10 +520,10 @@
                                 @endguest
                             </div>
                         </div>
-                        <div class="mt-6 text-lg font-semibold dark:text-white">
+                        <div class="hidden mt-6 text-lg font-semibold dark:text-white">
                             Select Payment Method
                         </div>
-                        <div class="mt-4">
+                        <div class="hidden mt-4">
                             <ul class="grid w-full gap-6 md:grid-cols-2">
                                 {{-- <li class="hidden pointer-events-none disabled">
                                     <input wire:model="payment_method" class="hidden peer" id="hosting-small"

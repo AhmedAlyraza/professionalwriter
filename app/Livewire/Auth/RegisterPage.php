@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Auth;
 
+use App\Mail\UserRegistered;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 use Livewire\Attributes\Title;
 use Illuminate\Validation\Rules\Password;
@@ -39,6 +41,9 @@ class RegisterPage extends Component
 
         // login user
         auth()->login($user);
+
+        // email user
+        Mail::to($this->email)->send(new UserRegistered($user));
 
         // redirect to home page
         return redirect()->intended();

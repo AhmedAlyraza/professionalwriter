@@ -41,7 +41,7 @@ class OrderConfirmed extends Mailable
             markdown: 'mail.orders.confirmed',
             with: [
                 'url' => route('my-orders.show', $this->order->id),
-                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'Card'
+                'payment_method' =>$this->order->payment_method == 'cod' ? 'Cash on Delivery' : 'PayPal'
             ],
             view: 'mail.orders.confirmed',
         );
