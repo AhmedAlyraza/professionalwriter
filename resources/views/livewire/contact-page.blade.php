@@ -34,6 +34,7 @@
 
                         </div> --}}
                         <p class="text-base leading-relaxed">Live Chat or WhatsApp</p>
+                        <p class="text-base leading-relaxed">+44 74 6356 3167</p>
                     </div>
                 </div>
                 <div

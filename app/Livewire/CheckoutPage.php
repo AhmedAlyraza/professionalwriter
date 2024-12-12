@@ -336,10 +336,6 @@ class CheckoutPage extends Component
                 $this->addError('coupon_code', 'Invalid Code');
             }
         }
-        // dd($this->coupon_used->id);
-
-        // $this->coupon_code->error = 'abc';
-        // dd($coupon->discount_type);
     }
 
     public function placeOrder()
@@ -425,42 +421,15 @@ class CheckoutPage extends Component
         if($this->coupon_used){
             $coupon ->save();
         }
-        // Mail::to(request()->user())->send(new OrderPlaced($order));
+
         Mail::to($this->email)->send(new OrderPlaced($order));
         Mail::to(config('app.admin_email'))->send(new OrderPlacedAdmin($order));
 
-        // $redirect_url = "";
-
-        // if ($this->payment_method == 'stripe') {
-        //     Stripe::setApiKey(env('STRIPE_SECRET'));
-        //     $sessionCheckout = Session::create([
-        //         'payment_method_types' => ['card'],
-        //         'customer_email' => $this->email,
-        //         'line_items' => $line_items,
-        //         'mode' => 'payment',
-        //         'success_url' => route('success').'?sessionid={CHECKOUT_SESSION_ID}&orderid='. $order->id,
-        //         'cancel_url' =>  route('cancel').'?orderid='. $order->id,
-        //     ]);
-
-        //     $order_stripe = new OrderStripe();
-        //     $order_stripe->order_id = $order->id;
-        //     $order_stripe->checkout_session_id = $sessionCheckout->id;
-        //     $order_stripe->save();
-
-        //     $redirect_url = $sessionCheckout->url;
-        // } else {
-        //     $redirect_url = route('success').'?order_id='. $order->id;
-        // }
-
-
-        // return redirect($redirect_url);
 
         $redirect_url = "";
 
         if ($this->payment_method == 'paypal') {
             $client = PayPalClient::client();
-
-            // dd($client);
 
             // Create a new PayPal order
             $request = new OrdersCreateRequest();

@@ -1,18 +1,7 @@
 import "./bootstrap";
 import "preline";
-import "flowbite";
-import { initFlowbite } from "flowbite";
 
 import Swiper from "swiper/bundle";
-import "jquery-floating-social-share/dist/jquery.floating-social-share.min.js";
-
-Livewire.hook("commit", ({ component, commit, respond, succeed, fail }) => {
-    succeed(({ snapshot, effect }) => {
-        queueMicrotask(() => {
-            initFlowbite();
-        });
-    });
-});
 
 jQuery(document).ready(function ($) {
     $("body").floatingSocialShare({
@@ -21,30 +10,12 @@ jQuery(document).ready(function ($) {
     });
 });
 
-// document.getElementById("nav_livechat").onclick = function () {
-//     openChat();
-// };
-
 function openChat() {
     document.getElementById("_proprofs_trk_main_header_").click();
 }
 
 document.addEventListener("livewire:navigated", () => {
     window.HSStaticMethods.autoInit();
-    initFlowbite();
-
-    jQuery("body").floatingSocialShare({
-        buttons: ["facebook", "twitter", "linkedin", "whatsapp"],
-        text: "share with:",
-    });
-
-    // document.getElementById("nav_livechat").onclick = function () {
-    //     openChat();
-    // };
-
-    // function openChat() {
-    //     document.getElementById("_proprofs_trk_main_header_").click();
-    // }
 
     const heroSlider = new Swiper(".hero-slider", {
         loop: true,
@@ -125,12 +96,6 @@ document.addEventListener("livewire:navigated", () => {
             clickable: true,
             el: ".swiper-pagination",
         },
-
-        // Navigation arrows
-        // navigation: {
-        //     nextEl: ".swiper-button-next",
-        //     prevEl: ".swiper-button-prev",
-        // },
     });
 
     const testimonialSwiper = new Swiper(".testimonial-slider", {
@@ -174,5 +139,12 @@ document.addEventListener("livewire:navigated", () => {
             nextEl: ".swiper-button-next",
             prevEl: ".swiper-button-prev",
         },
+    });
+
+    jQuery(document).ready(function ($) {
+        $("body").floatingSocialShare({
+            buttons: ["facebook", "twitter", "linkedin", "whatsapp"],
+            text: "share with:",
+        });
     });
 });

@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\Post;
 use App\Models\PostCategory;
 use Livewire\Component;
 

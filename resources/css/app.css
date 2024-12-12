@@ -1,7 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 @import "swiper/css/bundle";
-@import "jquery-floating-social-share/dist/jquery.floating-social-share.min.css";
 
 @tailwind base;
 @tailwind components;
@@ -261,6 +260,13 @@ button#ProProfs_prechat_button_submit {
     #proprofs_online_status {
         margin-top: -48px !important;
         margin-left: 35px !important;
+    }
+    #_proprofs_trk_main_header_ #__ppBubbleIcon5 {
+        width: 60px !important;
+        height: 57px !important;
+        position: relative;
+        top: -3px;
+        right: 3px;
     }
 }
 @media (max-width: 1024px) {

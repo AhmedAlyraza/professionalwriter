@@ -16,8 +16,6 @@ class MyOrdersPage extends Component
     {
         $orders = Order::where('user_id', auth()->id())->latest()->paginate(25);
 
-        // dd($orders);
-
         return view('livewire.my-orders-page', [
             'orders' => $orders,
         ]);

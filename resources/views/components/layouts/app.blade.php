@@ -7,8 +7,9 @@
 
     <title>{{ $title ?? 'Professional Writer' }} - Professional Writer</title>
     <meta name="description" content="{{ $description ?? '' }}">
-    <script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('dist/jquery.floating-social-share.min.css') }}" media="print"
+        onload="this.onload=null;this.media='all';">
     @livewireStyles
 
     @if (setting('site.header.script'))
@@ -25,6 +26,8 @@
     @livewire('partials.footer')
     @livewireScripts
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript" src="{{ asset('dist/jquery.floating-social-share.min.js') }}"></script>
     <x-livewire-alert::scripts />
 
     <!--Start of Proprofs Script-->

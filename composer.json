@@ -21,7 +21,6 @@
         "outerweb/filament-settings": "^1.2",
         "outerweb/settings": "^1.0",
         "paypal/paypal-checkout-sdk": "^1.0",
-        "stripe/stripe-php": "^13.16",
         "z3d0x/filament-fabricator": "2.2"
     },
     "require-dev": {

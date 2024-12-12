@@ -31,8 +31,8 @@ class Hero extends PageBlock
                     Textarea::make("description")
                         ->columnSpan(2),
 
-                    CuratorPicker::make('image')
-                        ->label("Background Image"),
+                    // CuratorPicker::make('image')
+                    //     ->label("Background Image"),
 
 
                     Group::make()
@@ -49,10 +49,10 @@ class Hero extends PageBlock
                             ->label('Text Color')
                             ->default('#ffffff'),
 
-                    Checkbox::make('bgoverlay')
-                        ->label('Background Image Overlay')
-                        ->inline(false)
-                        ->default(true),
+                    // Checkbox::make('bgoverlay')
+                    //     ->label('Background Image Overlay')
+                    //     ->inline(false)
+                    //     ->default(true),
 
                 ])->columns(2)
                 ->addActionLabel('Add Slide')

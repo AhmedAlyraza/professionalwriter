@@ -5,7 +5,6 @@ namespace App\Livewire;
 use App\Mail\Contact;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Title;
-use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 #[Title('Contact')]

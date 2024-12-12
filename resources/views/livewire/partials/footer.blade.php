@@ -1,105 +1,108 @@
 <div>
 
+    @if (!request()->is('/'))
+        <section id="section-expert-team" class="py-12 lg:py-16 bg-slate-50 footer-expert-team">
+            <div class="container">
+                <h2 class="mb-6 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">Leading
+                    Universities
+                </h2>
 
-    <section id="section-expert-team" class="py-12 lg:py-16 bg-slate-50 footer-expert-team">
-        <div class="container">
-            <h2 class="mb-6 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">Leading Universities
-            </h2>
+                <p class="max-w-2xl mx-auto text-center text-gray-500 lg:max-w-5xl">Our expert team of writers have
+                    worked
+                    for leading universities.
+                </p>
 
-            <p class="max-w-2xl mx-auto text-center text-gray-500 lg:max-w-5xl">Our expert team of writers have worked
-                for leading universities.
-            </p>
-
-            <div class="pt-8 pb-12 md:pb-16 md:pt-12 swiper expert-team-slider">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="px-6">
-                            <img src="{{ url('storage/universities', 'uni-1.png') }}" alt="Logo" alt=""
-                                width="200" height="100" class="object-cover mx-auto">
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="px-6">
-                            <img src="{{ url('storage/universities', 'uni-2.png') }}" alt="Logo" alt=""
-                                width="200" height="100" class="object-cover mx-auto">
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="px-6">
-                            <img src="{{ url('storage/universities', 'uni-3.png') }}" alt="Logo" alt=""
-                                width="200" height="100" class="object-cover mx-auto">
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="px-6">
-                            <img src="{{ url('storage/universities', 'uni-4.png') }}" alt="Logo" alt=""
-                                width="200" height="100" class="object-cover mx-auto">
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="px-6">
-                            <img src="{{ url('storage/universities', 'uni-5.png') }}" alt="Logo" alt=""
-                                width="200" height="100" class="object-cover mx-auto">
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="px-6">
-                            <img src="{{ url('storage/universities', 'uni-6.png') }}" alt="Logo" alt=""
-                                width="200" height="100" class="object-cover mx-auto">
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-pagination"></div>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="section-testimonials" class="relative py-12 overflow-hidden lg:py-16 footer-testimonials">
-
-
-        <div
-            class="absolute top-0 left-0 w-full min-h-full lg:min-h-fit aspect-video  before:bg-gradient-to-b before:from-[#1c64f2b3] before:to-[#1c64f2b3] before:w-full before:h-full before:absolute before:top-0 before:left-0 ">
-            <img src="{{ url('storage', 'testimonial-bg.jpg') }}" alt="Logo"
-                class="object-cover w-full min-h-full lg:min-h-fit">
-        </div>
-        <div class="container relative z-10" style="color: #ffffff">
-            <h2 class="mb-6 text-3xl font-bold text-center md:text-3xl lg:text-4xl">
-                Testimonials
-            </h2>
-
-            <p class="max-w-2xl mx-auto text-center lg:max-w-5xl">What our valued clients are saying about us.
-            </p>
-
-            <div class="swiper testimonial-slider">
-                <div class="items-center py-12 swiper-wrapper">
-                    @foreach ($testimonials as $item)
+                <div class="pt-8 pb-12 md:pb-16 md:pt-12 swiper expert-team-slider">
+                    <div class="swiper-wrapper">
                         <div class="swiper-slide">
-                            <div class="w-full mx-auto text-center lg:w-3/4">
-                                <p class="leading-relaxed md:text-lg">{{ $item['text'] }}</p>
-                                <div
-                                    class="flex items-center justify-center gap-2 mt-4 mb-3 text-yellow-300 star-rating">
-                                    <x-heroicon-s-star class="w-5 h-5" />
-                                    <x-heroicon-s-star class="w-5 h-5" />
-                                    <x-heroicon-s-star class="w-5 h-5" />
-                                    <x-heroicon-s-star class="w-5 h-5" />
-                                    <x-heroicon-s-star class="w-5 h-5" />
-                                </div>
-                                <p class="font-semibold">{{ $item['author'] }}</p>
+                            <div class="px-6">
+                                <img src="{{ url('storage/universities', 'uni-1.png') }}" alt="Logo" alt=""
+                                    width="200" height="100" class="object-cover mx-auto">
                             </div>
                         </div>
-                    @endforeach
+                        <div class="swiper-slide">
+                            <div class="px-6">
+                                <img src="{{ url('storage/universities', 'uni-2.png') }}" alt="Logo" alt=""
+                                    width="200" height="100" class="object-cover mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="px-6">
+                                <img src="{{ url('storage/universities', 'uni-3.png') }}" alt="Logo" alt=""
+                                    width="200" height="100" class="object-cover mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="px-6">
+                                <img src="{{ url('storage/universities', 'uni-4.png') }}" alt="Logo" alt=""
+                                    width="200" height="100" class="object-cover mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="px-6">
+                                <img src="{{ url('storage/universities', 'uni-5.png') }}" alt="Logo" alt=""
+                                    width="200" height="100" class="object-cover mx-auto">
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="px-6">
+                                <img src="{{ url('storage/universities', 'uni-6.png') }}" alt="Logo" alt=""
+                                    width="200" height="100" class="object-cover mx-auto">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
 
-
-                <div class="swiper-pagination"></div>
-
-                <div class="hidden text-white swiper-button-prev md:block"></div>
-                <div class="hidden text-white swiper-button-next md:block"></div>
             </div>
+        </section>
 
-        </div>
-    </section>
+        <section id="section-testimonials" class="relative py-12 overflow-hidden lg:py-16 footer-testimonials">
+
+
+            <div
+                class="absolute top-0 left-0 w-full min-h-full lg:min-h-fit aspect-video  before:bg-gradient-to-b before:from-[#1c64f2b3] before:to-[#1c64f2b3] before:w-full before:h-full before:absolute before:top-0 before:left-0 ">
+                <img src="{{ url('storage', 'testimonial-bg.jpg') }}" alt="Logo"
+                    class="object-cover w-full min-h-full lg:min-h-fit">
+            </div>
+            <div class="container relative z-10" style="color: #ffffff">
+                <h2 class="mb-6 text-3xl font-bold text-center md:text-3xl lg:text-4xl">
+                    Testimonials
+                </h2>
+
+                <p class="max-w-2xl mx-auto text-center lg:max-w-5xl">What our valued clients are saying about us.
+                </p>
+
+                <div class="swiper testimonial-slider">
+                    <div class="items-center py-12 swiper-wrapper">
+                        @foreach ($testimonials as $item)
+                            <div class="swiper-slide">
+                                <div class="w-full mx-auto text-center lg:w-3/4">
+                                    <p class="leading-relaxed md:text-lg">{{ $item['text'] }}</p>
+                                    <div
+                                        class="flex items-center justify-center gap-2 mt-4 mb-3 text-yellow-300 star-rating">
+                                        <x-heroicon-s-star class="w-5 h-5" />
+                                        <x-heroicon-s-star class="w-5 h-5" />
+                                        <x-heroicon-s-star class="w-5 h-5" />
+                                        <x-heroicon-s-star class="w-5 h-5" />
+                                        <x-heroicon-s-star class="w-5 h-5" />
+                                    </div>
+                                    <p class="font-semibold">{{ $item['author'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+
+                    <div class="swiper-pagination"></div>
+
+                    <div class="hidden text-white swiper-button-prev md:block"></div>
+                    <div class="hidden text-white swiper-button-next md:block"></div>
+                </div>
+
+            </div>
+        </section>
+    @endif
 
 
     <section id="section-certificates" class="py-8 lg:pb-8 lg:pt-12 footer-certificates">
@@ -108,16 +111,16 @@
             </h2>
             <div class="grid items-center max-w-5xl grid-cols-3 mx-auto gap-x-2">
                 <div>
-                    <img class="w-full mx-auto max-w-36 md:max-w-48"
-                        src="{{ url('storage', 'trustpilot-reviews.svg') }}" alt="Logo" />
-                </div>
-                <div>
-                    <img class="w-full mx-auto max-w-36 md:max-w-48" src="{{ url('storage', 'google-reviews.png') }}"
+                    <img class="w-48 mx-auto max-w-36 md:max-w-48" src="{{ url('storage', 'trustpilot-reviews.svg') }}"
                         alt="Logo" />
                 </div>
                 <div>
-                    <img class="w-full mx-auto max-w-36 md:max-w-48"
-                        src="{{ url('storage', 'facebook-reviews.webp') }}" alt="Logo" />
+                    <img class="w-48 mx-auto max-w-36 md:max-w-48" src="{{ url('storage', 'google-reviews.webp') }}"
+                        alt="Logo" />
+                </div>
+                <div>
+                    <img class="w-48 mx-auto max-w-36 md:max-w-48" src="{{ url('storage', 'facebook-reviews.webp') }}"
+                        alt="Logo" />
                 </div>
             </div>
         </div>

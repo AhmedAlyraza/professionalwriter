@@ -4,7 +4,6 @@ namespace App\Livewire;
 
 use App\Models\Service;
 use App\Models\ServiceCategory;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
 // #[Title('Service Detail - Professional Writer')]

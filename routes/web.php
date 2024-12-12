@@ -10,7 +10,6 @@ use App\Livewire\PostPage;
 use App\Livewire\CancelPage;
 use App\Livewire\CheckoutPage;
 use App\Livewire\ContactPage;
-use App\Livewire\HomePage;
 use App\Livewire\MyOrderDetailPage;
 use App\Livewire\MyOrdersPage;
 use App\Livewire\ServiceCategoryPage;
@@ -19,9 +18,6 @@ use App\Livewire\ServicesPage;
 use App\Livewire\SuccessPage;
 use Illuminate\Support\Facades\Route;
 
-
-
-// Route::get('/', HomePage::class);
 
 Route::get('/services', ServicesPage::class)->name('service');
 Route::get('/services/{category_slug}/{slug}', ServiceDetailPage::class)->name('service.detail');
