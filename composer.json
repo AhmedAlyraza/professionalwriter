@@ -21,6 +21,7 @@
         "outerweb/filament-settings": "^1.2",
         "outerweb/settings": "^1.0",
         "paypal/paypal-checkout-sdk": "^1.0",
+        "stephenjude/filament-two-factor-authentication": "^0.0.9",
         "z3d0x/filament-fabricator": "2.2"
     },
     "require-dev": {

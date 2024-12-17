@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Filament\Models\Contracts\FilamentUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Stephenjude\FilamentTwoFactorAuthentication\TwoFactorAuthenticatable;
 
 class User extends Authenticatable implements FilamentUser
 {
@@ -19,6 +20,8 @@ class User extends Authenticatable implements FilamentUser
      *
      * @var array<int, string>
      */
+    use TwoFactorAuthenticatable;
+
     protected $fillable = [
         'name',
         'email',
