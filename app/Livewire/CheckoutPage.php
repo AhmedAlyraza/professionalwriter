@@ -198,8 +198,7 @@ class CheckoutPage extends Component
                 ->letters()
                 ->mixedCase()
                 ->numbers()
-                ->symbols()
-                ->uncompromised(),
+                ->symbols(),
             ];
         }else{
             return [
@@ -328,7 +327,6 @@ class CheckoutPage extends Component
                     $this->calculated_price = $this->calculated_price - $this->discounted_price;
                     $this->coupon_disabled = true;
                     $this->coupon_used = $coupon;
-
                 }else{
                     $this->addError('coupon_code', 'Invalid Code');
                 }
@@ -342,18 +340,21 @@ class CheckoutPage extends Component
     {
         $this->validate();
 
-        $line_items = [];
 
-        $line_items[] = [
-            'price_data' => [
-                'currency' => 'gbp',
-                'unit_amount' => $this->calculated_price * 100,
-                'product_data' => [
-                    'name' => "Professional Writer UK",
-                ]
-            ],
-            'quantity' => 1,
-        ];
+        // dd($this->calculated_price);
+
+        // $line_items = [];
+
+        // $line_items[] = [
+        //     'price_data' => [
+        //         'currency' => 'gbp',
+        //         'unit_amount' => $this->calculated_price * 100,
+        //         'product_data' => [
+        //             'name' => "Professional Writer UK",
+        //         ]
+        //     ],
+        //     'quantity' => 1,
+        // ];
 
         if($this->account){
             $user = User::create([
@@ -428,6 +429,7 @@ class CheckoutPage extends Component
 
         $redirect_url = "";
 
+
         if ($this->payment_method == 'paypal') {
             $client = PayPalClient::client();
 
@@ -440,7 +442,7 @@ class CheckoutPage extends Component
                     [
                         'amount' => [
                             'currency_code' => 'GBP',
-                            'value' => $this->calculated_price, // Replace with order total
+                            'value' => number_format($this->calculated_price, 2), // Replace with order total
                         ],
                         'description' => 'Order Payment',
                     ],

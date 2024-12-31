@@ -28,8 +28,7 @@ class RegisterPage extends Component
             ->letters()
             ->mixedCase()
             ->numbers()
-            ->symbols()
-            ->uncompromised()],
+            ->symbols()],
         ]);
 
         // save user to database
