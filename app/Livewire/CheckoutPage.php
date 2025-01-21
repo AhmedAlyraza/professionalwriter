@@ -340,22 +340,6 @@ class CheckoutPage extends Component
     {
         $this->validate();
 
-
-        // dd($this->calculated_price);
-
-        // $line_items = [];
-
-        // $line_items[] = [
-        //     'price_data' => [
-        //         'currency' => 'gbp',
-        //         'unit_amount' => $this->calculated_price * 100,
-        //         'product_data' => [
-        //             'name' => "Professional Writer UK",
-        //         ]
-        //     ],
-        //     'quantity' => 1,
-        // ];
-
         if($this->account){
             $user = User::create([
                 'name' => $this->full_name,

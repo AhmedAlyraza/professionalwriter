@@ -1,5 +1,5 @@
 <x-mail::message>
-# New Order..!
+# Unpaid Order..!
 
 ORDER ID: <strong>{{ $order->id }}</strong>
 

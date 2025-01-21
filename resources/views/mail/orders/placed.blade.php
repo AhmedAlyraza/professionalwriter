@@ -1,7 +1,7 @@
 <x-mail::message>
-# Order placed successfully..!
+# Order Placed
 
-Thank you for your order.<br>Your order number is: <strong>{{ $order->id }}</strong>
+We have received your order. Please make payment to confirm your order.<br>Your order number is: <strong>{{ $order->id }}</strong>
 
 # Order Details
 
