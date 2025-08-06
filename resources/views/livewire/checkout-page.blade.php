@@ -251,7 +251,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="your_topic">
                                             Your Topic
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <input wire:model="your_topic"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('your_topic') border-red-500 @enderror"
@@ -267,7 +267,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="subject_area">
                                             Subject Area
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <select wire:model="subject_area"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('subject_area') border-red-500 @enderror"
@@ -288,7 +288,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="academic_level">
                                             Academic Level
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <select wire:model="academic_level"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('academic_level') border-red-500 @enderror"
@@ -309,7 +309,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="writing_style">
                                             Writing Style
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <select wire:model="writing_style"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('writing_style') border-red-500 @enderror"
@@ -330,7 +330,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="preferred_language">
                                             Preferred Language
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <select wire:model="preferred_language"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('preferred_language') border-red-500 @enderror"
@@ -351,7 +351,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="required_references">
                                             Required References
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <select wire:model="required_references"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('required_references') border-red-500 @enderror"
@@ -372,7 +372,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="find_us">
                                             How Did You Find Us?
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <select wire:model="find_us"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('find_us') border-red-500 @enderror"
@@ -393,7 +393,7 @@
                                         <label class="block mb-1 text-xs font-semibold text-gray-700 dark:text-white"
                                             for="detailed_instructions">
                                             Detailed Instructions
-                                            <span class="text-red-500">*</span>
+                                            <span class="text-red-500"></span>
                                         </label>
                                         <textarea wire:model="detailed_instructions" rows="4"
                                             class="block py-2.5 ps-2.5 w-full text-sm bg-white border-0 border-b-2 border-gray-300 appearance-none rounded-t-lg dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer @error('detailed_instructions') border-red-500 @enderror"

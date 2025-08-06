@@ -74,25 +74,25 @@ class CheckoutPage extends Component
     public $no_of_pages = 1;
 
     public $software_service;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $subject_area;
     #[Validate('required')]
     public $plagiarism_report = 'No';
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $your_topic;
     #[Validate(['attach_files.*' => 'mimetypes:application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,image/gif,image/jpeg,image/png,image/svg+xml,image/tiff,image/webp|max:20000'])]
     public $attach_files;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $academic_level;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $writing_style;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $preferred_language;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $required_references;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $detailed_instructions;
-    #[Validate('required')]
+    #[Validate('nullable')]
     public $find_us;
 
     public $payment_method = 'paypal';

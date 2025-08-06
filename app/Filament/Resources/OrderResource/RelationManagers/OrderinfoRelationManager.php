@@ -31,7 +31,7 @@ class OrderinfoRelationManager extends RelationManager
                 ->maxLength(255),
 
                 TextInput::make('type_of_service')
-                ->label('Type of Paper')
+                ->label('Type of Service')
                 ->required()
                 ->maxLength(255),
 
@@ -153,7 +153,7 @@ class OrderinfoRelationManager extends RelationManager
 
                 TextColumn::make('software_service')
                 ->label('Software Service'),
-
+                 // TextColumn::make('plagiarism_report')
                 // TextColumn::make('plagiarism_report')
                 // ->label('Plagiarism Report'),
             ])
