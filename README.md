@@ -17,7 +17,7 @@ This is a Laravel-based platform for service-based businesses. Users can browse 
 ## Installation
 
 1. Clone the repository:
-   git clone https://github.com/YOUR-USERNAME/professionalwriter.git
+   git clone https://github.com/AhmedAlyraza/professionalwriter.git
 
 2. Navigate into project:
    cd professionalwriter
@@ -47,4 +47,4 @@ This is a Laravel-based platform for service-based businesses. Users can browse 
 
 ## Author
 
-Ahmed Raza
+Ahmed Ali Raza
