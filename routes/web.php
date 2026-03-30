@@ -19,9 +19,9 @@ use App\Livewire\SuccessPage;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/services', ServicesPage::class)->name('service');
-Route::get('/services/{category_slug}/{slug}', ServiceDetailPage::class)->name('service.detail');
-Route::get('/services/{slug}', ServiceCategoryPage::class)->name('service.category');
+Route::get('/Solutions', ServicesPage::class)->name('service');
+Route::get('/Solutions/{category_slug}/{slug}', ServiceDetailPage::class)->name('service.detail');
+Route::get('/Solutions/{slug}', ServiceCategoryPage::class)->name('service.category');
 
 Route::get('/blog', PostPage::class)->name('blog');
 Route::get('/blog/{slug}', PostDetailPage::class)->name('blog.detail');

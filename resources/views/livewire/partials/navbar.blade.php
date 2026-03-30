@@ -53,7 +53,7 @@
                             <button id="hs-header-base-mega-menu-fullwidth" type="button"
                                 class="flex items-center w-full hs-dropdown-toggle focus:outline-none dark:text-neutral-200 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700"
                                 aria-haspopup="menu" aria-expanded="false" aria-label="Mega Menu">
-                                Services
+                                Solutions
                                 <svg class="duration-300 hs-dropdown-open:-rotate-180 lg:hs-dropdown-open:rotate-0 shrink-0 size-4 ms-auto md:ms-1"
                                     xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -113,7 +113,7 @@
                                     <div class="justify-end pb-2 pr-2 lg:flex lg:pb-6 lg:pr-6">
                                         <a wire:navigate href="{{ route('service') }}"
                                             class="flex items-center font-medium text-primary">View All
-                                            Services
+                                            Solutions
                                             <svg class="w-5 h-5 text-primary dark:text-white" aria-hidden="true"
                                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                                 fill="none" viewBox="0 0 24 24">

@@ -19,7 +19,7 @@
                     <div class="flex items-center">
                         <x-heroicon-c-chevron-right class="w-5 h-5 mr-2 text-gray-700" />
                         <a wire:navigate href="{{ route('service') }}"
-                            class="text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-400 dark:hover:text-white">Services</a>
+                            class="text-sm font-medium text-gray-700 hover:text-primary dark:text-gray-400 dark:hover:text-white">Solutions</a>
                     </div>
                 </li>
                 <li>

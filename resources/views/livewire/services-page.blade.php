@@ -1,7 +1,7 @@
 <div class="w-full py-10 pb-24 mx-auto sm:px-6 lg:px-8">
     <div class="container">
 
-        <h1 class="mb-8 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">Our Services</h1>
+        <h1 class="mb-8 text-3xl font-bold text-center text-gray-800 md:text-3xl lg:text-4xl">Our Solutions</h1>
 
         <div class="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
             @foreach ($services as $service)

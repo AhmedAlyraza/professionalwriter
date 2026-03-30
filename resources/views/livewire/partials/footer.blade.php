@@ -148,7 +148,7 @@
                         <p>
                             <a wire:navigate
                                 class="inline-flex text-gray-400 gap-x-2 hover:text-gray-200 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600"
-                                href="{{ route('service') }}">Services</a>
+                                href="{{ route('service') }}">Solutions</a>
                         </p>
                         <p>
                             <a wire:navigate
@@ -180,7 +180,7 @@
                 <!-- End Col -->
 
                 <div class="col-span-1 lg:col-span-2">
-                    <h4 class="font-semibold text-gray-100">Services</h4>
+                    <h4 class="font-semibold text-gray-100">Solutions</h4>
 
                     @if ($categories)
                         <div class="grid mt-3 lg:grid-cols-2 gap-y-3">

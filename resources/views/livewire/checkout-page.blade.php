@@ -581,7 +581,7 @@
                                 </span>
 
                                 <div>
-                                    <select wire:model="user_currency" wire:change="currency_change"
+                                    <select style="margin: 0px 8px 0 0px;" wire:model="user_currency" wire:change="currency_change"
                                         class="block py-1.5 ps-2.5 w-full text-sm bg-white border border-gray-300 appearance-none rounded dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-primary peer"
                                         id="user_currency">
                                         <option value="GBP" selected>GBP</option>

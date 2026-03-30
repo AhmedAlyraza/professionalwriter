@@ -24,6 +24,6 @@ class ServiceCategoryPage extends Component
         [
             'category' => $category,
             'services' => $services->paginate(10)
-        ])->title($category->name . ' | Service Category');
+        ])->title($category->name . ' | Solutions Category');
     }
 }

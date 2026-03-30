@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $page->meta_title ? $page->meta_title : $page->title }} - Professional Writer</title>
+    <title>{{ $page->meta_title ? $page->meta_title : $page->title }} - Professional Writer UK</title>
     <meta name="description" content="{{ $page->meta_description }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('dist/jquery.floating-social-share.min.css') }}" media="print"
